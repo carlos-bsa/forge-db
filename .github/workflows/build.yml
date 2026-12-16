@@ -190,7 +190,9 @@ jobs:
             gh release create "v$V" "${files[@]}" --repo "$UPDATE_REPO" --title "ForgeDB $V" --notes-file notes.md
           fi
           # The app's What's New reads CHANGELOG.md from the releases repo's default branch.
+          # The file is too big to pass as an argument (exit 126), so the body goes in a file.
           sha=$(gh api "repos/$UPDATE_REPO/contents/CHANGELOG.md" --jq .sha 2>/dev/null || true)
-          gh api -X PUT "repos/$UPDATE_REPO/contents/CHANGELOG.md" \
-            -f message="ForgeDB $V" -f content="$(base64 -w0 CHANGELOG.md)" ${sha:+-f sha="$sha"} --silent
+          jq -n --arg message "ForgeDB $V" --rawfile changelog CHANGELOG.md --arg sha "$sha" \
+            '{message: $message, content: ($changelog | @base64)} + (if $sha == "" then {} else {sha: $sha} end)' > changelog-body.json
+          gh api -X PUT "repos/$UPDATE_REPO/contents/CHANGELOG.md" --input changelog-body.json --silent
           echo "Published v$V to $UPDATE_REPO; installed copies will offer it."
