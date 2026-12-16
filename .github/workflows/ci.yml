@@ -40,6 +40,12 @@ on:
       - 'tests/web/**'
       - '.github/workflows/**'
 
+# GitHub's standard runners for private repositories have 7 GB of memory, which gives Node a
+# heap too small for the Vite build (it aborted with exit code 134). Tabularis ran CI on
+# larger runners.
+env:
+  NODE_OPTIONS: --max-old-space-size=4096
+
 jobs:
   test:
     runs-on: ubuntu-24.04
