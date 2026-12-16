@@ -2,13 +2,15 @@ name: Build
 
 # Like ForgeSites' and ForgeGIT's release workflows: whenever main carries a version
 # (package.json) that has no release yet, build the Windows setup, sign it for updates,
-# release it here, and publish a copy to the public releases-only repository the app updates
-# from (carlos-bsa/forge-db-releases: this source repository is private).
+# release it here, and publish a copy to the private releases-only repository the app updates
+# from (carlos-bsa/forge-db-releases), which the app reads with a read-only token built in.
 # Run by hand (Actions > Build > Run workflow) it builds the same files, released or not.
 #
 # Secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD (sign updates;
 # their public key is plugins.updater.pubkey in src-tauri/tauri.conf.json), RELEASES_TOKEN
-# (fine-grained, Contents read/write on the releases repo). Variable UPDATE_REPO (default
+# (fine-grained, Contents read/write on the releases repo), UPDATE_TOKEN (fine-grained,
+# Contents read-only on the releases repo only: built into the app, so it must not be able
+# to do more; the build fails without it). Variable UPDATE_REPO (default
 # carlos-bsa/forge-db-releases; also baked into the app, in tauri.conf.json and updater.rs).
 
 on:
@@ -88,7 +90,14 @@ jobs:
           OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          # Built into the app (updater.rs) to read the private releases repository.
+          FORGEDB_UPDATE_TOKEN: ${{ secrets.UPDATE_TOKEN }}
         run: |
+          # Like ForgeSites: a build without the token can never see an update, so don't make one.
+          if (-not $env:FORGEDB_UPDATE_TOKEN) {
+            Write-Output "::error::No UPDATE_TOKEN secret: the app could not read updates from $env:UPDATE_REPO."
+            exit 1
+          }
           $extra = @()
           if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
             Write-Output "::warning::No TAURI_SIGNING_PRIVATE_KEY secret: the setup isn't signed for automatic updates."
@@ -159,7 +168,8 @@ jobs:
           fi
           gh release create "v$V" installers/* --target "$GITHUB_SHA" --title "ForgeDB $V" --notes-file notes.md
 
-      # The copy the app updates from: public, so the app needs no token to read it.
+      # The copy the app updates from. The repository is private: the app reads it through the
+      # GitHub API with its built-in token, so latest.json points at the setup's API address.
       - name: Publish to the releases repository
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
@@ -171,32 +181,29 @@ jobs:
           fi
           setup="ForgeDB_${V}_x64-setup.exe"
           files=("installers/$setup" "installers/ForgeDB_${V}_x64-setup.zip")
-          if [ -f "installers/$setup.sig" ]; then
-            # latest.json: what the updater reads (releases/latest/download/latest.json).
-            node -e '
-              const fs = require("fs");
-              const [v, repo, setup, sigFile, notesFile] = process.argv.slice(1);
-              const windows = {
-                signature: fs.readFileSync(sigFile, "utf8").trim(),
-                url: `https://github.com/${repo}/releases/download/v${v}/${setup}`,
-              };
-              const notes = fs.readFileSync(notesFile, "utf8").trim();
-              fs.writeFileSync("installers/latest.json", JSON.stringify({ version: v, notes, pub_date: new Date().toISOString(), platforms: { "windows-x86_64": windows, "windows-x86_64-nsis": windows } }, null, 2));
-            ' "$V" "$UPDATE_REPO" "$setup" "installers/$setup.sig" notes.md
-            cat installers/latest.json
-            files+=(installers/latest.json)
-          else
-            echo "::warning::The setup isn't signed for updates (no TAURI_SIGNING_PRIVATE_KEY secret): no latest.json, so installed copies won't update to it."
-          fi
           if gh release view "v$V" --repo "$UPDATE_REPO" >/dev/null 2>&1; then
             gh release upload "v$V" "${files[@]}" --clobber --repo "$UPDATE_REPO"
           else
             gh release create "v$V" "${files[@]}" --repo "$UPDATE_REPO" --title "ForgeDB $V" --notes-file notes.md
           fi
-          # The app's What's New reads CHANGELOG.md from the releases repo's default branch.
-          # The file is too big to pass as an argument (exit 126), so the body goes in a file.
-          sha=$(gh api "repos/$UPDATE_REPO/contents/CHANGELOG.md" --jq .sha 2>/dev/null || true)
-          jq -n --arg message "ForgeDB $V" --rawfile changelog CHANGELOG.md --arg sha "$sha" \
-            '{message: $message, content: ($changelog | @base64)} + (if $sha == "" then {} else {sha: $sha} end)' > changelog-body.json
-          gh api -X PUT "repos/$UPDATE_REPO/contents/CHANGELOG.md" --input changelog-body.json --silent
+          if [ -f "installers/$setup.sig" ]; then
+            setup_api_url=$(gh api "repos/$UPDATE_REPO/releases/tags/v$V" \
+              --jq ".assets[] | select(.name == \"$setup\") | .url")
+            if [ -z "$setup_api_url" ]; then
+              echo "::error::$setup is missing from the v$V release in $UPDATE_REPO."
+              exit 1
+            fi
+            # latest.json: what the updater reads, from the latest release, with the token.
+            node -e '
+              const fs = require("fs");
+              const [v, url, sigFile, notesFile] = process.argv.slice(1);
+              const windows = { signature: fs.readFileSync(sigFile, "utf8").trim(), url };
+              const notes = fs.readFileSync(notesFile, "utf8").trim();
+              fs.writeFileSync("installers/latest.json", JSON.stringify({ version: v, notes, pub_date: new Date().toISOString(), platforms: { "windows-x86_64": windows, "windows-x86_64-nsis": windows } }, null, 2));
+            ' "$V" "$setup_api_url" "installers/$setup.sig" notes.md
+            cat installers/latest.json
+            gh release upload "v$V" installers/latest.json --clobber --repo "$UPDATE_REPO"
+          else
+            echo "::warning::The setup isn't signed for updates (no TAURI_SIGNING_PRIVATE_KEY secret): no latest.json, so installed copies won't update to it."
+          fi
           echo "Published v$V to $UPDATE_REPO; installed copies will offer it."

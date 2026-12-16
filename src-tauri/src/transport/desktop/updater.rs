@@ -57,6 +57,10 @@ struct GitHubRelease {
 struct GitHubAsset {
     name: String,
     browser_download_url: String,
+    /// API address of the asset: the only one a token can download from a private repo
+    /// (with `Accept: application/octet-stream`).
+    #[serde(default)]
+    url: String,
     size: u64,
 }
 
@@ -64,6 +68,37 @@ struct GitHubAsset {
 /// ForgeDB's releases-only repository (public): the Build workflow publishes every release
 /// there, with the updater's latest.json.
 const GITHUB_REPO: &str = "carlos-bsa/forge-db-releases";
+
+/// Read-only token for the private releases repository, built in from the `UPDATE_TOKEN`
+/// Actions secret (`FORGEDB_UPDATE_TOKEN` at build time), like ForgeSites. It can only read
+/// that repository, which holds nothing but the setups. A build without it can't see updates.
+const UPDATE_TOKEN: Option<&str> = option_env!("FORGEDB_UPDATE_TOKEN");
+
+fn update_token() -> Option<&'static str> {
+    UPDATE_TOKEN
+        .map(str::trim)
+        .filter(|token| !token.is_empty())
+}
+
+/// Adds the token to a GitHub API request, when this build has one.
+fn with_token(request: reqwest::RequestBuilder) -> reqwest::RequestBuilder {
+    match update_token() {
+        Some(token) => request.header("Authorization", format!("Bearer {token}")),
+        None => request,
+    }
+}
+
+/// What a failed GitHub call means to the person who pressed Check for Updates.
+fn github_error(status: reqwest::StatusCode) -> String {
+    match (status.as_u16(), update_token().is_some()) {
+        (401, _) | (403, _) => {
+            "The update token was refused (it may have expired): install the next version by hand once"
+                .to_string()
+        }
+        (404, false) => "This build has no update token: install the next version by hand once".to_string(),
+        _ => format!("GitHub API error: {status}"),
+    }
+}
 const CACHE_DURATION_SECS: u64 = 43200; // 12 hours
 
 #[cfg_attr(feature = "desktop", tauri::command)]
@@ -116,8 +151,7 @@ async fn fetch_latest_release() -> Result<GitHubRelease, String> {
         GITHUB_REPO
     );
 
-    let res = client
-        .get(&url)
+    let res = with_token(client.get(&url))
         .header("User-Agent", "ForgeDB")
         .header("Accept", "application/vnd.github.v3+json")
         .send()
@@ -125,7 +159,7 @@ async fn fetch_latest_release() -> Result<GitHubRelease, String> {
         .map_err(|e| format!("Network error: {}", e))?;
 
     if !res.status().is_success() {
-        return Err(format!("GitHub API error: {}", res.status()));
+        return Err(github_error(res.status()));
     }
 
     res.json::<GitHubRelease>()
@@ -151,6 +185,15 @@ fn nightly_latest_json_url(release: &GitHubRelease) -> Option<String> {
         .map(|a| a.browser_download_url.clone())
 }
 
+/// API address of the release's `latest.json`, which the updater reads with the token.
+fn latest_json_api_url(release: &GitHubRelease) -> Option<String> {
+    release
+        .assets
+        .iter()
+        .find(|a| a.name == "latest.json" && !a.url.is_empty())
+        .map(|a| a.url.clone())
+}
+
 /// Fetch the repository releases and return the newest nightly prerelease.
 async fn newest_nightly_release() -> Result<GitHubRelease, String> {
     let client = crate::proxy::app_http_client()?;
@@ -158,15 +201,14 @@ async fn newest_nightly_release() -> Result<GitHubRelease, String> {
         "https://api.github.com/repos/{}/releases?per_page=30",
         GITHUB_REPO
     );
-    let res = client
-        .get(&url)
+    let res = with_token(client.get(&url))
         .header("User-Agent", "ForgeDB")
         .header("Accept", "application/vnd.github.v3+json")
         .send()
         .await
         .map_err(|e| format!("Network error: {}", e))?;
     if !res.status().is_success() {
-        return Err(format!("GitHub API error: {}", res.status()));
+        return Err(github_error(res.status()));
     }
     let releases = res
         .json::<Vec<GitHubRelease>>()
@@ -354,6 +396,25 @@ pub async fn download_and_install_update(app: AppHandle) -> Result<(), String> {
 
     // Use tauri-plugin-updater to handle the download and installation.
     let mut builder = proxy::app_updater_builder(&app)?;
+    if let Some(token) = update_token() {
+        // The releases repository is private: read latest.json, and then the setup it
+        // points at, through the GitHub API with the token. The same headers go with both
+        // requests; reqwest drops Authorization when GitHub redirects to its storage host.
+        let release = fetch_latest_release().await?;
+        let url = latest_json_api_url(&release)
+            .ok_or_else(|| "The latest release is missing its updater manifest".to_string())?;
+        builder = builder
+            .endpoints(vec![url
+                .parse()
+                .map_err(|e| format!("Bad updater url: {e}"))?])
+            .map_err(|e| e.to_string())?
+            .header("Authorization", format!("Bearer {token}"))
+            .map_err(|e| e.to_string())?
+            .header("Accept", "application/octet-stream")
+            .map_err(|e| e.to_string())?
+            .header("User-Agent", "ForgeDB")
+            .map_err(|e| e.to_string())?;
+    }
     if release_channel(&app) == "nightly" {
         let release = newest_nightly_release().await?;
         let url = nightly_latest_json_url(&release)
@@ -524,6 +585,37 @@ mod tests {
 
     // GitHub repo constant test
     #[test]
+    fn latest_json_is_read_through_the_api() {
+        let asset = |name: &str, url: &str| GitHubAsset {
+            name: name.to_string(),
+            browser_download_url: format!("https://github.com/x/{name}"),
+            url: url.to_string(),
+            size: 1,
+        };
+        let release = GitHubRelease {
+            tag_name: "v0.36.1".to_string(),
+            body: String::new(),
+            html_url: String::new(),
+            published_at: String::new(),
+            prerelease: false,
+            assets: vec![
+                asset("ForgeDB_0.36.1_x64-setup.exe", "https://api.github.com/a/1"),
+                asset("latest.json", "https://api.github.com/a/2"),
+            ],
+        };
+        assert_eq!(
+            latest_json_api_url(&release).as_deref(),
+            Some("https://api.github.com/a/2")
+        );
+    }
+
+    #[test]
+    fn a_refused_token_says_so() {
+        assert!(github_error(reqwest::StatusCode::UNAUTHORIZED).contains("token was refused"));
+        assert!(github_error(reqwest::StatusCode::INTERNAL_SERVER_ERROR).contains("500"));
+    }
+
+    #[test]
     fn test_github_repo_constant() {
         assert_eq!(GITHUB_REPO, "carlos-bsa/forge-db-releases");
     }
@@ -552,6 +644,7 @@ mod tests {
                 .map(|name| GitHubAsset {
                     name: name.to_string(),
                     browser_download_url: format!("https://dl/{tag}/{name}"),
+                    url: String::new(),
                     size: 1,
                 })
                 .collect(),
