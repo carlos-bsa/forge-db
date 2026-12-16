@@ -201,17 +201,8 @@ pub async fn download_and_install_into(
     cancellation: &InstallCancellation,
 ) -> Result<(), String> {
     cancellation.check()?;
-    let final_dir = super::layout::driver_destination(plugins_dir, plugin_id)?;
-    let kind_dir = final_dir.parent().ok_or("Missing driver directory")?;
-    fs::create_dir_all(kind_dir).map_err(|e| e.to_string())?;
-    let tmp_dir = kind_dir.join(format!(".tmp-{}", plugin_id));
-
-    // Clean up any leftover temp dir
-    if tmp_dir.exists() {
-        fs::remove_dir_all(&tmp_dir)
-            .map_err(|e| format!("Failed to clean temp directory: {}", e))?;
-    }
-    remove_retired_copies(kind_dir, plugin_id);
+    // Reject a bad id before any network traffic.
+    super::layout::driver_destination(plugins_dir, plugin_id)?;
 
     // Download ZIP to memory
     log::info!("Downloading plugin '{}' from: {}", plugin_id, download_url);
@@ -294,25 +285,59 @@ pub async fn download_and_install_into(
         log::info!("Plugin '{}' SHA-256 verified ({})", plugin_id, actual);
     }
 
+    install_archive_into(
+        plugins_dir,
+        plugin_id,
+        &bytes,
+        expected_version,
+        cancellation,
+        &format!("downloaded from {download_url}, content-type: {content_type}"),
+    )
+    .await
+}
+
+/// Installs a plugin from a ZIP archive already in memory: a download, or an
+/// archive that ships inside the app (see `plugins::bundled`). Verifies the
+/// manifest's id, version and host version before it replaces anything.
+/// `source` only describes the archive in error messages.
+pub async fn install_archive_into(
+    plugins_dir: &Path,
+    plugin_id: &str,
+    bytes: &[u8],
+    expected_version: Option<&str>,
+    cancellation: &InstallCancellation,
+    source: &str,
+) -> Result<(), String> {
     cancellation.check()?;
+    let final_dir = super::layout::driver_destination(plugins_dir, plugin_id)?;
+    let kind_dir = final_dir.parent().ok_or("Missing driver directory")?;
+    fs::create_dir_all(kind_dir).map_err(|e| e.to_string())?;
+    let tmp_dir = kind_dir.join(format!(".tmp-{}", plugin_id));
+
+    // Clean up any leftover temp dir
+    if tmp_dir.exists() {
+        fs::remove_dir_all(&tmp_dir)
+            .map_err(|e| format!("Failed to clean temp directory: {}", e))?;
+    }
+    remove_retired_copies(kind_dir, plugin_id);
 
     // Extract to temp dir
     fs::create_dir_all(&tmp_dir).map_err(|e| format!("Failed to create temp directory: {}", e))?;
 
-    let cursor = std::io::Cursor::new(bytes.clone());
+    let cursor = std::io::Cursor::new(bytes);
     let mut archive = zip::ZipArchive::new(cursor).map_err(|e| {
         log::error!(
-            "Plugin '{}': failed to open ZIP archive ({} bytes, content-type: {}): {}",
+            "Plugin '{}': failed to open ZIP archive ({} bytes, {}): {}",
             plugin_id,
             bytes.len(),
-            content_type,
+            source,
             e
         );
         format!(
-            "Failed to open ZIP archive: {} (downloaded {} bytes from {})",
+            "Failed to open ZIP archive: {} ({} bytes, {})",
             e,
             bytes.len(),
-            download_url
+            source
         )
     })?;
 

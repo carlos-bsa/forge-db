@@ -53,7 +53,8 @@
     "category": "DeveloperTool",
     "targets": "all",
     "resources": {
-      "../packages/web-ui/dist/": "web-ui/"
+      "../packages/web-ui/dist/": "web-ui/",
+      "bundled-plugins/": "bundled-plugins/"
     },
     "icon": [
       "icons/32x32.png",

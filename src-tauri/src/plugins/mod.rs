@@ -1,3 +1,6 @@
+pub mod bundled;
+#[cfg(test)]
+mod bundled_tests;
 pub mod call_timeout;
 pub mod commands;
 pub mod compat; // COMPAT(registry-ga): remove with the BC layer

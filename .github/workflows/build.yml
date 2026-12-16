@@ -75,6 +75,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Driver plugins that ship inside the setup (src-tauri/src/plugins/bundled.rs).
+      - name: Fetch the bundled plugins
+        run: node scripts/fetch-bundled-plugins.mjs win-x64
+
       # PowerShell, not bash: the vendored OpenSSL is configured with perl, and Git Bash's
       # perl lacks modules OpenSSL needs (Locale::Maketext::Simple). Strawberry Perl has them.
       - name: Build the setup
