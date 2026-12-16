@@ -43,8 +43,13 @@ on:
 # GitHub's standard runners for private repositories have 7 GB of memory, which gives Node a
 # heap too small for the Vite build (it aborted with exit code 134). Tabularis ran CI on
 # larger runners.
+#
+# The same goes for Rust: full debug info makes an 870 MB debug binary, and linking it and the
+# test binaries starved the runner (exit code 101, then "lost communication with the server").
+# Line tables keep file and line numbers in backtraces at less than half the size.
 env:
   NODE_OPTIONS: --max-old-space-size=4096
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
 
 jobs:
   test:
