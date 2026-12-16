@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.6.0](https://github.com/carlos-bsa/forge-db/compare/create-plugin-v0.5.0...create-plugin-v0.6.0) (2026-12-16)
+
+
+### Features
+
+* **plugins:** sandbox plugin UI extensions and EXPLAIN parsers in CSP-restricted iframes ([a17be51](https://github.com/carlos-bsa/forge-db/commit/a17be51ff38ff7c6f8c88a4ce2a8f1416cb04bdd))
+
+
+### Bug Fixes
+
+* **connections:** use shared outside-click handling for environment menu ([ad810a1](https://github.com/carlos-bsa/forge-db/commit/ad810a107b524ef685ff5e6eb4ded60dfa2447f1))
+* **editor:** integrate Vim mode and preserve notebook content height ([efe3205](https://github.com/carlos-bsa/forge-db/commit/efe3205ccca21873b428cc3b98a4a5a84e9e223e))
+* **notebooks:** preserve scalar syntax in fenced code blocks on HTML export ([#1558](https://github.com/carlos-bsa/forge-db/issues/1558)) ([e2e8890](https://github.com/carlos-bsa/forge-db/commit/e2e88908327355a1dee694486c6a997bdb55a481))
+* **themes:** precompile validators for the desktop CSP ([#1627](https://github.com/carlos-bsa/forge-db/issues/1627)) ([393000f](https://github.com/carlos-bsa/forge-db/commit/393000fba8f04e281e16b1856eefcc1fd48515a3))
+
 ## [0.5.0](https://github.com/TabularisDB/tabularis/compare/create-plugin-v0.4.2...create-plugin-v0.5.0) (2026-11-13)
 
 
