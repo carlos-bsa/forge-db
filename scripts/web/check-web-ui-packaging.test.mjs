@@ -14,29 +14,12 @@ test('Tauri bundles the shared Web UI distribution as a resource', () => {
     assert.equal(config.bundle.resources['../packages/web-ui/dist/'], 'web-ui/');
 });
 
-test('release builds verify packaged Web UI assets on every desktop platform', () => {
+test('the Windows release builds with the Web UI resources from tauri.conf.json', () => {
+    // ForgeDB's Build workflow (Tabularis's had per-platform verification steps).
     const workflow = read('.github/workflows/build.yml');
 
-    assert.match(workflow, /Verify packaged Web UI \(Linux\)/);
-    assert.match(workflow, /Verify packaged Web UI \(macOS\)/);
-    assert.match(workflow, /Verify packaged Web UI \(Windows\)/);
-    assert.match(workflow, /bundle\/appimage\/\*\.AppImage/);
-    assert.match(workflow, /Smoke-test headless Web mode \(Linux\)/);
-});
-
-test('Windows package extraction waits for MSI completion and checks its exit code', () => {
-    const workflow = read('.github/workflows/build.yml');
-
-    assert.match(workflow, /Start-Process msiexec\.exe/);
-    assert.match(workflow, /\$msiExtraction\.ExitCode/);
-});
-
-test('the Windows portable artifact carries its Web UI resources', () => {
-    const workflow = read('.github/workflows/build.yml');
-
-    assert.match(workflow, /x64-portable\.zip/);
-    assert.match(workflow, /Copy-Item packages\\web-ui\\dist/);
-    assert.doesNotMatch(workflow, /x64-portable\.exe/);
+    assert.match(workflow, /pnpm tauri build --bundles nsis/);
+    assert.doesNotMatch(workflow, /"resources"/);
 });
 
 test('deployment examples follow the completed remote security model', () => {
