@@ -29,7 +29,7 @@ export interface FormatExplainTableCsvOptions {
 const CSV_LINE_ENDING = '\r\n';
 
 /**
- * Decimals kept for values Tabularis derives itself (self time, estimate gap),
+ * Decimals kept for values ForgeDB derives itself (self time, estimate gap),
  * which would otherwise carry floating point noise such as 3.0000000000000004.
  * Costs and row counts are written exactly as the database reported them.
  */

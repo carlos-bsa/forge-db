@@ -521,7 +521,7 @@ fn resolve_default_schema<'a>(
 }
 
 pub async fn run_mcp_server() {
-    eprintln!("[MCP] Starting Tabularis MCP Server...");
+    eprintln!("[MCP] Starting ForgeDB MCP Server...");
 
     termination::stop_plugins_on_termination_signal();
     register_drivers_for_mcp().await;
@@ -1253,7 +1253,7 @@ async fn tool_run_query(
     )?;
     if config::is_connection_readonly(config, &conn.id) && kind != "select" {
         audit.status = "blocked_readonly".to_string();
-        let msg = "Query blocked by Tabularis read-only mode. Enable writes for this connection in Settings → MCP → Read-only mode.".to_string();
+        let msg = "Query blocked by ForgeDB read-only mode. Enable writes for this connection in Settings → MCP → Read-only mode.".to_string();
         audit.error = Some(msg.clone());
         return Err(JsonRpcError {
             code: -32000,
@@ -1279,7 +1279,7 @@ async fn tool_run_query(
         // `mcp_approval_timeout_seconds` (default 120s) for nothing.
         if !heartbeat::is_alive() {
             audit.status = "host_unavailable".to_string();
-            let msg = "Tabularis app is not running — open it to approve writes".to_string();
+            let msg = "ForgeDB app is not running — open it to approve writes".to_string();
             audit.error = Some(msg.clone());
             return Err(JsonRpcError {
                 code: -32000,
@@ -1367,7 +1367,7 @@ async fn tool_run_query(
                         if config::is_connection_readonly(config, &conn.id) && new_kind != "select"
                         {
                             audit.status = "blocked_readonly".to_string();
-                            let msg = "Edited query blocked by Tabularis read-only mode. Enable writes for this connection in Settings → MCP → Read-only mode.".to_string();
+                            let msg = "Edited query blocked by ForgeDB read-only mode. Enable writes for this connection in Settings → MCP → Read-only mode.".to_string();
                             audit.error = Some(msg.clone());
                             return Err(JsonRpcError {
                                 code: -32000,
@@ -1397,7 +1397,7 @@ async fn tool_run_query(
             Ok(PollOutcome::TimedOut) => {
                 audit.status = "timeout".to_string();
                 let msg = format!(
-                    "Approval timed out after {}s — open Tabularis to approve writes",
+                    "Approval timed out after {}s — open ForgeDB to approve writes",
                     timeout_secs
                 );
                 audit.error = Some(msg.clone());
@@ -1410,7 +1410,7 @@ async fn tool_run_query(
             Ok(PollOutcome::HostUnavailable) => {
                 audit.status = "host_unavailable".to_string();
                 let msg =
-                    "Tabularis app closed during approval — open it to approve writes".to_string();
+                    "ForgeDB app closed during approval — open it to approve writes".to_string();
                 audit.error = Some(msg.clone());
                 return Err(JsonRpcError {
                     code: -32000,

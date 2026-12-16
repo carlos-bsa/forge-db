@@ -13,7 +13,7 @@ let appearanceSettings: Partial<Settings> = {};
 
 const lightTheme = {
     id: 'tabularis-light',
-    name: 'Tabularis Light',
+    name: 'ForgeDB Light',
     monacoTheme: {base: 'vs'},
     colors: {
         accent: {primary: '#007acc', secondary: '#0098ff'},
@@ -23,7 +23,7 @@ const lightTheme = {
 };
 const darkTheme = {
     id: 'tabularis-dark',
-    name: 'Tabularis Dark',
+    name: 'ForgeDB Dark',
     monacoTheme: {base: 'vs-dark'},
     colors: {
         accent: {primary: '#007acc', secondary: '#0098ff'},
@@ -110,7 +110,7 @@ describe('AppearanceTab theme mode', () => {
                 <AppearanceTab />
             </MemoryRouter>,
         );
-        expect(screen.getByText('Tabularis Light').closest('button')).toBeDisabled();
+        expect(screen.getByText('ForgeDB Light').closest('button')).toBeDisabled();
     });
 
     it('surfaces preference save failures instead of an unhandled promise', async () => {
@@ -130,8 +130,8 @@ describe('AppearanceTab theme mode', () => {
                 <AppearanceTab />
             </MemoryRouter>,
         );
-        expect(screen.getByText('Tabularis Dark')).toBeTruthy();
-        expect(screen.getByText('Tabularis Light')).toBeTruthy();
+        expect(screen.getByText('ForgeDB Dark')).toBeTruthy();
+        expect(screen.getByText('ForgeDB Light')).toBeTruthy();
         expect(screen.queryByText('settings.lightTheme')).toBeNull();
     });
 
@@ -270,12 +270,12 @@ describe('AppearanceTab theme mode', () => {
         );
         // Light picker: only light themes
         const lightSection = screen.getByText('settings.lightTheme').parentElement!;
-        expect(lightSection.textContent).toContain('Tabularis Light');
-        expect(lightSection.textContent).not.toContain('Tabularis Dark');
+        expect(lightSection.textContent).toContain('ForgeDB Light');
+        expect(lightSection.textContent).not.toContain('ForgeDB Dark');
         // Dark picker: only dark themes
         const darkSection = screen.getByText('settings.darkTheme').parentElement!;
-        expect(darkSection.textContent).toContain('Tabularis Dark');
-        expect(darkSection.textContent).not.toContain('Tabularis Light');
+        expect(darkSection.textContent).toContain('ForgeDB Dark');
+        expect(darkSection.textContent).not.toContain('ForgeDB Light');
     });
 
     it('updates lightThemeId when a light theme is picked', () => {
@@ -288,7 +288,7 @@ describe('AppearanceTab theme mode', () => {
         const lightSection = screen.getByText('settings.lightTheme').parentElement!;
         fireEvent.click(
             Array.from(lightSection.querySelectorAll('button')).find((b) =>
-                b.textContent?.includes('Tabularis Light'),
+                b.textContent?.includes('ForgeDB Light'),
             )!,
         );
         expect(updateSettings).toHaveBeenCalledWith({

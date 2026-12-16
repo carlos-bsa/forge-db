@@ -441,7 +441,7 @@ fn runtime_check_refuses_older_hosts_with_both_versions_named() {
 
     assert_eq!(
         error,
-        "Plugin 'sqlserver' requires Tabularis 0.23.0 or newer, but this is Tabularis 0.22.0. Update Tabularis to use this plugin."
+        "Plugin 'sqlserver' requires ForgeDB 0.23.0 or newer, but this is ForgeDB 0.22.0. Update ForgeDB to use this plugin."
     );
 }
 
@@ -484,7 +484,7 @@ fn runtime_verdict_refuses_older_release_hosts() {
     assert_eq!(
         evaluate_min_runtime_version("sqlserver", Some("0.23.0"), "0.22.0", false),
         RuntimeVersionVerdict::Incompatible(
-            "Plugin 'sqlserver' requires Tabularis 0.23.0 or newer, but this is Tabularis 0.22.0. Update Tabularis to use this plugin.".to_string()
+            "Plugin 'sqlserver' requires ForgeDB 0.23.0 or newer, but this is ForgeDB 0.22.0. Update ForgeDB to use this plugin.".to_string()
         )
     );
 }
@@ -496,7 +496,7 @@ fn runtime_verdict_overrides_in_development_builds_and_says_so() {
     let RuntimeVersionVerdict::DevOverride(message) = verdict else {
         panic!("development builds must override, got {verdict:?}");
     };
-    assert!(message.starts_with("Plugin 'sqlserver' requires Tabularis 0.23.0 or newer"));
+    assert!(message.starts_with("Plugin 'sqlserver' requires ForgeDB 0.23.0 or newer"));
     assert!(message.ends_with("Loaded anyway because this is a development build."));
 }
 

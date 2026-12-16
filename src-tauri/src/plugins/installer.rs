@@ -28,7 +28,7 @@ struct InstalledPluginManifest {
     /// The registry guarantees `version` in the manifest (`.tabularium`).
     version: String,
     description: String,
-    /// First Tabularis release this plugin can run on, if it declares one.
+    /// First ForgeDB release this plugin can run on, if it declares one.
     #[serde(default)]
     min_runtime_version: Option<String>,
 }
@@ -46,7 +46,7 @@ pub fn get_plugins_dir() -> Result<PathBuf, String> {
 /// `tabularis` (the old `com.debba.tabularis` identifier). On Linux this equals
 /// the current directory, so callers must guard against migrating onto itself.
 fn legacy_plugins_dir() -> Option<PathBuf> {
-    ProjectDirs::from("com", "debba", "tabularis").map(|pd| pd.data_dir().join("plugins"))
+    ProjectDirs::from("com", "blacksmithagency", "forgedb").map(|pd| pd.data_dir().join("plugins"))
 }
 
 fn dir_has_entries(dir: &Path) -> bool {

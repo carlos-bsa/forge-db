@@ -106,7 +106,7 @@ impl MySqlWorkbenchImporter {
 }
 
 /// Parses `connections.xml`. Returns `None` when the file is unreadable or not
-/// XML. Connections Tabularis cannot represent (local sockets, other drivers)
+/// XML. Connections ForgeDB cannot represent (local sockets, other drivers)
 /// are skipped so one of them does not fail the whole import.
 fn read_connections(path: &Path) -> Option<Vec<ImportedConnection>> {
     let text = std::fs::read_to_string(path).ok()?;

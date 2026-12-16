@@ -26,7 +26,7 @@ describe('notebookSqlExport', () => {
 
             expect(out).not.toBeNull();
             const text = out as string;
-            expect(text.startsWith('-- Tabularis notebook: Revenue\n')).toBe(true);
+            expect(text.startsWith('-- ForgeDB notebook: Revenue\n')).toBe(true);
             expect(text).not.toContain('Explanation that must not leak');
             expect(text.indexOf('-- ---- Cell 1: First ----\nSELECT 1\n')).toBeGreaterThan(0);
             expect(text.indexOf('-- ---- Cell 3 ----\nSELECT 2\n')).toBeGreaterThan(
@@ -116,7 +116,7 @@ describe('notebookSqlExport', () => {
                 exportNotebookToSql('Ventes été 東京', [
                     sql('a', "SELECT '日本語 😀' AS ñ", {name: 'Résumé 😀'}),
                 ]) ?? '';
-            expect(text).toContain('-- Tabularis notebook: Ventes été 東京');
+            expect(text).toContain('-- ForgeDB notebook: Ventes été 東京');
             expect(text).toContain("-- ---- Cell 1: Résumé 😀 ----\nSELECT '日本語 😀' AS ñ\n");
         });
 
@@ -152,7 +152,7 @@ describe('notebookSqlExport', () => {
 
         it('omits an empty or whitespace-only title and name', () => {
             const text = exportNotebookToSql(' \n ', [sql('a', 'SELECT 1', {name: '\n'})]) ?? '';
-            expect(text.startsWith('-- Tabularis notebook\n')).toBe(true);
+            expect(text.startsWith('-- ForgeDB notebook\n')).toBe(true);
             expect(text).toContain('-- ---- Cell 1 ----\n');
         });
     });

@@ -191,7 +191,7 @@ export const DatabaseProvider = ({children}: {children: ReactNode}) => {
     useEffect(() => {
         const updateTitle = async () => {
             try {
-                let title = 'tabularis';
+                let title = 'ForgeDB';
                 if (activeConnectionName && activeDatabaseName) {
                     const schemaSuffix =
                         activeSchema && activeCapabilities?.schemas === true

@@ -356,7 +356,7 @@ async fn live_chatgpt_inference_completes() {
     let text = super::generate(
         &model,
         "Reply with exactly: OK.",
-        "You are testing the Tabularis ChatGPT integration.",
+        "You are testing the ForgeDB ChatGPT integration.",
     )
     .await
     .expect("ChatGPT inference must reach response.completed.");

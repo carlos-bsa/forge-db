@@ -140,7 +140,7 @@ fn install_config_blocking(client_id: &str) -> Result<String, String> {
     if config.get("mcpServers").is_none() {
         config["mcpServers"] = json!({});
     }
-    config["mcpServers"]["tabularis"] = json!({
+    config["mcpServers"]["forgedb"] = json!({
         "command": executable,
         "args": ["--mcp"]
     });
@@ -216,7 +216,7 @@ fn is_tabularis_in_mcp_servers(path: &PathBuf) -> bool {
         .ok()
         .and_then(|content| serde_json::from_str::<Value>(&content).ok())
         .and_then(|config| config.get("mcpServers").cloned())
-        .is_some_and(|servers| servers.get("tabularis").is_some())
+        .is_some_and(|servers| servers.get("forgedb").is_some())
 }
 
 fn is_command_client_installed(path: &PathBuf) -> bool {
@@ -225,9 +225,9 @@ fn is_command_client_installed(path: &PathBuf) -> bool {
     }
     fs::read_to_string(path)
         .map(|content| {
-            content.contains("\"tabularis\"")
-                || content.contains("[mcp_servers.tabularis]")
-                || content.contains("[mcp_servers.\"tabularis\"]")
+            content.contains("\"forgedb\"")
+                || content.contains("[mcp_servers.forgedb]")
+                || content.contains("[mcp_servers.\"forgedb\"]")
         })
         .unwrap_or(false)
 }
@@ -240,14 +240,7 @@ fn build_command_client_invocation(
         "claude_code" => Some((
             "claude".to_string(),
             vec![
-                "mcp",
-                "add",
-                "--scope",
-                "user",
-                "tabularis",
-                executable,
-                "--",
-                "--mcp",
+                "mcp", "add", "--scope", "user", "forgedb", executable, "--", "--mcp",
             ]
             .into_iter()
             .map(str::to_string)
@@ -255,7 +248,7 @@ fn build_command_client_invocation(
         )),
         "codex" => Some((
             "codex".to_string(),
-            vec!["mcp", "add", "tabularis", "--", executable, "--mcp"]
+            vec!["mcp", "add", "forgedb", "--", executable, "--mcp"]
                 .into_iter()
                 .map(str::to_string)
                 .collect(),

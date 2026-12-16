@@ -485,7 +485,7 @@ export function exportNotebookToHtml(title: string, cells: NotebookCell[]): stri
   <h1>${escapeHtml(title)}</h1>
   ${body}
   <footer style="margin-top:3rem;padding-top:1rem;border-top:1px solid #21262d;font-size:.75rem;color:#484f58;">
-    Exported from Tabularis Notebook
+    Exported from ForgeDB Notebook
   </footer>
 </body>
 </html>`;

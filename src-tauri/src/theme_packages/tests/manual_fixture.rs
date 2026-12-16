@@ -38,7 +38,7 @@ async fn fixture_count(base: &str) -> u64 {
         .await
         .unwrap();
     assert_eq!(
-        response.headers().get("X-Tabularis-Theme-Fixture").unwrap(),
+        response.headers().get("X-ForgeDB-Theme-Fixture").unwrap(),
         "791"
     );
     response.json::<Value>().await.unwrap()["total"]

@@ -39,7 +39,7 @@
   },
   "serverFilePicker": {
     "title": "Jelajahi file server",
-    "subtitle": "Pilih file atau folder di host Tabularis",
+    "subtitle": "Pilih file atau folder di host ForgeDB",
     "roots": "Root yang dikonfigurasi",
     "empty": "Folder ini kosong",
     "fileName": "Nama file",
@@ -82,7 +82,7 @@
       "errorTooLarge": "Ruang penyimpanan untuk preset baru tidak cukup. Hapus beberapa preset terlebih dahulu.",
       "errorNotFound": "Preset ini sudah tidak ada",
       "errorLoading": "Preset masih dimuat. Coba lagi sebentar.",
-      "errorLoadFailed": "Preset tersimpan tidak dapat dimuat sehingga tidak dapat diubah. Mulai ulang Tabularis untuk mencoba lagi.",
+      "errorLoadFailed": "Preset tersimpan tidak dapat dimuat sehingga tidak dapat diubah. Mulai ulang ForgeDB untuk mencoba lagi.",
       "errorConflict": "Preset tidak dapat disimpan karena telah diubah di jendela lain. Coba lagi.",
       "errorSave": "Tidak dapat menyimpan preset: {{error}}"
     },
@@ -262,12 +262,12 @@
       "saveAs": "Simpan sebagai salinan…",
       "modified": {
         "title": "File berubah di disk",
-        "message": "{{name}} diubah di luar Tabularis sejak Anda membuka atau terakhir menyimpannya. Tidak ada yang ditulis. Timpa file dengan versi Anda, simpan versi Anda sebagai salinan, atau muat ulang versi di disk dan buang perubahan Anda.",
+        "message": "{{name}} diubah di luar ForgeDB sejak Anda membuka atau terakhir menyimpannya. Tidak ada yang ditulis. Timpa file dengan versi Anda, simpan versi Anda sebagai salinan, atau muat ulang versi di disk dan buang perubahan Anda.",
         "overwrite": "Timpa file"
       },
       "missing": {
         "title": "File tidak ada di disk",
-        "message": "{{name}} dihapus atau dipindahkan di luar Tabularis. Perubahan Anda tetap ada di editor. Buat ulang file dengan versi Anda, atau simpan sebagai salinan di tempat lain.",
+        "message": "{{name}} dihapus atau dipindahkan di luar ForgeDB. Perubahan Anda tetap ada di editor. Buat ulang file dengan versi Anda, atau simpan sebagai salinan di tempat lain.",
         "overwrite": "Buat ulang file"
       }
     }
@@ -542,7 +542,7 @@
     "historyInsightsSortAvgDuration": "Waktu rata-rata",
     "historyInsightsSortCallCount": "Jumlah panggilan",
     "historyInsightsRegressionsOnly": "Hanya regresi",
-    "historyInsightsClientObservedNote": "Waktu yang diamati klien dari kueri yang dijalankan di Tabularis ({{executions}} dalam jendela, {{stored}}/{{maxStored}} disimpan).",
+    "historyInsightsClientObservedNote": "Waktu yang diamati klien dari kueri yang dijalankan di ForgeDB ({{executions}} dalam jendela, {{stored}}/{{maxStored}} disimpan).",
     "historyInsightsMissingDurationsNote": "{{count}} eksekusi dalam jendela ini tidak memiliki durasi tercatat dan dikecualikan dari rata-rata waktu.",
     "historyInsightsRetentionCapWarning": "Batas penyimpanan riwayat ({{maxStored}}) tercapai; jendela perbandingan sebelumnya mungkin terpotong sebagian.",
     "historyInsightsEmptyWindow": "Tidak ada eksekusi kueri yang tercatat dalam jendela perbandingan yang dipilih.",
@@ -563,8 +563,8 @@
   },
   "mcp": {
     "title": "Integrasi Server MCP",
-    "subtitle": "Hubungkan Tabularis ke Claude Desktop, Cursor, dan lainnya",
-    "description": "Model Context Protocol (MCP) memungkinkan asisten AI (seperti Claude) terhubung ke alat lokal Anda. Tabularis menyediakan server MCP yang memungkinkan AI membaca skema database Anda dan menjalankan kueri dengan aman.",
+    "subtitle": "Hubungkan ForgeDB ke Claude Desktop, Cursor, dan lainnya",
+    "description": "Model Context Protocol (MCP) memungkinkan asisten AI (seperti Claude) terhubung ke alat lokal Anda. ForgeDB menyediakan server MCP yang memungkinkan AI membaca skema database Anda dan menjalankan kueri dengan aman.",
     "checking": "Memeriksa konfigurasi...",
     "configPath": "File Konfigurasi",
     "notFound": "File konfigurasi tidak ditemukan (buat secara manual)",
@@ -598,7 +598,7 @@
       "allowListDesc": "Semua koneksi lain tetap baca-saja. Hanya koneksi yang dicentang di sini yang boleh menjalankan penulisan.",
       "approvalTitle": "Gerbang persetujuan",
       "approvalMode": "Perlu persetujuan",
-      "approvalModeDesc": "Jeda penulisan (atau setiap kueri) dan minta pengguna menyetujuinya di Tabularis sebelum mencapai database.",
+      "approvalModeDesc": "Jeda penulisan (atau setiap kueri) dan minta pengguna menyetujuinya di ForgeDB sebelum mencapai database.",
       "modeOff": "Mati",
       "modeWritesOnly": "Hanya penulisan",
       "modeAll": "Semua kueri",
@@ -607,7 +607,7 @@
       "preflightExplain": "EXPLAIN pra-eksekusi",
       "preflightExplainDesc": "Jalankan EXPLAIN pada kueri sebelum menampilkan modal persetujuan agar pengguna melihat rencana eksekusinya.",
       "approvalAlwaysOnTop": "Bawa dialog persetujuan ke depan",
-      "approvalAlwaysOnTopDesc": "Saat tindakan MCP selain baca memerlukan persetujuan, bawa Tabularis ke depan dan pertahankan sementara di atas jendela lain.",
+      "approvalAlwaysOnTopDesc": "Saat tindakan MCP selain baca memerlukan persetujuan, bawa ForgeDB ke depan dan pertahankan sementara di atas jendela lain.",
       "approvalNotifySound": "Kirim notifikasi dan putar suara",
       "approvalNotifySoundDesc": "Tampilkan notifikasi sistem bawaan dan putar suara peringatan singkat saat ada permintaan persetujuan MCP baru."
     }
@@ -997,7 +997,7 @@
     "safetyConfirmationDelay": "Tunda konfirmasi keamanan",
     "safetyConfirmationDelayDesc": "Nonaktifkan tombol konfirmasi selama lima detik untuk kueri destruktif dan penulisan ke production.",
     "notifyLongQueries": "Beri tahu saat kueri panjang selesai",
-    "notifyLongQueriesDesc": "Kirim notifikasi desktop saat kueri selesai sementara Tabularis berjalan di latar belakang.",
+    "notifyLongQueriesDesc": "Kirim notifikasi desktop saat kueri selesai sementara ForgeDB berjalan di latar belakang.",
     "notifyLongQueriesThreshold": "Ambang notifikasi",
     "notifyLongQueriesThresholdDesc": "Hanya beri tahu untuk kueri yang berjalan setidaknya selama ini.",
     "formatter_title": "Formatter SQL",
@@ -1052,7 +1052,7 @@
     "starOnGithub": "Beri Bintang di GitHub",
     "ai": {
       "chatgpt": {
-        "description": "Hubungkan akun ChatGPT Plus atau Pro yang memenuhi syarat untuk memakai paket Anda bagi fitur AI Tabularis tanpa API key.",
+        "description": "Hubungkan akun ChatGPT Plus atau Pro yang memenuhi syarat untuk memakai paket Anda bagi fitur AI ForgeDB tanpa API key.",
         "account": "Akun ChatGPT",
         "continue": "Lanjutkan dengan ChatGPT",
         "addAccount": "Tambah akun",
@@ -1070,7 +1070,7 @@
       "description": "Konfigurasikan penyedia AI untuk mengaktifkan pembuatan SQL dari bahasa alami. Kunci disimpan dengan aman di keychain sistem Anda.",
       "enable": "Aktifkan Fitur AI",
       "enableDesc": "Tampilkan tombol AI Assist dan Explain di editor",
-      "providerHelp": "Pilih cara Tabularis terhubung ke AI.",
+      "providerHelp": "Pilih cara ForgeDB terhubung ke AI.",
       "planAccess": "Paket ChatGPT",
       "keyAccess": "API key",
       "localAccess": "Model lokal",
@@ -1228,9 +1228,9 @@
     "plugins": {
       "runtimeTitle": "Runtime plugin",
       "callTimeout": "Batas waktu panggilan",
-      "callTimeoutDesc": "Waktu maksimum Tabularis menunggu plugin menjawab satu permintaan (termasuk kueri). Atur 0 untuk menonaktifkan batas. Setiap plugin dapat mengganti nilai ini di pengaturannya sendiri.",
+      "callTimeoutDesc": "Waktu maksimum ForgeDB menunggu plugin menjawab satu permintaan (termasuk kueri). Atur 0 untuk menonaktifkan batas. Setiap plugin dapat mengganti nilai ini di pengaturannya sendiri.",
       "shutdownGrace": "Masa tenggang penghentian",
-      "shutdownGraceDesc": "Berapa lama Tabularis menunggu permintaan plugin yang sedang berjalan selesai sebelum menghentikan plugin (minimal 1 detik). Setiap plugin dapat mengganti nilai ini di pengaturannya sendiri.",
+      "shutdownGraceDesc": "Berapa lama ForgeDB menunggu permintaan plugin yang sedang berjalan selesai sebelum menghentikan plugin (minimal 1 detik). Setiap plugin dapat mengganti nilai ini di pengaturannya sendiri.",
       "title": "Plugin",
       "overviewTitle": "Pusat Plugin",
       "overviewDesc": "Pasang ekstensi, kelola driver plugin, dan kendalikan pengaturan runtime.",
@@ -1270,7 +1270,7 @@
       "manageThemes": "Kelola di Tampilan",
       "searchNoResults": "Tidak ada plugin yang cocok dengan pencarian Anda.",
       "version": "Versi",
-      "requiresVersion": "Memerlukan Tabularis ≥ {{version}}",
+      "requiresVersion": "Memerlukan ForgeDB ≥ {{version}}",
       "installedPlugins": "Plugin Terpasang",
       "installedDesc": "Aktifkan atau nonaktifkan driver database. Driver bawaan tidak dapat dinonaktifkan.",
       "remove": "Hapus",
@@ -1279,7 +1279,7 @@
       "enabled": "Aktif",
       "disabled": "Nonaktif",
       "openFolder": "Buka folder plugin",
-      "legacyGoogleSheetsOAuthHint": "Perbarui plugin Google Sheets untuk memulihkan masuk dengan Google di versi Tabularis ini.",
+      "legacyGoogleSheetsOAuthHint": "Perbarui plugin Google Sheets untuk memulihkan masuk dengan Google di versi ForgeDB ini.",
       "closePluginOverlay": "Tutup jendela plugin",
       "saveFileTitle": "Simpan file dari plugin",
       "saveFileMessage": "“{{plugin}}” ingin mengunduh “{{fileName}}” ({{size}}).",
@@ -1297,7 +1297,7 @@
         "subtitle": "Terjadi kesalahan saat mencopot plugin. Lihat detail di bawah."
       },
       "devRuntimeWarning": {
-        "title": "Build pengembangan: plugin \"{{plugin}}\" melewati pemeriksaan versi Tabularis"
+        "title": "Build pengembangan: plugin \"{{plugin}}\" melewati pemeriksaan versi ForgeDB"
       },
       "startError": {
         "title": "Plugin Gagal Dimulai",
@@ -1429,24 +1429,24 @@
       "changeFolder": "Ganti folder…",
       "openFolder": "Buka folder",
       "resetToDefault": "Gunakan lokasi default",
-      "concurrencyWarning": "Tabularis membaca folder ini saat dimulai. Hindari menjalankan dua instance pada folder yang sama secara bersamaan, misalnya di dua perangkat saat folder masih disinkronkan.",
+      "concurrencyWarning": "ForgeDB membaca folder ini saat dimulai. Hindari menjalankan dua instance pada folder yang sama secara bersamaan, misalnya di dua perangkat saat folder masih disinkronkan.",
       "newFolder": "Folder baru",
       "modeExisting": "Gunakan data yang sudah ada di folder ini",
-      "modeExistingDesc": "Folder ini sudah berisi data Tabularis, misalnya hasil sinkronisasi dari perangkat lain.",
+      "modeExistingDesc": "Folder ini sudah berisi data ForgeDB, misalnya hasil sinkronisasi dari perangkat lain.",
       "modeCopy": "Salin data saya saat ini ke folder ini",
       "modeCopyDesc": "File yang sudah ada di folder tetap dipertahankan. Plugin yang terpasang tidak disalin.",
       "modeEmpty": "Mulai dengan folder kosong",
       "apply": "Terapkan",
       "restartRequired": "Perlu dimulai ulang",
-      "restartRequiredDesc": "Tabularis akan menggunakan {{path}} setelah dimulai ulang.",
+      "restartRequiredDesc": "ForgeDB akan menggunakan {{path}} setelah dimulai ulang.",
       "restartNow": "Mulai ulang sekarang",
-      "restartServer": "Mulai ulang server Tabularis untuk menerapkan."
+      "restartServer": "Mulai ulang server ForgeDB untuk menerapkan."
     },
     "backup": {
       "title": "Cadangan",
       "directory": "Folder cadangan",
       "directoryDesc": "Belum ada folder yang dipilih.",
-      "serverDirectoryDesc": "Path folder di server. Cadangan ditulis di host Tabularis; aksi manual juga mengunduh salinan ke browser.",
+      "serverDirectoryDesc": "Path folder di server. Cadangan ditulis di host ForgeDB; aksi manual juga mengunduh salinan ke browser.",
       "chooseDirectory": "Pilih folder",
       "password": "Kata sandi cadangan",
       "passwordDesc": "Cadangan selalu dienkripsi. Kata sandi disimpan di keychain sistem.",
@@ -1492,8 +1492,8 @@
       "connectionProfilesSection": "Cadangan Profil Koneksi",
       "connectionProfilesDesc": "Cadangkan konfigurasi koneksi dan kredensial terenkripsi secara otomatis.",
       "databaseContentSection": "Cadangan Isi Database Terjadwal",
-      "databaseContentDesc": "Ekspor dump SQL harian dari sebuah database selama Tabularis berjalan.",
-      "dbBackupAppOpenNotice": "Cadangan isi database terjadwal berjalan selama Tabularis terbuka. (Layanan sistem yang diawasi direncanakan untuk milestone berikutnya).",
+      "databaseContentDesc": "Ekspor dump SQL harian dari sebuah database selama ForgeDB berjalan.",
+      "dbBackupAppOpenNotice": "Cadangan isi database terjadwal berjalan selama ForgeDB terbuka. (Layanan sistem yang diawasi direncanakan untuk milestone berikutnya).",
       "dbBackupEnable": "Aktifkan cadangan harian",
       "dbBackupEnableDesc": "Jalankan dump harian secara otomatis untuk koneksi yang dipilih.",
       "dbBackupConnection": "Koneksi database",
@@ -1557,7 +1557,7 @@
       "core_other": "{{count}} pembaruan inti tersedia",
       "plugins_one": "{{count}} pembaruan plugin tersedia",
       "plugins_other": "{{count}} pembaruan plugin tersedia",
-      "coreDetails": "Tabularis {{version}} tersedia. Buka Info untuk meninjau pembaruan inti.",
+      "coreDetails": "ForgeDB {{version}} tersedia. Buka Info untuk meninjau pembaruan inti.",
       "pluginDetails_one": "Pembaruan tersedia untuk: {{plugins}}",
       "pluginDetails_other": "Pembaruan tersedia untuk: {{plugins}}",
       "toastTitle": "Pembaruan plugin tersedia",
@@ -1581,10 +1581,10 @@
     "error": "Kesalahan Pembaruan",
     "currentVersion": "Versi saat ini",
     "managedByPackageManager": "Pembaruan dikelola oleh {{source}}",
-    "managedByPackageManagerDesc": "Gunakan package manager Anda untuk memperbarui Tabularis.",
+    "managedByPackageManagerDesc": "Gunakan package manager Anda untuk memperbarui ForgeDB.",
     "nightlyWarning": "Build nightly adalah pra-rilis yang tidak stabil. Hanya aset yang dibangun untuk kanal nightly yang dipasang.",
     "serverManagedTitle": "Pembaruan dikelola server",
-    "serverManagedDesc": "Browser tidak dapat mengganti binary server Tabularis. Minta administrator server untuk mengikuti panduan upgrade.",
+    "serverManagedDesc": "Browser tidak dapat mengganti binary server ForgeDB. Minta administrator server untuk mengikuti panduan upgrade.",
     "serverVersion": "Versi server",
     "serverBuild": "Build server",
     "openServerUpgradeGuide": "Buka panduan upgrade server"
@@ -1727,7 +1727,7 @@
     },
     "advanced": "Lanjutan",
     "pipesAsConcat": "Atur sql_mode PIPES_AS_CONCAT saat terhubung",
-    "pipesAsConcatHint": "Biarkan aktif — Tabularis otomatis melewatinya pada server yang menolaknya (Vitess/PlanetScale).",
+    "pipesAsConcatHint": "Biarkan aktif — ForgeDB otomatis melewatinya pada server yang menolaknya (Vitess/PlanetScale).",
     "chooseContext": "Pilih context...",
     "chooseK8s": "Pilih koneksi...",
     "chooseNamespace": "Pilih namespace...",
@@ -2648,7 +2648,7 @@
           "noOptions": "Tambahkan setidaknya satu pilihan",
           "required": "Nilai wajib diisi",
           "emptyNeedsNull": "Masukkan nilai atau centang NULL",
-          "unknownType": "Versi Tabularis ini tidak mengenali tipe ini"
+          "unknownType": "Versi ForgeDB ini tidak mengenali tipe ini"
         },
         "errors": {
           "invalid": "Parameter @{{name}} tidak dapat dikirim: {{reason}}",
@@ -3142,7 +3142,7 @@
   "community": {
     "title": "Bergabung dengan Komunitas",
     "subtitle": "Bantu tabularis berkembang",
-    "description": "Tabularis adalah proyek gratis dan open source. Jika menurut Anda bermanfaat, pertimbangkan untuk mendukung proyek ini dan terhubung dengan komunitas.",
+    "description": "ForgeDB adalah proyek gratis dan open source. Jika menurut Anda bermanfaat, pertimbangkan untuk mendukung proyek ini dan terhubung dengan komunitas.",
     "starTitle": "Beri Bintang di GitHub",
     "starDesc": "Bintang membantu orang lain menemukan proyek ini",
     "discordTitle": "Bergabung ke Discord",
@@ -3150,9 +3150,9 @@
     "dismiss": "Nanti saja"
   },
   "whatsNew": {
-    "supportTitle": "Halo, saya Andrea, pembuat Tabularis",
+    "supportTitle": "Halo, saya Andrea, pembuat ForgeDB",
     "supportStarAction": "Beri Bintang di GitHub",
-    "supportDescription": "Dengan mendukung TabularisDB di GitHub, Anda membantu mendanai pengembangan fitur baru dan menjaga agar Tabularis tetap menjadi proyek sumber terbuka.",
+    "supportDescription": "Dengan mendukung TabularisDB di GitHub, Anda membantu mendanai pengembangan fitur baru dan menjaga agar ForgeDB tetap menjadi proyek sumber terbuka.",
     "supportThanks": "Terima kasih telah menjadi bagian dari proyek ini!",
     "supportNeverShow": "Jangan tampilkan lagi",
     "supportHideError": "Tidak dapat menyimpan preferensi Anda. Coba lagi.",
@@ -3222,7 +3222,7 @@
       "sourceTableNotFound": "Tabel sumber tidak ditemukan.",
       "targetTableNotFound": "Tabel tujuan tidak ada. Transfer tidak pernah membuat tabel.",
       "sourceEqualsTarget": "Sumber dan tujuan adalah tabel yang sama.",
-      "targetIdentityUnverified": "Tabularis tidak dapat memastikan bahwa koneksi sumber dan tujuan menjangkau database yang berbeda, sehingga transfer diblokir untuk menghindari penulisan tabel ke dirinya sendiri.",
+      "targetIdentityUnverified": "ForgeDB tidak dapat memastikan bahwa koneksi sumber dan tujuan menjangkau database yang berbeda, sehingga transfer diblokir untuk menghindari penulisan tabel ke dirinya sendiri.",
       "unknownSourceColumn": "Kolom sumber tidak dikenal",
       "unknownTargetColumn": "Kolom tujuan tidak dikenal",
       "noTargetColumn": "Tidak ada kolom tujuan yang cocok; petakan atau lewati secara eksplisit",
@@ -3291,7 +3291,7 @@
     "rows": "Baris",
     "source": "Diekspor dari",
     "exported": "Diekspor pada",
-    "tabularisVersion": "Versi Tabularis",
+    "tabularisVersion": "Versi ForgeDB",
     "structureSource": "Sumber struktur",
     "structureSourceDriver": "Driver",
     "structureSourceGenerated": "Dibuat dari kolom",
@@ -3442,7 +3442,7 @@
       "processCount_other": "{{count}} proses sistem berjalan"
     },
     "tabularisProcess": {
-      "title": "Proses Tabularis",
+      "title": "Proses ForgeDB",
       "cpu": "CPU",
       "ram": "RAM",
       "diskRead": "Baca Disk/dtk",
@@ -3671,12 +3671,12 @@
     "approve": "Setujui",
     "deny": "Tolak",
     "notificationTitle": "Perlu persetujuan MCP",
-    "notificationBody": "Buka Tabularis untuk meninjau persetujuan MCP yang tertunda.",
+    "notificationBody": "Buka ForgeDB untuk meninjau persetujuan MCP yang tertunda.",
     "decisionFailed": "Tidak dapat mengirim keputusan: {{error}}"
   },
   "discordCallout": {
     "title": "Komunitas Discord yang baru!",
-    "body": "Kami baru saja meluncurkan wadah khusus untuk pengguna Tabularis. Dapatkan bantuan, bagikan tips, ikut menentukan roadmap.",
+    "body": "Kami baru saja meluncurkan wadah khusus untuk pengguna ForgeDB. Dapatkan bantuan, bagikan tips, ikut menentukan roadmap.",
     "cta": "Gabung sekarang",
     "dismiss": "Tutup"
   },
@@ -3824,7 +3824,7 @@
   },
   "deepLink": {
     "installTitle": "Pasang plugin dari registry",
-    "installSubtitle": "Sebuah registry Tabularium meminta Tabularis memasang plugin.",
+    "installSubtitle": "Sebuah registry Tabularium meminta ForgeDB memasang plugin.",
     "plugin": "Plugin",
     "version": "Versi",
     "registry": "Registry",
@@ -3907,7 +3907,7 @@
     },
     "keychain": {
       "summary": "Keychain sistem tidak tersedia",
-      "recovery": "Tabularis tidak dapat menjangkau penyimpanan kredensial OS untuk menyimpan kata sandi. Di Linux, pastikan penyedia Secret Service (GNOME Keyring, KWallet, KeePassXC) sedang berjalan dan tidak terkunci, atau nonaktifkan \"Simpan kata sandi di Keychain\" untuk koneksi ini."
+      "recovery": "ForgeDB tidak dapat menjangkau penyimpanan kredensial OS untuk menyimpan kata sandi. Di Linux, pastikan penyedia Secret Service (GNOME Keyring, KWallet, KeePassXC) sedang berjalan dan tidak terkunci, atau nonaktifkan \"Simpan kata sandi di Keychain\" untuk koneksi ini."
     }
   },
   "connectionTest": {
@@ -3950,7 +3950,7 @@
     "registryMismatch": "Paket ini milik registry lain. Ubah registry yang dikonfigurasi secara eksplisit sebelum memperbaruinya.",
     "importedTheme": "Tema yang diimpor",
     "manage": "Kelola tema",
-    "importJSON": "Impor JSON Tabularis",
+    "importJSON": "Impor JSON ForgeDB",
     "importVSCode": "Impor dari VS Code",
     "edit": "Edit tema pribadi",
     "localPackage": "Paket lokal",
@@ -4006,7 +4006,7 @@
     "downloads": "Unduhan: {{count}}",
     "downloadsUnavailable": "Jumlah unduhan tidak tersedia",
     "installedVersion": "Terpasang: {{version}}",
-    "minimumVersion": "Memerlukan Tabularis {{version}} atau lebih baru",
+    "minimumVersion": "Memerlukan ForgeDB {{version}} atau lebih baru",
     "incompatible": "Rilis ini tidak kompatibel atau tidak memiliki tepat satu aset universal.",
     "packageWarning": "Ini memengaruhi setiap varian di paket. Pilihan yang tersimpan dipertahankan dan dipulihkan saat tersedia kembali.",
     "deleteWarning": "Hapus tema pribadi ini? Pilihan aplikasi yang tersimpan untuknya akan menggunakan tema default.",
@@ -4014,7 +4014,7 @@
     "exportError": "Ekspor paket gagal; ekspor JSON mandiri tetap tersedia.",
     "runtimeWarning": "Masukkan rilis pertama yang benar-benar mendukung. Nomor build pengembangan bukan bukti kompatibilitas dengan klien lama.",
     "packageName": "Slug paket (huruf kecil)",
-    "minimumRuntime": "Versi minimum Tabularis",
+    "minimumRuntime": "Versi minimum ForgeDB",
     "license": "Teks lisensi dan atribusi",
     "rightsAcknowledged": "Saya telah memeriksa hak redistribusi dan atribusinya.",
     "groups": {
@@ -4240,7 +4240,7 @@
   "appMenu": {
     "checkForUpdates": "Periksa Pembaruan…",
     "settings": "Pengaturan…",
-    "website": "Situs Web Tabularis",
+    "website": "Situs Web ForgeDB",
     "reportIssue": "Laporkan Masalah…",
     "discord": "Komunitas Discord",
     "newConnection": "Koneksi Baru…",
@@ -4265,7 +4265,7 @@
     "terminateSession": "Akhiri",
     "readOnlyNotice": "Koneksi baca-saja",
     "readOnlyBlocked": "Diblokir pada koneksi baca-saja",
-    "currentSessionWarning": "Ini adalah sesi Tabularis sendiri. Menghentikannya dapat mengganggu koneksi saat ini.",
+    "currentSessionWarning": "Ini adalah sesi ForgeDB sendiri. Menghentikannya dapat mengganggu koneksi saat ini.",
     "columns": {
       "id": "ID",
       "user": "Pengguna",

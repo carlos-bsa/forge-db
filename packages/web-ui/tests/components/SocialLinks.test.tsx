@@ -12,23 +12,9 @@ vi.mock('@/hooks/usePlatformCapabilities', () => ({
 }));
 
 describe('SOCIAL_LINKS', () => {
-    it('includes every project social network with a valid https URL', () => {
-        const labels = SOCIAL_LINKS.map((l) => l.label);
-        expect(labels).toEqual(['GitHub', 'Discord', 'X', 'Bluesky', 'Mastodon', 'LinkedIn']);
-        for (const link of SOCIAL_LINKS) {
-            expect(link.href).toMatch(/^https:\/\//);
-        }
-    });
-
-    it('sources its URLs from the generated links config', () => {
-        const byLabel = Object.fromEntries(SOCIAL_LINKS.map((l) => [l.label, l.href]));
-        expect(byLabel.GitHub).toBe(LINKS.GITHUB);
-        expect(byLabel.Discord).toBe(LINKS.DISCORD);
-        expect(byLabel.X).toBe(LINKS.X);
-        expect(byLabel.Bluesky).toBe(LINKS.BLUESKY);
-        expect(byLabel.Mastodon).toBe(LINKS.MASTODON);
-        expect(byLabel.LinkedIn).toBe('https://www.linkedin.com/company/tabularisdb');
-        expect(byLabel.LinkedIn).toBe(LINKS.LINKEDIN);
+    it('links only to ForgeDB on GitHub', () => {
+        expect(SOCIAL_LINKS.map((l) => [l.label, l.href])).toEqual([['GitHub', LINKS.GITHUB]]);
+        expect(LINKS.GITHUB).toBe('https://github.com/carlos-bsa/forge-db');
     });
 });
 
@@ -52,17 +38,13 @@ describe('SocialLinks', () => {
     });
 
     it('omits networks listed in the exclude prop', () => {
-        render(<SocialLinks exclude={['GitHub', 'Discord']} />);
+        render(<SocialLinks exclude={['GitHub']} />);
         expect(screen.queryByRole('button', {name: 'GitHub'})).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', {name: 'Discord'})).not.toBeInTheDocument();
-        expect(screen.getByRole('button', {name: 'X'})).toBeInTheDocument();
-        expect(screen.getByRole('button', {name: 'Bluesky'})).toBeInTheDocument();
-        expect(screen.getByRole('button', {name: 'Mastodon'})).toBeInTheDocument();
     });
 
     it('opens the matching URL externally when a button is clicked', () => {
         render(<SocialLinks />);
-        fireEvent.click(screen.getByRole('button', {name: 'LinkedIn'}));
-        expect(openUrl).toHaveBeenCalledWith(LINKS.LINKEDIN);
+        fireEvent.click(screen.getByRole('button', {name: 'GitHub'}));
+        expect(openUrl).toHaveBeenCalledWith(LINKS.GITHUB);
     });
 });

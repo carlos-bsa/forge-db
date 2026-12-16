@@ -42,20 +42,20 @@ describe('PluginRuntimeWarningToasts', () => {
 
     it('shows one warning toast per queued backend warning', async () => {
         invokeMock.mockResolvedValue([
-            {plugin_id: 'sqlserver', message: 'requires Tabularis 0.23.0'},
-            {plugin_id: 'oracle', message: 'requires Tabularis 0.24.0'},
+            {plugin_id: 'sqlserver', message: 'requires ForgeDB 0.23.0'},
+            {plugin_id: 'oracle', message: 'requires ForgeDB 0.24.0'},
         ]);
 
         const {showToast} = renderWithToast();
 
         await waitFor(() => expect(showToast).toHaveBeenCalledTimes(2));
         expect(invokeMock).toHaveBeenCalledWith('get_plugin_runtime_warnings');
-        expect(showToast).toHaveBeenNthCalledWith(1, 'requires Tabularis 0.23.0', {
+        expect(showToast).toHaveBeenNthCalledWith(1, 'requires ForgeDB 0.23.0', {
             kind: 'warning',
             title: 'settings.plugins.devRuntimeWarning.title:sqlserver',
             duration: 12000,
         });
-        expect(showToast).toHaveBeenNthCalledWith(2, 'requires Tabularis 0.24.0', {
+        expect(showToast).toHaveBeenNthCalledWith(2, 'requires ForgeDB 0.24.0', {
             kind: 'warning',
             title: 'settings.plugins.devRuntimeWarning.title:oracle',
             duration: 12000,

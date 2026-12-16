@@ -30,7 +30,7 @@ export function redactCrashText(text: string): string {
 export function formatEditorCrashReport(report: EditorCrashReport): string {
     const sections = [
         `Message: ${report.message}`,
-        `Tabularis version: ${report.appVersion}`,
+        `ForgeDB version: ${report.appVersion}`,
         `Platform: ${report.platform}`,
         `Mode: ${report.mode}`,
         report.stack && `Error stack:\n${report.stack}`,

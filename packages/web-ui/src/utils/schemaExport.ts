@@ -646,7 +646,7 @@ export const generateHtmlSchema = (
     const body: string[] = [`<h1>${escapeHtml(title)}</h1>`];
     body.push(
         `<p class="muted">${sorted.length} ${sorted.length === 1 ? 'table' : 'tables'}. ` +
-            'Exported from Tabularis.</p>',
+            'Exported from ForgeDB.</p>',
     );
     body.push(htmlNote(options.notes?.projectNote));
 

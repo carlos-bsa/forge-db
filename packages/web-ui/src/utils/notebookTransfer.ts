@@ -5,7 +5,7 @@ import {exportNotebookToHtml} from './notebookHtmlExport';
 import {exportNotebookToMarkdown} from './notebookMarkdownExport';
 import {exportNotebookToSql} from './notebookSqlExport';
 
-const NOTEBOOK_FILTER = [{name: 'Tabularis Notebook', extensions: ['tabularis-notebook']}] as const;
+const NOTEBOOK_FILTER = [{name: 'ForgeDB Notebook', extensions: ['tabularis-notebook']}] as const;
 const HTML_FILTER = [{name: 'HTML', extensions: ['html']}] as const;
 const SQL_FILTER = [{name: 'SQL', extensions: ['sql']}] as const;
 const MARKDOWN_FILTER = [{name: 'Markdown', extensions: ['md']}] as const;

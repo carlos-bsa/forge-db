@@ -10,7 +10,7 @@ pub fn resolve_web_root(explicit_root: Option<&Path>) -> Result<PathBuf, String>
     }
 
     let executable = std::env::current_exe()
-        .map_err(|error| format!("Failed to locate the Tabularis executable: {error}"))?;
+        .map_err(|error| format!("Failed to locate the ForgeDB executable: {error}"))?;
     let candidates = candidate_web_roots(&executable, Path::new(DEVELOPMENT_WEB_ROOT));
 
     for candidate in &candidates {
@@ -37,7 +37,7 @@ pub(crate) fn candidate_web_roots(executable: &Path, development_root: &Path) ->
         candidates.push(executable_dir.join("web-ui"));
 
         if let Some(installation_root) = executable_dir.parent() {
-            // macOS: Tabularis.app/Contents/MacOS -> Contents/Resources/web-ui.
+            // macOS: ForgeDB.app/Contents/MacOS -> Contents/Resources/web-ui.
             candidates.push(installation_root.join("Resources/web-ui"));
             // Linux packages: /usr/bin -> /usr/lib/tabularis/web-ui.
             candidates.push(installation_root.join("lib/tabularis/web-ui"));

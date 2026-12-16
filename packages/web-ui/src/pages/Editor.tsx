@@ -1095,7 +1095,7 @@ export const Editor = ({commandScopeId}: EditorProps) => {
     useEffect(() => {
         const updateTitle = async () => {
             try {
-                let title = 'tabularis';
+                let title = 'ForgeDB';
                 if (activeConnectionName && activeDatabaseName) {
                     const schemaSuffix =
                         activeSchema && activeCapabilities?.schemas === true

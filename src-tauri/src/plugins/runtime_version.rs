@@ -1,6 +1,6 @@
 //! Host runtime version gate for installed plugins.
 //!
-//! A plugin manifest may declare `min_runtime_version`, the first Tabularis
+//! A plugin manifest may declare `min_runtime_version`, the first ForgeDB
 //! release that ships every host feature the plugin relies on. The registry
 //! validates the field, but nothing stopped an older host from loading such a
 //! plugin and failing later at runtime. This module refuses the plugin up
@@ -12,7 +12,7 @@ use once_cell::sync::Lazy;
 use semver::Version;
 use serde::Serialize;
 
-/// Version of the running Tabularis host.
+/// Version of the running ForgeDB host.
 pub const HOST_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Development builds load incompatible plugins anyway so new host features
@@ -145,7 +145,7 @@ pub fn check_min_runtime_version(
 
     if host < required {
         return Err(format!(
-            "Plugin '{}' requires Tabularis {} or newer, but this is Tabularis {}. Update Tabularis to use this plugin.",
+            "Plugin '{}' requires ForgeDB {} or newer, but this is ForgeDB {}. Update ForgeDB to use this plugin.",
             plugin_id, required, host
         ));
     }

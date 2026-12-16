@@ -134,7 +134,7 @@ defineTransportContractSuite('Tauri adapter mock', serializationFixture, async (
                     id: 'postgres-driver',
                     name: 'PostgreSQL Driver',
                     description: 'Contract plugin',
-                    author: 'Tabularis',
+                    author: 'ForgeDB',
                     homepage: 'https://example.com/postgres-driver',
                     latest_version: '1.2.3',
                     releases: [
@@ -155,7 +155,7 @@ defineTransportContractSuite('Tauri adapter mock', serializationFixture, async (
                 id: 'postgres-driver',
                 name: 'PostgreSQL Driver',
                 description: 'Contract plugin',
-                author: 'Tabularis',
+                author: 'ForgeDB',
                 homepage: 'https://example.com/postgres-driver',
                 latest_version: '1.2.3',
                 releases: [

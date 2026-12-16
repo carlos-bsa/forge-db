@@ -1,12 +1,12 @@
 # PostgreSQL Driver
 
-The built-in PostgreSQL driver has been removed from Tabularis core.
+The built-in PostgreSQL driver has been removed from ForgeDB core.
 
 PostgreSQL connections are now handled exclusively by the standalone
 [`tabularis-postgresql-plugin`](https://github.com/TabularisDB/tabularis-postgresql-plugin).
 
 Changes to the PostgreSQL driver implementation, and the tests that cover it,
-belong in that plugin repository, not here. Tabularis core still owns the
+belong in that plugin repository, not here. ForgeDB core still owns the
 host-side integration with plugin drivers, including the force-migration of
 saved `postgres` connections to `postgresql`, the host-to-plugin contract
 tests (for example `src-tauri/tests/socket_integration.rs`) and the PostgreSQL

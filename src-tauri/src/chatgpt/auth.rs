@@ -136,11 +136,11 @@ pub(crate) async fn callback(
             Some((parsed, denied))
         });
         let (status, body) = if parsed.as_ref().is_some_and(|(result, _)| result.is_ok()) {
-            ("200 OK", "Return to Tabularis to finish connecting your ChatGPT account. You can close this tab.")
+            ("200 OK", "Return to ForgeDB to finish connecting your ChatGPT account. You can close this tab.")
         } else {
             (
                 "400 Bad Request",
-                "This ChatGPT sign-in callback could not be accepted. Return to Tabularis.",
+                "This ChatGPT sign-in callback could not be accepted. Return to ForgeDB.",
             )
         };
         let reply = format!("HTTP/1.1 {status}\r\nContent-Type: text/plain; charset=utf-8\r\nCache-Control: no-store\r\nContent-Security-Policy: default-src 'none'\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{body}", body.len());

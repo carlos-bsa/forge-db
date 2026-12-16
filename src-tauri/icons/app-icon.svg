@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- ForgeDB, in the style of ForgeSites' and ForgeGIT's icons: Inter 800 "D" on a charcoal tile with a gold rim and bar. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#242628"/>
+      <stop offset="1" stop-color="#131516"/>
+    </linearGradient>
+  </defs>
+  <rect x="108.4" y="108.4" width="807.1" height="807.1" rx="177.3" fill="url(#tile)" stroke="#A68254" stroke-width="16.9"/>
+  <path fill="#FFFFFF" transform="translate(512.00 459.66) scale(0.25162 -0.25162) translate(-756.50 -745.00)" d="M664 0C1117 0 1397 280 1397 745C1397 1210 1117 1490 664 1490H116V0ZM469 302V1188H644C905 1188 1044 1068 1044 745C1044 422 905 302 649 302Z"/>
+  <rect x="376.9" y="728.1" width="270.2" height="50.7" rx="25.3" fill="#C9A46E"/>
+</svg>

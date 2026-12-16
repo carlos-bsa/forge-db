@@ -1,6 +1,6 @@
 //! Line-based wire protocol between the askpass client (this same binary,
 //! re-executed by ssh as its `SSH_ASKPASS` helper) and the askpass server
-//! running inside the main Tabularis process.
+//! running inside the main ForgeDB process.
 //!
 //! Every message is a single line. Prompt and response text is escaped so a
 //! message can never contain a raw newline.

@@ -19,7 +19,7 @@ const body = [
     '| #861 Catppuccin (Latte and Mocha) | good first issue | ✅ Done ([registry](https://example.test)) |',
     '| #863 Rosé Pine (Dawn and Main) | good first issue | 🔧 Approved, registry submission pending |',
     '',
-    'Tabularis is available in 3 languages.',
+    'ForgeDB is available in 3 languages.',
     'with `en.json` as the reference (2,344 strings today).',
     '| Italian | `it.json` | 72 |',
 ].join('\n');

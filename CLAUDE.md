@@ -1,1 +1,77 @@
-AGENTS.md
+# ForgeDB: project notes
+
+Read this before changing anything. It records **what ForgeDB is and the decisions behind
+it**, so the reasoning isn't lost between people or AI sessions. The code's own rules
+(Tabularis's) are in [AGENTS.md](AGENTS.md) and `.rules/`: follow them. When a decision
+changes, update this file in the same commit.
+
+## What it is
+
+ForgeDB is Blacksmith Agency's (BSA) database client, the third app beside ForgeSites
+(`carlos-bsa/forge-sites`, local WordPress sites in WSL) and ForgeGIT (`carlos-bsa/forge-git`,
+git client). It is a fork of [Tabularis](https://github.com/TabularisDB/tabularis)
+(Tauri 2: Rust in `src-tauri/`, React in `packages/web-ui/`), started from Tabularis 0.36.0
+(commit `c413e659`, which is `main`'s first state in this repo). Carlos asked for it on
+2026-12-16: "a clone of Tabularis, rebranded for BSA".
+
+## Licence (Apache-2.0): what it asks
+
+- Keep `LICENSE` (Apache-2.0) and the copyright notices in the code.
+- `NOTICE` says ForgeDB is a modified Tabularis and what changed; keep it, add to it when
+  something big changes.
+- Apache-2.0 gives no right to Tabularis's name or logo (section 6), which is why the app
+  shows ForgeDB everywhere and says "built on Tabularis" only as attribution (Settings → Info).
+
+## Rebrand: what was renamed and what wasn't
+
+Renamed (what people see, and what would clash with Tabularis installed on the same machine):
+- `productName` ForgeDB, `mainBinaryName` forgedb, identifier
+  `com.blacksmithagency.forgedb`, window titles, every "Tabularis" in the UI's languages
+  and in Rust messages (`perl -pi -e 's/\bTabularis\b(?!DB)/ForgeDB/g'`).
+- Data folder (`paths.rs`, `ProjectDirs("", "", "forgedb")`), plugin folder
+  (`plugins/installer.rs`), keychain service `forgedb` (`keychain_utils.rs`,
+  `runtime/secrets.rs`, `backup/mod.rs`), MCP server name `forgedb` (`mcp_host.rs`),
+  link scheme `forgedb://` (`tauri.conf.json`, `plugins/deep_link.rs`,
+  `transport/desktop/mod.rs`).
+- Colours: the built-in `tabularis-dark` / `tabularis-light` themes (ids kept, names
+  **ForgeDB Dark/Light**) use ForgeGIT's palette: page `#161718`, panels `#1b1d1e`, gold
+  accent `#c9a46e` (`#806339` where white text sits on it; `#a68254` rim). They must pass
+  `pnpm test:contrast`; their golden render is `tests/fixtures/themes/builtin-rendering.json`.
+- Icon: the ForgeSites/ForgeGIT design with a **D** (Inter ExtraBold on a charcoal tile, gold
+  rim and bar). Source `src-tauri/icons/app-icon.svg`; `node tools/icons/render.mjs` makes
+  every size, `icon.ico`, `icon.icns` and the web UI's `logo.svg`/`logo-sm.png`.
+- Removed: Discord button and callout, the first-run "Join the community" window,
+  sponsorship in What's New, social links but GitHub, the Tabularis roadmap in Info, and every
+  upstream workflow (winget, snap, AUR, flatpak, docker, npm, nightly, signing, labels).
+
+Kept on purpose (renaming would break compatibility or is invisible):
+- Code identifiers (`TabularisClient`, `@tabularis/*` packages, `tabularis_lib`, the cargo
+  package `tabularis`, `TABULARIS_*` env vars, event names, storage keys).
+- File formats: `-- Tabularis table export` headers, `.tabularis-notebook`, the Tabularis
+  JSON export (so files from Tabularis import into ForgeDB), theme package format.
+- The plugin registry (Tabularis's): ForgeDB installs Tabularis plugins.
+- **The version line.** ForgeDB's version is Tabularis's (0.36.0 first). Plugins and theme
+  packages declare `min_tabularis_version` and are checked against the app version, so a
+  ForgeDB 0.1.0 would refuse them.
+
+## Releases and updates
+
+Same model as ForgeSites and ForgeGIT: one releases-only repo per app.
+- `.github/workflows/build.yml`: a push to `main` whose `package.json` version has no
+  release builds the Windows NSIS setup (`ForgeDB_<v>_x64-setup.exe`, plus a zip because
+  Carlos can't download bare .exe files), releases it here (private) and publishes it to
+  **`carlos-bsa/forge-db-releases`** (public) with `latest.json`, and copies `CHANGELOG.md`
+  there for What's New. Release notes are the version's section of `CHANGELOG.md`.
+- To release: bump `version` in `package.json`, run `node scripts/sync-version.js` (updates
+  tauri.conf.json, Cargo.toml, web-ui), add the CHANGELOG section, push to main.
+- The app's updater (Tauri) reads
+  `https://github.com/carlos-bsa/forge-db-releases/releases/latest/download/latest.json`
+  (public: no token in the app) and checks the signature against `plugins.updater.pubkey`.
+  `updater.rs` `GITHUB_REPO` (the "what's new / download" check) points there too.
+- Secrets in forge-db: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`
+  (the key pair was made for ForgeDB on 2026-12-16; losing it means installed copies can't
+  update), `RELEASES_TOKEN` (Contents read/write on forge-db-releases).
+- **Windows only** for now, like ForgeGIT. The Windows setup is not code-signed
+  (SmartScreen warns). macOS/Linux builds can be added from Tabularis's old build.yml (git
+  history) when needed.
+- The "nightly" release channel in Settings is Tabularis's; ForgeDB publishes no nightlies.

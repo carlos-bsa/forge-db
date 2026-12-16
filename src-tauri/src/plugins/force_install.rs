@@ -147,7 +147,7 @@ pub(crate) fn is_version_compatible(min_version: &str, app_version: &str) -> boo
     ) {
         (Ok(min_ver), Ok(app_ver)) => {
             if app_ver < min_ver {
-                log::warn!("{LOG_PREFIX} min Tabularis {min_version} exceeds app {app_version}");
+                log::warn!("{LOG_PREFIX} min ForgeDB {min_version} exceeds app {app_version}");
                 false
             } else {
                 true
@@ -275,7 +275,7 @@ pub async fn migrate_ready_connections(runtime: &RuntimeContext) -> bool {
 
 /// Install (and activate) `plugin_id` unless a current copy is already
 /// installed (an older one is updated) or the latest release needs a newer
-/// Tabularis. Every failure path logs and returns,
+/// ForgeDB. Every failure path logs and returns,
 /// so a caller never has to handle one.
 pub async fn ensure_plugin_installed(runtime: &RuntimeContext, plugin_id: &str) {
     if installed_plugin_is_current(&runtime.paths.plugins_dir(), plugin_id) {
@@ -343,7 +343,7 @@ pub(crate) fn persist_activation(runtime: &RuntimeContext, plugin_id: &str) -> R
 
 /// Whether the latest release of `plugin_id` supports this app's version.
 /// `install_plugin` does not check `min_tabularis_version` itself, so without
-/// this an unattended install could leave a plugin that needs a newer Tabularis
+/// this an unattended install could leave a plugin that needs a newer ForgeDB
 /// installed but unusable. An unreachable registry counts as compatible, so a
 /// network blip does not permanently block an otherwise-fine install.
 async fn plugin_compatible_with_this_app(runtime: &RuntimeContext, plugin_id: &str) -> bool {

@@ -480,7 +480,7 @@ fn parse_ssl_properties(el: Node) -> Option<ImportedSsl> {
 }
 
 /// DataGrip stores modes as enum names (`REQUIRE`, `VERIFY_CA`, `VERIFY_FULL`).
-/// Map them onto the lowercase, hyphenated values Tabularis uses so the
+/// Map them onto the lowercase, hyphenated values ForgeDB uses so the
 /// backend's strict SSL mode parsing accepts them.
 fn normalize_ssl_mode(raw: &str) -> String {
     raw.trim().to_ascii_lowercase().replace('_', "-")

@@ -52,7 +52,7 @@ pub enum ImportItemStatus {
     },
 }
 
-/// Build the preview. `registered_ids` is the set of drivers Tabularis can use
+/// Build the preview. `registered_ids` is the set of drivers ForgeDB can use
 /// right now (built-in + plugins); `file_exists` lets tests stub path checks.
 pub fn analyze(
     envelope: &ImportEnvelope,

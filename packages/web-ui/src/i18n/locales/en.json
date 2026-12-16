@@ -39,7 +39,7 @@
   },
   "serverFilePicker": {
     "title": "Browse server files",
-    "subtitle": "Select a file or folder on the Tabularis host",
+    "subtitle": "Select a file or folder on the ForgeDB host",
     "roots": "Configured roots",
     "empty": "This folder is empty",
     "fileName": "File name",
@@ -82,7 +82,7 @@
       "errorTooLarge": "Not enough room to save more presets. Delete some first.",
       "errorNotFound": "This preset no longer exists",
       "errorLoading": "Saved presets are still loading. Try again in a moment.",
-      "errorLoadFailed": "Saved presets could not be loaded, so they cannot be changed. Restart Tabularis to try again.",
+      "errorLoadFailed": "Saved presets could not be loaded, so they cannot be changed. Restart ForgeDB to try again.",
       "errorConflict": "Couldn't save the preset because it was changed in another window. Please try again.",
       "errorSave": "Could not save presets: {{error}}"
     },
@@ -262,12 +262,12 @@
       "saveAs": "Save as copy…",
       "modified": {
         "title": "File changed on disk",
-        "message": "{{name}} was modified outside Tabularis since you opened or last saved it. Nothing was written. Overwrite the file with your version, save your version as a copy, or reload the disk version and discard your edits.",
+        "message": "{{name}} was modified outside ForgeDB since you opened or last saved it. Nothing was written. Overwrite the file with your version, save your version as a copy, or reload the disk version and discard your edits.",
         "overwrite": "Overwrite file"
       },
       "missing": {
         "title": "File missing on disk",
-        "message": "{{name}} was deleted or moved outside Tabularis. Your edits are kept in the editor. Recreate the file with your version, or save it as a copy elsewhere.",
+        "message": "{{name}} was deleted or moved outside ForgeDB. Your edits are kept in the editor. Recreate the file with your version, or save it as a copy elsewhere.",
         "overwrite": "Recreate file"
       }
     }
@@ -543,7 +543,7 @@
     "historyInsightsSortAvgDuration": "Average time",
     "historyInsightsSortCallCount": "Call count",
     "historyInsightsRegressionsOnly": "Regressions only",
-    "historyInsightsClientObservedNote": "Client-observed timings from queries executed in Tabularis ({{executions}} in window, {{stored}}/{{maxStored}} retained).",
+    "historyInsightsClientObservedNote": "Client-observed timings from queries executed in ForgeDB ({{executions}} in window, {{stored}}/{{maxStored}} retained).",
     "historyInsightsMissingDurationsNote": "{{count}} execution(s) in this window have no recorded duration and are excluded from timing averages.",
     "historyInsightsRetentionCapWarning": "History retention cap ({{maxStored}}) reached; the prior comparison window may be partially truncated.",
     "historyInsightsEmptyWindow": "No query executions recorded in the selected comparison window.",
@@ -564,8 +564,8 @@
   },
   "mcp": {
     "title": "MCP Server Integration",
-    "subtitle": "Connect Tabularis to Claude Desktop, Cursor, and more",
-    "description": "The Model Context Protocol (MCP) allows AI assistants (like Claude) to connect to your local tools. Tabularis exposes an MCP server that lets AI read your database schema and execute queries safely.",
+    "subtitle": "Connect ForgeDB to Claude Desktop, Cursor, and more",
+    "description": "The Model Context Protocol (MCP) allows AI assistants (like Claude) to connect to your local tools. ForgeDB exposes an MCP server that lets AI read your database schema and execute queries safely.",
     "checking": "Checking configuration...",
     "configPath": "Config File",
     "notFound": "Config file not found (create manually)",
@@ -599,7 +599,7 @@
       "allowListDesc": "All other connections stay read-only. Only the connections checked here may execute writes.",
       "approvalTitle": "Approval gate",
       "approvalMode": "Approval required",
-      "approvalModeDesc": "Pause writes (or every query) and ask the user to approve them inside Tabularis before they hit the database.",
+      "approvalModeDesc": "Pause writes (or every query) and ask the user to approve them inside ForgeDB before they hit the database.",
       "modeOff": "Off",
       "modeWritesOnly": "Writes only",
       "modeAll": "All queries",
@@ -608,7 +608,7 @@
       "preflightExplain": "Pre-flight EXPLAIN",
       "preflightExplainDesc": "Run an EXPLAIN against the query before showing the approval modal so the user sees the execution plan.",
       "approvalAlwaysOnTop": "Bring approval dialog to the front",
-      "approvalAlwaysOnTopDesc": "When a non-read MCP action needs approval, bring Tabularis to the front and keep it temporarily above other windows.",
+      "approvalAlwaysOnTopDesc": "When a non-read MCP action needs approval, bring ForgeDB to the front and keep it temporarily above other windows.",
       "approvalNotifySound": "Send notification and play sound",
       "approvalNotifySoundDesc": "Show a native system notification and play a short alert sound when a new MCP approval request arrives."
     }
@@ -998,7 +998,7 @@
     "safetyConfirmationDelay": "Delay safety confirmations",
     "safetyConfirmationDelayDesc": "Disable confirmation buttons for five seconds for destructive queries and production writes.",
     "notifyLongQueries": "Notify when long queries finish",
-    "notifyLongQueriesDesc": "Send a desktop notification when a query finishes while Tabularis is in the background.",
+    "notifyLongQueriesDesc": "Send a desktop notification when a query finishes while ForgeDB is in the background.",
     "notifyLongQueriesThreshold": "Notification threshold",
     "notifyLongQueriesThresholdDesc": "Only notify for queries that ran at least this long.",
     "formatter_title": "SQL Formatter",
@@ -1050,10 +1050,14 @@
     "followUs": "Follow Us",
     "followUsDesc": "Stay up to date and connect with the community on your favorite platform.",
     "version": "Version",
+    "aboutForgeDb": "Blacksmith Agency's database client for MySQL/MariaDB, PostgreSQL and SQLite, built on Tabularis.",
+    "sourceOnGithub": "Source on GitHub",
+    "basedOnTabularis": "Built on Tabularis",
+    "basedOnTabularisDesc": "ForgeDB is a fork of Tabularis by Andrea Debernardi and its contributors, under the Apache License 2.0.",
     "starOnGithub": "Star on GitHub",
     "ai": {
       "chatgpt": {
-        "description": "Connect an eligible ChatGPT Plus or Pro account to use your plan for Tabularis AI features without an API key.",
+        "description": "Connect an eligible ChatGPT Plus or Pro account to use your plan for ForgeDB AI features without an API key.",
         "account": "ChatGPT account",
         "continue": "Continue with ChatGPT",
         "addAccount": "Add account",
@@ -1071,7 +1075,7 @@
       "description": "Configure AI providers to enable natural language to SQL generation. Keys are stored securely in your system's keychain.",
       "enable": "Enable AI Features",
       "enableDesc": "Show AI Assist and Explain buttons in the editor",
-      "providerHelp": "Choose how Tabularis connects to AI.",
+      "providerHelp": "Choose how ForgeDB connects to AI.",
       "planAccess": "ChatGPT plan",
       "keyAccess": "API key",
       "localAccess": "Local models",
@@ -1229,9 +1233,9 @@
     "plugins": {
       "runtimeTitle": "Plugin runtime",
       "callTimeout": "Call timeout",
-      "callTimeoutDesc": "Maximum time Tabularis waits for a plugin to answer a single request (queries included). Set 0 to disable the limit. Each plugin can override this value in its own settings.",
+      "callTimeoutDesc": "Maximum time ForgeDB waits for a plugin to answer a single request (queries included). Set 0 to disable the limit. Each plugin can override this value in its own settings.",
       "shutdownGrace": "Shutdown grace period",
-      "shutdownGraceDesc": "How long Tabularis waits for in-flight plugin requests to finish before stopping the plugin (minimum 1 second). Each plugin can override this value in its own settings.",
+      "shutdownGraceDesc": "How long ForgeDB waits for in-flight plugin requests to finish before stopping the plugin (minimum 1 second). Each plugin can override this value in its own settings.",
       "title": "Plugins",
       "overviewTitle": "Plugin Center",
       "overviewDesc": "Install extensions, manage plugin drivers, and keep runtime settings under control.",
@@ -1271,7 +1275,7 @@
       "manageThemes": "Manage in Appearance",
       "searchNoResults": "No plugins match your search.",
       "version": "Version",
-      "requiresVersion": "Requires Tabularis ≥ {{version}}",
+      "requiresVersion": "Requires ForgeDB ≥ {{version}}",
       "installedPlugins": "Installed Plugins",
       "installedDesc": "Enable or disable database drivers. Built-in drivers cannot be disabled.",
       "remove": "Remove",
@@ -1280,7 +1284,7 @@
       "enabled": "Enabled",
       "disabled": "Disabled",
       "openFolder": "Open plugins folder",
-      "legacyGoogleSheetsOAuthHint": "Update the Google Sheets plugin to restore Google sign-in in this Tabularis version.",
+      "legacyGoogleSheetsOAuthHint": "Update the Google Sheets plugin to restore Google sign-in in this ForgeDB version.",
       "closePluginOverlay": "Close plugin window",
       "saveFileTitle": "Save a file from a plugin",
       "saveFileMessage": "“{{plugin}}” wants to download “{{fileName}}” ({{size}}).",
@@ -1298,7 +1302,7 @@
         "subtitle": "An error occurred while uninstalling the plugin. See the details below."
       },
       "devRuntimeWarning": {
-        "title": "Development build: plugin \"{{plugin}}\" skipped the Tabularis version check"
+        "title": "Development build: plugin \"{{plugin}}\" skipped the ForgeDB version check"
       },
       "startError": {
         "title": "Plugin Failed to Start",
@@ -1430,24 +1434,24 @@
       "changeFolder": "Change folder…",
       "openFolder": "Open folder",
       "resetToDefault": "Use default location",
-      "concurrencyWarning": "Tabularis reads this folder when it starts. Avoid running two instances on the same folder at the same time, for example on two machines while it is still syncing.",
+      "concurrencyWarning": "ForgeDB reads this folder when it starts. Avoid running two instances on the same folder at the same time, for example on two machines while it is still syncing.",
       "newFolder": "New folder",
       "modeExisting": "Use the data already in this folder",
-      "modeExistingDesc": "This folder already contains Tabularis data, for example synced from another machine.",
+      "modeExistingDesc": "This folder already contains ForgeDB data, for example synced from another machine.",
       "modeCopy": "Copy my current data into this folder",
       "modeCopyDesc": "Files already in the folder are kept. Installed plugins are not copied.",
       "modeEmpty": "Start with an empty folder",
       "apply": "Apply",
       "restartRequired": "Restart required",
-      "restartRequiredDesc": "Tabularis will use {{path}} after a restart.",
+      "restartRequiredDesc": "ForgeDB will use {{path}} after a restart.",
       "restartNow": "Restart now",
-      "restartServer": "Restart the Tabularis server to apply."
+      "restartServer": "Restart the ForgeDB server to apply."
     },
     "backup": {
       "title": "Backup",
       "directory": "Backup folder",
       "directoryDesc": "No folder selected yet.",
-      "serverDirectoryDesc": "Server folder path. Backups are written on the Tabularis host; the manual action also downloads a browser copy.",
+      "serverDirectoryDesc": "Server folder path. Backups are written on the ForgeDB host; the manual action also downloads a browser copy.",
       "chooseDirectory": "Choose folder",
       "password": "Backup password",
       "passwordDesc": "Backups are always encrypted. The password is stored in the system keychain.",
@@ -1493,8 +1497,8 @@
       "connectionProfilesSection": "Connection Profiles Backup",
       "connectionProfilesDesc": "Automatically back up encrypted connection configurations and credentials.",
       "databaseContentSection": "Scheduled Database Content Backups",
-      "databaseContentDesc": "Export daily SQL dumps of a database while Tabularis is running.",
-      "dbBackupAppOpenNotice": "Scheduled database content backups run while Tabularis is open. (A supervised system service is planned for the next milestone).",
+      "databaseContentDesc": "Export daily SQL dumps of a database while ForgeDB is running.",
+      "dbBackupAppOpenNotice": "Scheduled database content backups run while ForgeDB is open. (A supervised system service is planned for the next milestone).",
       "dbBackupEnable": "Enable daily backup",
       "dbBackupEnableDesc": "Automatically run a daily dump for the selected connection.",
       "dbBackupConnection": "Database connection",
@@ -1558,7 +1562,7 @@
       "core_other": "{{count}} core updates available",
       "plugins_one": "{{count}} plugin update available",
       "plugins_other": "{{count}} plugin updates available",
-      "coreDetails": "Tabularis {{version}} is available. Open Info to review the core update.",
+      "coreDetails": "ForgeDB {{version}} is available. Open Info to review the core update.",
       "pluginDetails_one": "Update available for: {{plugins}}",
       "pluginDetails_other": "Updates available for: {{plugins}}",
       "toastTitle": "Plugin updates available",
@@ -1582,10 +1586,10 @@
     "error": "Update Error",
     "currentVersion": "Current version",
     "managedByPackageManager": "Updates managed by {{source}}",
-    "managedByPackageManagerDesc": "Use your package manager to update Tabularis.",
+    "managedByPackageManagerDesc": "Use your package manager to update ForgeDB.",
     "nightlyWarning": "Nightly builds are unstable pre-releases. Only assets built for the nightly channel are installed.",
     "serverManagedTitle": "Server-managed updates",
-    "serverManagedDesc": "A browser cannot replace the Tabularis server binary. Ask the server administrator to follow the upgrade guide.",
+    "serverManagedDesc": "A browser cannot replace the ForgeDB server binary. Ask the server administrator to follow the upgrade guide.",
     "serverVersion": "Server version",
     "serverBuild": "Server build",
     "openServerUpgradeGuide": "Open server upgrade guide"
@@ -1728,7 +1732,7 @@
     },
     "advanced": "Advanced",
     "pipesAsConcat": "Set PIPES_AS_CONCAT sql_mode on connect",
-    "pipesAsConcatHint": "Leave enabled — Tabularis automatically skips it on servers that reject it (Vitess/PlanetScale).",
+    "pipesAsConcatHint": "Leave enabled — ForgeDB automatically skips it on servers that reject it (Vitess/PlanetScale).",
     "chooseContext": "Choose a context...",
     "chooseK8s": "Choose a connection...",
     "chooseNamespace": "Choose a namespace...",
@@ -2656,7 +2660,7 @@
           "noOptions": "Add at least one option",
           "required": "A value is required",
           "emptyNeedsNull": "Enter a value or tick NULL",
-          "unknownType": "This version of Tabularis does not know this type"
+          "unknownType": "This version of ForgeDB does not know this type"
         },
         "errors": {
           "invalid": "Parameter @{{name}} cannot be sent: {{reason}}",
@@ -3153,7 +3157,7 @@
   "community": {
     "title": "Join the Community",
     "subtitle": "Help tabularis grow",
-    "description": "Tabularis is a free, open-source project. If you find it useful, consider supporting the project and connecting with the community.",
+    "description": "ForgeDB is a free, open-source project. If you find it useful, consider supporting the project and connecting with the community.",
     "starTitle": "Star on GitHub",
     "starDesc": "A star helps others discover the project",
     "discordTitle": "Join Discord",
@@ -3161,9 +3165,9 @@
     "dismiss": "Maybe later"
   },
   "whatsNew": {
-    "supportTitle": "Hi, I'm Andrea, the creator of Tabularis",
+    "supportTitle": "Hi, I'm Andrea, the creator of ForgeDB",
     "supportStarAction": "Star on GitHub",
-    "supportDescription": "Your sponsorship of TabularisDB on GitHub helps fund new features and keeps Tabularis open source.",
+    "supportDescription": "Your sponsorship of TabularisDB on GitHub helps fund new features and keeps ForgeDB open source.",
     "supportThanks": "Thanks for being part of this project!",
     "supportNeverShow": "Never show this again",
     "supportHideError": "Couldn't save your preference. Please try again.",
@@ -3233,7 +3237,7 @@
       "sourceTableNotFound": "The source table was not found.",
       "targetTableNotFound": "The target table does not exist. Tables are never created by a transfer.",
       "sourceEqualsTarget": "The source and the target are the same table.",
-      "targetIdentityUnverified": "Tabularis cannot confirm that the source and target connections reach different databases, so the transfer is blocked to avoid writing a table into itself.",
+      "targetIdentityUnverified": "ForgeDB cannot confirm that the source and target connections reach different databases, so the transfer is blocked to avoid writing a table into itself.",
       "unknownSourceColumn": "Unknown source column",
       "unknownTargetColumn": "Unknown target column",
       "noTargetColumn": "No target column matches; map it or skip it explicitly",
@@ -3302,7 +3306,7 @@
     "rows": "Rows",
     "source": "Exported from",
     "exported": "Exported on",
-    "tabularisVersion": "Tabularis version",
+    "tabularisVersion": "ForgeDB version",
     "structureSource": "Structure source",
     "structureSourceDriver": "Driver",
     "structureSourceGenerated": "Generated from columns",
@@ -3453,7 +3457,7 @@
       "processCount_other": "{{count}} system processes running"
     },
     "tabularisProcess": {
-      "title": "Tabularis Process",
+      "title": "ForgeDB Process",
       "cpu": "CPU",
       "ram": "RAM",
       "diskRead": "Disk Read/s",
@@ -3683,12 +3687,12 @@
     "approve": "Approve",
     "deny": "Deny",
     "notificationTitle": "MCP approval needed",
-    "notificationBody": "Open Tabularis to review the pending MCP approval.",
+    "notificationBody": "Open ForgeDB to review the pending MCP approval.",
     "decisionFailed": "Couldn't submit the decision: {{error}}"
   },
   "discordCallout": {
     "title": "Brand-new Discord community!",
-    "body": "We just launched a dedicated home for Tabularis users. Get help, share tips, shape the roadmap.",
+    "body": "We just launched a dedicated home for ForgeDB users. Get help, share tips, shape the roadmap.",
     "cta": "Join now",
     "dismiss": "Dismiss"
   },
@@ -3836,7 +3840,7 @@
   },
   "deepLink": {
     "installTitle": "Install plugin from registry",
-    "installSubtitle": "A Tabularium registry asked Tabularis to install a plugin.",
+    "installSubtitle": "A Tabularium registry asked ForgeDB to install a plugin.",
     "plugin": "Plugin",
     "version": "Version",
     "registry": "Registry",
@@ -3919,7 +3923,7 @@
     },
     "keychain": {
       "summary": "System keychain unavailable",
-      "recovery": "Tabularis could not reach the OS credential store to save the passwords. On Linux, make sure a Secret Service provider (GNOME Keyring, KWallet, KeePassXC) is running and unlocked, or turn off \"Save passwords in Keychain\" for this connection."
+      "recovery": "ForgeDB could not reach the OS credential store to save the passwords. On Linux, make sure a Secret Service provider (GNOME Keyring, KWallet, KeePassXC) is running and unlocked, or turn off \"Save passwords in Keychain\" for this connection."
     }
   },
   "connectionTest": {
@@ -3962,7 +3966,7 @@
     "registryMismatch": "This package belongs to another registry. Explicitly change the configured registry before updating it.",
     "importedTheme": "Imported theme",
     "manage": "Manage themes",
-    "importJSON": "Import Tabularis JSON",
+    "importJSON": "Import ForgeDB JSON",
     "importVSCode": "Import from VS Code",
     "edit": "Edit personal theme",
     "localPackage": "Local package",
@@ -4018,7 +4022,7 @@
     "downloads": "Downloads: {{count}}",
     "downloadsUnavailable": "Download count unavailable",
     "installedVersion": "Installed: {{version}}",
-    "minimumVersion": "Requires Tabularis {{version}} or newer",
+    "minimumVersion": "Requires ForgeDB {{version}} or newer",
     "incompatible": "This release is incompatible or does not have exactly one universal asset.",
     "packageWarning": "This affects every variant in the package. Saved selections are retained and restored when available again.",
     "deleteWarning": "Delete this personal theme? Its saved application selections will use the default themes.",
@@ -4026,7 +4030,7 @@
     "exportError": "Package export failed; standalone JSON export remains available.",
     "runtimeWarning": "Enter the actual first supporting release. A development build number is not proof of old-client compatibility.",
     "packageName": "Package slug (lowercase)",
-    "minimumRuntime": "Minimum Tabularis version",
+    "minimumRuntime": "Minimum ForgeDB version",
     "license": "License and attribution text",
     "rightsAcknowledged": "I have verified the redistribution rights and attribution.",
     "groups": {
@@ -4252,7 +4256,7 @@
   "appMenu": {
     "checkForUpdates": "Check for Updates…",
     "settings": "Settings…",
-    "website": "Tabularis Website",
+    "website": "ForgeDB Website",
     "reportIssue": "Report an Issue…",
     "discord": "Discord Community",
     "newConnection": "New Connection…",
@@ -4320,7 +4324,7 @@
     "terminateSession": "Terminate",
     "readOnlyNotice": "Read-only connection",
     "readOnlyBlocked": "Blocked on read-only connections",
-    "currentSessionWarning": "This is Tabularis's own session. Interrupting it may disrupt the current connection.",
+    "currentSessionWarning": "This is ForgeDB's own session. Interrupting it may disrupt the current connection.",
     "columns": {
       "id": "ID",
       "user": "User",

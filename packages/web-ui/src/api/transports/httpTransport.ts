@@ -534,13 +534,13 @@ export class HttpTransport implements TabularisTransport {
             new URL(response.url).pathname === new URL(this.url(LOGIN_PATH)).pathname
         ) {
             this.openLogin(this.url(LOGIN_PATH));
-            throw clientError('LOGIN_REQUIRED', 'Log in to Tabularis Web again', requestId);
+            throw clientError('LOGIN_REQUIRED', 'Log in to ForgeDB Web again', requestId);
         }
         if (!response.ok) {
             throw clientError(
                 response.status === 401 ? 'SESSION_REQUIRED' : 'SESSION_FAILED',
                 response.status === 401
-                    ? 'Open Tabularis Web using its one-time startup URL'
+                    ? 'Open ForgeDB Web using its one-time startup URL'
                     : `Session negotiation failed with HTTP ${response.status}`,
                 requestId,
             );

@@ -2,7 +2,7 @@ use keyring::Entry;
 
 use crate::sandbox::{self, Sandbox};
 
-const SERVICE_NAME: &str = "tabularis";
+const SERVICE_NAME: &str = "forgedb";
 
 /// Advice appended to keychain failures inside the Snap package.
 ///
@@ -10,7 +10,7 @@ const SERVICE_NAME: &str = "tabularis";
 /// by default, so every Secret Service call is refused by AppArmor until the
 /// user (or the Snap Store, once auto-connection is granted) connects it.
 pub const SNAP_KEYCHAIN_HINT: &str = "The snap sandbox is blocking access to the system keychain. \
-Run `sudo snap connect tabularis:password-manager-service` and restart Tabularis.";
+Run `sudo snap connect tabularis:password-manager-service` and restart ForgeDB.";
 
 /// Converts a keyring failure into the message surfaced to the frontend.
 ///

@@ -1,9 +1,11 @@
 import {useEffect, useState} from 'react';
 import {type ChangelogEntry, parseChangelog} from '@/utils/changelog';
 import {versionLinks} from '@/data/changelog';
-import {GITHUB_URL} from '@/config/links';
+import {RELEASES_URL} from '@/config/links';
 
-const CHANGELOG_RAW_URL = `${GITHUB_URL.replace('github.com', 'raw.githubusercontent.com')}/main/CHANGELOG.md`;
+// ForgeDB's source repository is private: the Build workflow copies CHANGELOG.md to the
+// public releases repository, where the app reads it.
+const CHANGELOG_RAW_URL = `${RELEASES_URL.replace('github.com', 'raw.githubusercontent.com')}/main/CHANGELOG.md`;
 
 interface UseChangelogResult {
     entries: ChangelogEntry[];

@@ -91,7 +91,7 @@ struct ManagedServer {
 impl ManagedServer {
     async fn start(policy: ManagedConnectionPolicy) -> Self {
         let temp = tempfile::tempdir().unwrap();
-        std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+        std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
         let secrets = Arc::new(MemorySecrets::default());
         let runtime = RuntimeContext::new(
             Arc::new(FixedRuntimePaths::new(

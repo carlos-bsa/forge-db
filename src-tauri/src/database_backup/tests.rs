@@ -431,7 +431,7 @@ async fn cancelled_run_removes_the_partial_file_and_keeps_good_backups() {
         &not_requested,
         |target| {
             let task = tokio::spawn(async move {
-                fs::write(&target, "-- Tabularis Dump\n-- partial").map_err(|e| e.to_string())?;
+                fs::write(&target, "-- ForgeDB Dump\n-- partial").map_err(|e| e.to_string())?;
                 started_tx.send(()).unwrap();
                 std::future::pending::<()>().await;
                 Ok(())

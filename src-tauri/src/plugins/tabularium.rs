@@ -5,7 +5,7 @@
 //! [`tabularium_sdk`] crate — a progenitor-generated client kept in sync
 //! with the registry's OpenAPI spec. This module only adapts the SDK's
 //! response shapes into the legacy `RegistryPlugin` representation that
-//! the rest of Tabularis already speaks.
+//! the rest of ForgeDB already speaks.
 //!
 //! Endpoints used:
 //! * `list_plugins`          — paginated catalogue
@@ -27,7 +27,7 @@ fn normalise_base(base: &str) -> &str {
 
 /// Map a Tabularium platform key (the registry stores them as
 /// `linux-x64` / `darwin-arm64` / `win-x64` / `universal`, which already
-/// matches Tabularis) into the legacy key. Kept as a function in case
+/// matches ForgeDB) into the legacy key. Kept as a function in case
 /// the registry ever introduces variants that need re-keying.
 fn normalise_platform_key(raw: &str) -> String {
     match raw {
@@ -55,7 +55,7 @@ fn make_client(base_url: &str) -> Result<Client, String> {
 
 /// Fetch the first page of plugins. The SDK exposes pagination via
 /// `limit(...).page(...)`; we ask for the maximum the registry serves
-/// (200 fits the typical Tabularis install in one round-trip).
+/// (200 fits the typical ForgeDB install in one round-trip).
 pub async fn fetch_plugin_list(base_url: &str) -> Result<Vec<RegistryPlugin>, String> {
     let client = make_client(base_url)?;
     let kinds = fetch_kind_keys(&client).await?;
@@ -588,7 +588,7 @@ fn release_to_legacy(r: &tabularium_sdk::types::GetPluginResponseReleasesItem) -
     }
 }
 
-/// Read the Tabularis driver facets out of a serialized registry plugin:
+/// Read the ForgeDB driver facets out of a serialized registry plugin:
 /// `verified` (top-level) and `engine`/`paradigms` (nested under `extensions`).
 /// Works off `serde_json::Value` so it does not depend on the exact generated
 /// SDK field types — only that the SDK round-trips these keys.

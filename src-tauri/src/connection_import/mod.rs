@@ -2,7 +2,7 @@
 //!
 //! Each [`ForeignAppImporter`] reads a third-party client's on-disk config,
 //! decrypts any credentials and returns a neutral [`ImportEnvelope`]. [`analyzer`] annotates the result
-//! (duplicates / warnings) and [`convert`] turns it into Tabularis'
+//! (duplicates / warnings) and [`convert`] turns it into ForgeDB'
 //! `ExportPayload`, which is merged through the existing import path.
 
 use std::path::{Path, PathBuf};

@@ -13,7 +13,6 @@ import {LoadingState} from './components/ui/LoadingState';
 import {LazyConnectionEditorRoute} from './components/ui/LazyConnectionEditorRoute';
 import {ConnectionHealthMonitor} from './components/ConnectionHealthMonitor';
 import {UpdateNotificationModal} from './components/modals/UpdateNotificationModal';
-import {CommunityModal} from './components/modals/CommunityModal';
 import {WhatsNewModal} from './components/modals/WhatsNewModal';
 import {AiApprovalGate} from './components/modals/AiApprovalGate';
 import {PluginInstallConfirmModal} from './components/modals/PluginInstallConfirmModal';
@@ -23,7 +22,6 @@ import {useUpdate} from './hooks/useUpdate';
 import {useChangelog} from './hooks/useChangelog';
 import {useInterfaceScale} from './hooks/useInterfaceScale';
 import {useSettings} from './hooks/useSettings';
-import {useWelcomeDismissal} from './hooks/useWelcomeDismissal';
 import {useDeepLinkInstall} from './hooks/useDeepLinkInstall';
 import {useUiState, useUiStateReady} from './hooks/useUiState';
 import {UI_STATE_KEYS} from './utils/uiStateStore';
@@ -69,7 +67,8 @@ export function App() {
     useResultTypeColors();
     const [isDebugMode, setIsDebugMode] = useState(false);
     const deepLinkInstall = useDeepLinkInstall();
-    const {dismissed: isCommunityModalDismissed, dismiss: dismissWelcome} = useWelcomeDismissal();
+    // ForgeDB has no community welcome (Tabularis's asked for GitHub stars and Discord).
+    const isCommunityModalDismissed = true;
 
     // Shared with every host (desktop and browser), so What's New shows once per version.
     const isUiStateReady = useUiStateReady();
@@ -96,11 +95,6 @@ export function App() {
                 isVersionAtMost(entry.version, APP_VERSION),
         );
     }, [lastSeenVersion, allEntries]);
-
-    const dismissCommunityModal = useCallback(() => {
-        dismissWelcome();
-        setLastSeenVersion(APP_VERSION);
-    }, [dismissWelcome, setLastSeenVersion]);
 
     const dismissWhatsNew = useCallback(() => {
         setLastSeenVersion(APP_VERSION);
@@ -237,11 +231,6 @@ export function App() {
                 downloadProgress={downloadProgress}
                 onDownloadAndInstall={downloadAndInstall}
                 error={updateError}
-            />
-
-            <CommunityModal
-                isOpen={!isSettingsLoading && !isCommunityModalDismissed}
-                onClose={dismissCommunityModal}
             />
 
             <WhatsNewModal

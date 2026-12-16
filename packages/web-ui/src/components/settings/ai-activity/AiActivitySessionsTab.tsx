@@ -186,7 +186,7 @@ function SessionCard({session, expanded, onToggle}: SessionCardProps) {
                 mimeType: 'application/json',
                 filters: [
                     {
-                        name: 'Tabularis Notebook',
+                        name: 'ForgeDB Notebook',
                         extensions: ['tabularis-notebook'],
                     },
                 ],

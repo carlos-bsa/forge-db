@@ -84,7 +84,7 @@ fn optional_secret_maps_a_missing_entry_to_none() {
 
 #[test]
 fn optional_secret_reports_genuine_keychain_failures() {
-    // What macOS returned when an MCP client started Tabularis (#1144).
+    // What macOS returned when an MCP client started ForgeDB (#1144).
     let unreachable = || {
         keyring::Error::PlatformFailure(Box::new(std::io::Error::other(
             "UNIX[No such file or directory]",

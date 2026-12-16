@@ -47,7 +47,7 @@ vi.mock('@tauri-apps/api/menu', () => {
         Submenu,
         Menu: {
             default: async () => {
-                const submenus = ['Tabularis', 'File', 'Edit', 'View', 'Window', 'Help'].map(
+                const submenus = ['ForgeDB', 'File', 'Edit', 'View', 'Window', 'Help'].map(
                     (title) => ({title, inserted: []}),
                 );
                 menuState.menus.push({submenus});

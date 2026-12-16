@@ -61,7 +61,9 @@ struct GitHubAsset {
 }
 
 // Constants
-const GITHUB_REPO: &str = "TabularisDB/tabularis";
+/// ForgeDB's releases-only repository (public): the Build workflow publishes every release
+/// there, with the updater's latest.json.
+const GITHUB_REPO: &str = "carlos-bsa/forge-db-releases";
 const CACHE_DURATION_SECS: u64 = 43200; // 12 hours
 
 #[cfg_attr(feature = "desktop", tauri::command)]
@@ -116,7 +118,7 @@ async fn fetch_latest_release() -> Result<GitHubRelease, String> {
 
     let res = client
         .get(&url)
-        .header("User-Agent", "Tabularis")
+        .header("User-Agent", "ForgeDB")
         .header("Accept", "application/vnd.github.v3+json")
         .send()
         .await
@@ -158,7 +160,7 @@ async fn newest_nightly_release() -> Result<GitHubRelease, String> {
     );
     let res = client
         .get(&url)
-        .header("User-Agent", "Tabularis")
+        .header("User-Agent", "ForgeDB")
         .header("Accept", "application/vnd.github.v3+json")
         .send()
         .await
@@ -523,7 +525,7 @@ mod tests {
     // GitHub repo constant test
     #[test]
     fn test_github_repo_constant() {
-        assert_eq!(GITHUB_REPO, "TabularisDB/tabularis");
+        assert_eq!(GITHUB_REPO, "carlos-bsa/forge-db-releases");
     }
 
     // Cache duration test

@@ -253,7 +253,7 @@ async fn requires_a_single_use_bootstrap_and_authenticated_session() {
     let temp = tempfile::tempdir().unwrap();
     let assets = temp.path();
     std::fs::create_dir_all(assets.join("assets")).unwrap();
-    std::fs::write(assets.join("index.html"), "<main>Tabularis Web</main>").unwrap();
+    std::fs::write(assets.join("index.html"), "<main>ForgeDB Web</main>").unwrap();
     std::fs::write(assets.join("assets/app.js"), "window.tabularis = true;").unwrap();
     let plugin_dir = assets.join("plugins/example-plugin");
     std::fs::create_dir_all(plugin_dir.join("ui/dist")).unwrap();
@@ -506,7 +506,7 @@ async fn requires_a_single_use_bootstrap_and_authenticated_session() {
         index.headers()["content-security-policy"],
         "base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
     );
-    assert_eq!(index.text().await.unwrap(), "<main>Tabularis Web</main>");
+    assert_eq!(index.text().await.unwrap(), "<main>ForgeDB Web</main>");
 
     let asset = client
         .get(format!("{base_url}/assets/app.js"))
@@ -566,10 +566,7 @@ async fn requires_a_single_use_bootstrap_and_authenticated_session() {
         .await
         .unwrap();
     assert_eq!(spa_route.status(), reqwest::StatusCode::OK);
-    assert_eq!(
-        spa_route.text().await.unwrap(),
-        "<main>Tabularis Web</main>"
-    );
+    assert_eq!(spa_route.text().await.unwrap(), "<main>ForgeDB Web</main>");
 
     let cross_origin = client
         .get(format!("{base_url}/api/v1/session"))
@@ -685,7 +682,7 @@ async fn requires_a_single_use_bootstrap_and_authenticated_session() {
 #[tokio::test]
 async fn password_login_resumes_a_connection_link() {
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
     let public_origin = "https://tabularis.example.com";
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base_url = format!("http://{}", listener.local_addr().unwrap());
@@ -846,7 +843,7 @@ async fn password_login_resumes_a_connection_link() {
         .await
         .unwrap();
     assert_eq!(page.status(), reqwest::StatusCode::OK);
-    assert_eq!(page.text().await.unwrap(), "Tabularis");
+    assert_eq!(page.text().await.unwrap(), "ForgeDB");
 
     shutdown_tx.send(()).unwrap();
     server.await.unwrap().unwrap();
@@ -855,7 +852,7 @@ async fn password_login_resumes_a_connection_link() {
 #[tokio::test]
 async fn rejects_non_loopback_binding_without_explicit_remote_authentication() {
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
     let error = server::run(server::WebServerOptions {
         base_path: None,
         trusted_proxies: Vec::new(),
@@ -906,7 +903,7 @@ async fn authenticates_remote_password_and_proxy_requests_with_auditing() {
     }
 
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
     let log_buffer = crate::runtime::bootstrap::initialize_logging(false);
     let public_origin = "https://tabularis.example.com";
     let remote_config = RemoteSessionSecurityConfig {
@@ -1097,7 +1094,7 @@ async fn authenticates_remote_password_and_proxy_requests_with_auditing() {
 #[tokio::test]
 async fn expires_bootstrap_tokens_and_sessions() {
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
 
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
@@ -1187,7 +1184,7 @@ fn resolves_explicit_and_packaged_web_roots() {
     let temp = tempfile::tempdir().unwrap();
     let explicit = temp.path().join("explicit");
     std::fs::create_dir_all(&explicit).unwrap();
-    std::fs::write(explicit.join("index.html"), "Tabularis").unwrap();
+    std::fs::write(explicit.join("index.html"), "ForgeDB").unwrap();
 
     assert_eq!(
         static_assets::resolve_web_root(Some(&explicit)).unwrap(),
@@ -1195,11 +1192,12 @@ fn resolves_explicit_and_packaged_web_roots() {
     );
 
     let candidates = static_assets::candidate_web_roots(
-        Path::new("/opt/Tabularis.app/Contents/MacOS/tabularis"),
+        Path::new("/opt/ForgeDB.app/Contents/MacOS/tabularis"),
         Path::new("/workspace/packages/web-ui/dist"),
     );
-    assert!(candidates
-        .contains(&Path::new("/opt/Tabularis.app/Contents/Resources/web-ui").to_path_buf()));
+    assert!(
+        candidates.contains(&Path::new("/opt/ForgeDB.app/Contents/Resources/web-ui").to_path_buf())
+    );
     assert!(candidates.contains(&Path::new("/workspace/packages/web-ui/dist").to_path_buf()));
 
     let linux_candidates = static_assets::candidate_web_roots(
@@ -1226,7 +1224,7 @@ fn rejects_a_web_root_without_an_index() {
 #[tokio::test]
 async fn streams_safe_session_owned_file_uploads() {
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "<main>Tabularis Web</main>").unwrap();
+    std::fs::write(temp.path().join("index.html"), "<main>ForgeDB Web</main>").unwrap();
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
     let base_url = format!("http://{address}");
@@ -1287,7 +1285,7 @@ async fn streams_safe_session_owned_file_uploads() {
 #[tokio::test]
 async fn executes_representative_commands_over_versioned_rpc() {
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
     let log_buffer = crate::runtime::bootstrap::initialize_logging(false);
     crate::application::operations::clear_logs(&log_buffer).unwrap();
     log_buffer.lock().unwrap().push(crate::logger::LogEntry {
@@ -3001,7 +2999,7 @@ async fn executes_representative_commands_over_versioned_rpc() {
 #[tokio::test]
 async fn authenticates_websockets_and_delivers_scoped_events_with_heartbeat() {
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
 
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
@@ -3139,7 +3137,7 @@ async fn reclaims_expired_session_uploads_without_a_websocket() {
 
 async fn assert_expired_session_cleanup(connect_websocket: bool) {
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
     let base_url = format!("http://{address}");
@@ -3286,7 +3284,7 @@ async fn rejects_rpc_body_delayed_until_after_session_cleanup() {
     use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
     let base_url = format!("http://{address}");
@@ -3381,7 +3379,7 @@ async fn serves_plugin_assets_from_the_local_plugin_directory_with_custom_data_s
     let plugin = plugins_dir.join("example-plugin");
     std::fs::create_dir_all(&data_dir).unwrap();
     std::fs::create_dir_all(plugin.join("ui")).unwrap();
-    std::fs::write(data_dir.join("index.html"), "Tabularis").unwrap();
+    std::fs::write(data_dir.join("index.html"), "ForgeDB").unwrap();
     std::fs::write(
         plugin.join(".tabularium"),
         r#"{
@@ -3506,7 +3504,7 @@ fn login_client_churn_cannot_clear_an_existing_lockout() {
 #[tokio::test]
 async fn rejects_new_proxy_sessions_at_capacity_without_logging_out_existing_clients() {
     let temp = tempfile::tempdir().unwrap();
-    std::fs::write(temp.path().join("index.html"), "Tabularis").unwrap();
+    std::fs::write(temp.path().join("index.html"), "ForgeDB").unwrap();
     let secret = "a-proxy-shared-secret-with-32-bytes";
     let security = LocalSessionSecurity::new_remote(
         RemoteSessionSecurityConfig {

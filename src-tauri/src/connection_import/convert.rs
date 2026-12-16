@@ -1,5 +1,5 @@
 //! Turns an analyzed [`ImportEnvelope`] plus the user's per-item resolutions
-//! into a Tabularis `ExportPayload`, which is merged through the existing
+//! into a ForgeDB `ExportPayload`, which is merged through the existing
 //! import path (`apply_export_payload`). SSH details become separate
 //! `SshConnection` records linked by `ssh_connection_id`; groups are matched to
 //! existing groups by name or created fresh.

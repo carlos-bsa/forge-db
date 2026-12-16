@@ -1,6 +1,6 @@
 import type {ImportSourceInfo} from '@/types/connectionImport';
 
-/** Synthetic source: import from a Tabularis JSON export file. */
+/** Synthetic source: import from a ForgeDB JSON export file. */
 export const TABULARIS_SOURCE_ID = 'tabularis-json';
 
 /** Source that scans `.env` and Docker Compose files of a project. */
@@ -24,7 +24,7 @@ function compareNames(a: string, b: string): number {
     return a.localeCompare(b, undefined, {sensitivity: 'base'});
 }
 
-/** Tabularis first, Project Configuration last, everything else by name. */
+/** ForgeDB first, Project Configuration last, everything else by name. */
 function rank(entry: SourcePickerEntry): number {
     if (entry.kind === 'source' && entry.source.id === TABULARIS_SOURCE_ID) return 0;
     if (entry.kind === 'source' && entry.source.id === PROJECT_CONFIG_SOURCE_ID) return 2;

@@ -63,7 +63,7 @@ export function useDeepLinkInstall(): UseDeepLinkInstallResult {
                 console.warn(`Failed to subscribe to ${EVENT_NAME}:`, err);
             });
 
-        // Cold-start replay: when the OS launched Tabularis *because of* the
+        // Cold-start replay: when the OS launched ForgeDB *because of* the
         // tabularis:// URL, the event was emitted before this listener existed.
         // The Rust side stashes it in app state; we drain it here.
         invoke<DeepLinkInstallRequest | null>('consume_pending_deep_link_install')

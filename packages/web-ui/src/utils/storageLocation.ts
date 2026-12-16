@@ -31,7 +31,7 @@ export function defaultModeFor(inspection: StorageLocationInspection): NewFolder
     return inspection.hasTabularisData ? 'existing' : 'copy';
 }
 
-/** Folder Tabularis will switch to after a restart, or null when none is pending. */
+/** Folder ForgeDB will switch to after a restart, or null when none is pending. */
 export function pendingPathOf(info: StorageLocationInfo): string | null {
     if (!info.restartRequired) return null;
     return info.customPath ?? info.defaultPath;

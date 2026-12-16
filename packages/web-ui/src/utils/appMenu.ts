@@ -12,8 +12,7 @@ export type AppMenuActionId =
     | 'toggle_sidebar'
     | 'toggle_right_sidebar'
     | 'open_website'
-    | 'report_issue'
-    | 'open_discord';
+    | 'report_issue';
 
 export interface AppMenuAction {
     readonly id: AppMenuActionId;
@@ -70,7 +69,6 @@ export const APP_MENU_SECTIONS: readonly AppMenuSection[] = [
         entries: [
             {id: 'open_website', labelKey: 'appMenu.website'},
             {id: 'report_issue', labelKey: 'appMenu.reportIssue'},
-            {id: 'open_discord', labelKey: 'appMenu.discord'},
         ],
     },
 ];
@@ -78,7 +76,6 @@ export const APP_MENU_SECTIONS: readonly AppMenuSection[] = [
 export const APP_MENU_LINKS = {
     open_website: LINKS.WEBSITE,
     report_issue: LINKS.GITHUB_ISSUES,
-    open_discord: LINKS.DISCORD,
 } as const satisfies Partial<Record<AppMenuActionId, string>>;
 
 export const APP_MENU_SETTINGS_INFO_PATH = '/settings?tab=info';

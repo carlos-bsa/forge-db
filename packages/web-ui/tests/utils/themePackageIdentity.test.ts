@@ -84,7 +84,7 @@ describe('theme package identities', () => {
 
 describe('theme package identity', () => {
     it('uses id when declared and the legacy slug name otherwise', () => {
-        expect(themePackageId({id: 'ember-theme', name: 'Ember Theme for Tabularis'})).toBe(
+        expect(themePackageId({id: 'ember-theme', name: 'Ember Theme for ForgeDB'})).toBe(
             'ember-theme',
         );
         expect(themePackageId({name: 'ember-theme'})).toBe('ember-theme');

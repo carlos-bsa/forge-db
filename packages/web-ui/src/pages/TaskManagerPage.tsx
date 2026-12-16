@@ -100,7 +100,7 @@ const KillConfirmModal = ({pluginName, onConfirm, onCancel}: KillConfirmModalPro
 };
 
 // ---------------------------------------------------------------------------
-// Tabularis self stats panel
+// ForgeDB self stats panel
 // ---------------------------------------------------------------------------
 const TabularisSelfPanel = ({stats}: {stats: TabularisSelfStats}) => {
     const {t} = useTranslation();
@@ -640,7 +640,7 @@ export const TaskManagerPage = () => {
                         )}
                     </div>
 
-                    {/* Tabularis self stats */}
+                    {/* ForgeDB self stats */}
                     {systemStats?.tabularis && <TabularisSelfPanel stats={systemStats.tabularis} />}
 
                     {/* Plugin processes table */}

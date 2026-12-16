@@ -139,7 +139,7 @@ export function exportThemePackage(
             [validated.theme_variants[0].file, JSON.stringify(definition, null, 2) + '\n'],
             [
                 'README.md',
-                `# ${contribution.entry.name}\n\nExported from Tabularis. Review attribution and obtain redistribution rights before publication.\n`,
+                `# ${contribution.entry.name}\n\nExported from ForgeDB. Review attribution and obtain redistribution rights before publication.\n`,
             ],
             ['LICENSE.txt', licenseText],
         ]),

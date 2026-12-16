@@ -1,4 +1,4 @@
-; Lists Tabularis under "Open with" in Explorer for the data files it opens.
+; Lists ForgeDB under "Open with" in Explorer for the data files it opens.
 ;
 ; Tauri's `bundle.fileAssociations` is not used on Windows: its installer makes
 ; the app the default handler of every listed extension and replaces their

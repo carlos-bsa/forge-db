@@ -16,7 +16,7 @@ import {
 type AppMenuHandlers = Record<AppMenuActionId, () => void>;
 
 /**
- * Adds Tabularis actions to the native macOS menu bar, so they are reachable
+ * Adds ForgeDB actions to the native macOS menu bar, so they are reachable
  * from the menu and from tools that search menu items.
  * Must be called inside BrowserRouter, KeybindingsProvider and CommandPaletteProvider.
  */
@@ -53,7 +53,6 @@ export function useAppMenu() {
                 window.dispatchEvent(new CustomEvent('tabularis:toggle-right-sidebar')),
             open_website: () => void platform.openExternalUrl(APP_MENU_LINKS.open_website),
             report_issue: () => void platform.openExternalUrl(APP_MENU_LINKS.report_issue),
-            open_discord: () => void platform.openExternalUrl(APP_MENU_LINKS.open_discord),
         }),
         [
             checkForUpdates,

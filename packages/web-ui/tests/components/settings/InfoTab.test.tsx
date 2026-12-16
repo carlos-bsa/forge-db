@@ -12,10 +12,10 @@ const translations: Record<string, string> = {
     'update.nightlyWarning':
         'Nightly builds are unstable pre-releases. Only assets built for the nightly channel are installed.',
     'update.managedByPackageManager': 'Updates managed by {{source}}',
-    'update.managedByPackageManagerDesc': 'Use your package manager to update Tabularis.',
+    'update.managedByPackageManagerDesc': 'Use your package manager to update ForgeDB.',
     'update.serverManagedTitle': 'Server-managed updates',
     'update.serverManagedDesc':
-        'A browser cannot replace the Tabularis server binary. Ask the server administrator to follow the upgrade guide.',
+        'A browser cannot replace the ForgeDB server binary. Ask the server administrator to follow the upgrade guide.',
     'update.serverVersion': 'Server version',
     'update.serverBuild': 'Server build',
     'update.openServerUpgradeGuide': 'Open server upgrade guide',

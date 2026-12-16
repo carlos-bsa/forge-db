@@ -39,7 +39,7 @@
   },
   "serverFilePicker": {
     "title": "Mag-browse ng mga file sa server",
-    "subtitle": "Pumili ng file o folder sa Tabularis host",
+    "subtitle": "Pumili ng file o folder sa ForgeDB host",
     "roots": "Mga naka-configure na root",
     "empty": "Walang laman ang folder na ito",
     "fileName": "Pangalan ng file",
@@ -82,7 +82,7 @@
       "errorTooLarge": "Kulang ang espasyo para mag-save ng higit pang preset. Magbura muna ng ilan.",
       "errorNotFound": "Wala na ang preset na ito",
       "errorLoading": "Naglo-load pa ang mga naka-save na preset. Subukang muli maya-maya.",
-      "errorLoadFailed": "Hindi ma-load ang mga naka-save na preset, kaya hindi ito mababago. I-restart ang Tabularis para subukang muli.",
+      "errorLoadFailed": "Hindi ma-load ang mga naka-save na preset, kaya hindi ito mababago. I-restart ang ForgeDB para subukang muli.",
       "errorConflict": "Hindi ma-save ang preset dahil binago ito sa ibang window. Pakisubukang muli.",
       "errorSave": "Hindi ma-save ang mga preset: {{error}}"
     },
@@ -262,12 +262,12 @@
       "saveAs": "I-save bilang kopya…",
       "modified": {
         "title": "Nagbago ang file sa disk",
-        "message": "Binago ang {{name}} sa labas ng Tabularis mula nang buksan o huling i-save mo ito. Walang naisulat. I-overwrite ang file gamit ang bersyon mo, i-save ito bilang kopya, o i-reload ang bersyon sa disk at itapon ang mga edit mo.",
+        "message": "Binago ang {{name}} sa labas ng ForgeDB mula nang buksan o huling i-save mo ito. Walang naisulat. I-overwrite ang file gamit ang bersyon mo, i-save ito bilang kopya, o i-reload ang bersyon sa disk at itapon ang mga edit mo.",
         "overwrite": "I-overwrite ang file"
       },
       "missing": {
         "title": "Nawawala ang file sa disk",
-        "message": "Binura o inilipat ang {{name}} sa labas ng Tabularis. Nananatili sa editor ang mga edit mo. Muling likhain ang file gamit ang bersyon mo, o i-save ito bilang kopya sa ibang lugar.",
+        "message": "Binura o inilipat ang {{name}} sa labas ng ForgeDB. Nananatili sa editor ang mga edit mo. Muling likhain ang file gamit ang bersyon mo, o i-save ito bilang kopya sa ibang lugar.",
         "overwrite": "Muling likhain ang file"
       }
     }
@@ -543,7 +543,7 @@
     "historyInsightsSortAvgDuration": "Karaniwang oras",
     "historyInsightsSortCallCount": "Bilang ng tawag",
     "historyInsightsRegressionsOnly": "Mga regression lang",
-    "historyInsightsClientObservedNote": "Client-observed na oras mula sa mga query na pinatakbo sa Tabularis ({{executions}} sa window, {{stored}}/{{maxStored}} naka-save).",
+    "historyInsightsClientObservedNote": "Client-observed na oras mula sa mga query na pinatakbo sa ForgeDB ({{executions}} sa window, {{stored}}/{{maxStored}} naka-save).",
     "historyInsightsMissingDurationsNote": "{{count}} execution sa window na ito ay walang naitalang tagal at hindi kasama sa average.",
     "historyInsightsRetentionCapWarning": "Naabot na ang limitasyon sa history ({{maxStored}}); maaaring putol ang nakaraang window ng paghahambing.",
     "historyInsightsEmptyWindow": "Walang naitalang query execution sa napiling window ng paghahambing.",
@@ -564,8 +564,8 @@
   },
   "mcp": {
     "title": "Integrasyon ng MCP Server",
-    "subtitle": "Ikonekta ang Tabularis sa Claude Desktop, Cursor, at iba pa",
-    "description": "Pinapayagan ng Model Context Protocol (MCP) ang mga AI assistant (tulad ng Claude) na kumonekta sa iyong mga lokal na tool. Nag-e-expose ang Tabularis ng MCP server na pinapayagan ang AI na basahin ang schema ng iyong database at ligtas na magpatakbo ng mga query.",
+    "subtitle": "Ikonekta ang ForgeDB sa Claude Desktop, Cursor, at iba pa",
+    "description": "Pinapayagan ng Model Context Protocol (MCP) ang mga AI assistant (tulad ng Claude) na kumonekta sa iyong mga lokal na tool. Nag-e-expose ang ForgeDB ng MCP server na pinapayagan ang AI na basahin ang schema ng iyong database at ligtas na magpatakbo ng mga query.",
     "checking": "Sinusuri ang configuration...",
     "configPath": "Config File",
     "notFound": "Hindi nahanap ang config file (gumawa nang manual)",
@@ -599,7 +599,7 @@
       "allowListDesc": "Read-only ang lahat ng ibang koneksyon. Tanging ang mga naka-check dito ang maaaring magpatakbo ng write.",
       "approvalTitle": "Approval gate",
       "approvalMode": "Kailangan ng approval",
-      "approvalModeDesc": "I-pause ang mga write (o bawat query) at hilingin sa user na aprubahan sa loob ng Tabularis bago tumama sa database.",
+      "approvalModeDesc": "I-pause ang mga write (o bawat query) at hilingin sa user na aprubahan sa loob ng ForgeDB bago tumama sa database.",
       "modeOff": "Off",
       "modeWritesOnly": "Mga write lang",
       "modeAll": "Lahat ng query",
@@ -608,7 +608,7 @@
       "preflightExplain": "Pre-flight EXPLAIN",
       "preflightExplainDesc": "Magpatakbo ng EXPLAIN sa query bago ipakita ang approval modal para makita ng user ang execution plan.",
       "approvalAlwaysOnTop": "Dalhin sa harap ang approval dialog",
-      "approvalAlwaysOnTopDesc": "Kapag kailangan ng approval ang non-read MCP action, dalhin sa harap ang Tabularis at panatilihin itong nasa ibabaw ng ibang window pansamantala.",
+      "approvalAlwaysOnTopDesc": "Kapag kailangan ng approval ang non-read MCP action, dalhin sa harap ang ForgeDB at panatilihin itong nasa ibabaw ng ibang window pansamantala.",
       "approvalNotifySound": "Magpadala ng notification at tumugtog ng tunog",
       "approvalNotifySoundDesc": "Magpakita ng native system notification at tumugtog ng maikling alert sound kapag may bagong MCP approval request."
     }
@@ -992,7 +992,7 @@
     "safetyConfirmationDelay": "Iantala ang mga kumpirmasyon sa kaligtasan",
     "safetyConfirmationDelayDesc": "I-disable ang mga confirmation button nang limang segundo para sa mapanirang query at production writes.",
     "notifyLongQueries": "I-abiso kapag natapos ang mahahabang query",
-    "notifyLongQueriesDesc": "Nagpapadala ng desktop notification kapag natapos ang isang query habang nasa background ang Tabularis.",
+    "notifyLongQueriesDesc": "Nagpapadala ng desktop notification kapag natapos ang isang query habang nasa background ang ForgeDB.",
     "notifyLongQueriesThreshold": "Threshold ng notification",
     "notifyLongQueriesThresholdDesc": "Nag-aabiso lang para sa mga query na tumakbo nang hindi bababa sa ganitong katagal.",
     "formatter_title": "SQL Formatter",
@@ -1040,7 +1040,7 @@
     "projectStatus": "Status ng Proyekto",
     "roadmapDesc": "Ang proyektong ito ay Work In Progress (WIP). Stable ang mga core feature, pero may malalaking plano kami.",
     "support": "Suportahan ang Development",
-    "supportDesc": "Kung gusto mo ang Tabularis at gusto mong makita ang mas maraming feature, isaalang-alang ang pagsuporta sa proyekto sa pamamagitan ng pag-contribute ng code, pag-report ng bugs, o pag-star sa repo.",
+    "supportDesc": "Kung gusto mo ang ForgeDB at gusto mong makita ang mas maraming feature, isaalang-alang ang pagsuporta sa proyekto sa pamamagitan ng pag-contribute ng code, pag-report ng bugs, o pag-star sa repo.",
     "followUs": "Sundan Kami",
     "followUsDesc": "Manatiling updated at kumonekta sa komunidad sa iyong paboritong platform.",
     "version": "Bersyon",
@@ -1197,9 +1197,9 @@
     "plugins": {
       "runtimeTitle": "Runtime ng plugin",
       "callTimeout": "Timeout ng tawag",
-      "callTimeoutDesc": "Pinakamahabang oras na hinihintay ng Tabularis ang sagot ng plugin sa isang request (kasama ang mga query). Ilagay ang 0 para alisin ang limitasyon. Maaaring i-override ng bawat plugin ang value na ito sa sarili nitong settings.",
+      "callTimeoutDesc": "Pinakamahabang oras na hinihintay ng ForgeDB ang sagot ng plugin sa isang request (kasama ang mga query). Ilagay ang 0 para alisin ang limitasyon. Maaaring i-override ng bawat plugin ang value na ito sa sarili nitong settings.",
       "shutdownGrace": "Grace period sa paghinto",
-      "shutdownGraceDesc": "Gaano katagal hinihintay ng Tabularis na matapos ang mga kasalukuyang request bago ihinto ang plugin (minimum na 1 segundo). Maaaring i-override ng bawat plugin ang value na ito sa sarili nitong settings.",
+      "shutdownGraceDesc": "Gaano katagal hinihintay ng ForgeDB na matapos ang mga kasalukuyang request bago ihinto ang plugin (minimum na 1 segundo). Maaaring i-override ng bawat plugin ang value na ito sa sarili nitong settings.",
       "title": "Plugins",
       "overviewTitle": "Plugin Center",
       "overviewDesc": "Mag-install ng extension, pamahalaan ang plugin driver, at kontrolin ang runtime settings.",
@@ -1239,7 +1239,7 @@
       "manageThemes": "Pamahalaan sa Hitsura",
       "searchNoResults": "Walang plugin na tumutugma sa iyong paghahanap.",
       "version": "Bersyon",
-      "requiresVersion": "Nangangailangan ng Tabularis ≥ {{version}}",
+      "requiresVersion": "Nangangailangan ng ForgeDB ≥ {{version}}",
       "installedPlugins": "Mga Naka-install na Plugin",
       "installedDesc": "I-enable o i-disable ang database driver. Hindi maaaring i-disable ang built-in driver.",
       "remove": "Alisin",
@@ -1248,7 +1248,7 @@
       "enabled": "Naka-enable",
       "disabled": "Naka-disable",
       "openFolder": "Buksan ang folder ng mga plugin",
-      "legacyGoogleSheetsOAuthHint": "I-update ang Google Sheets plugin upang maibalik ang Google sign-in sa bersyong ito ng Tabularis.",
+      "legacyGoogleSheetsOAuthHint": "I-update ang Google Sheets plugin upang maibalik ang Google sign-in sa bersyong ito ng ForgeDB.",
       "closePluginOverlay": "Close plugin window",
       "saveFileTitle": "I-save ang file mula sa plugin",
       "saveFileMessage": "Gustong i-download ng “{{plugin}}” ang “{{fileName}}” ({{size}}).",
@@ -1266,7 +1266,7 @@
         "subtitle": "May error habang ina-uninstall ang plugin. Tingnan ang mga detalye sa ibaba."
       },
       "devRuntimeWarning": {
-        "title": "Development build: nilaktawan ng plugin na \"{{plugin}}\" ang pagsuri ng bersyon ng Tabularis"
+        "title": "Development build: nilaktawan ng plugin na \"{{plugin}}\" ang pagsuri ng bersyon ng ForgeDB"
       },
       "startError": {
         "title": "Nabigo ang Pagsisimula ng Plugin",
@@ -1394,24 +1394,24 @@
       "changeFolder": "Palitan ang folder…",
       "openFolder": "Buksan ang folder",
       "resetToDefault": "Gamitin ang default na lokasyon",
-      "concurrencyWarning": "Binabasa ng Tabularis ang folder na ito sa pagsisimula. Iwasang magpatakbo ng dalawang instance sa parehong folder nang sabay, halimbawa sa dalawang makina habang nag-sync.",
+      "concurrencyWarning": "Binabasa ng ForgeDB ang folder na ito sa pagsisimula. Iwasang magpatakbo ng dalawang instance sa parehong folder nang sabay, halimbawa sa dalawang makina habang nag-sync.",
       "newFolder": "Bagong folder",
       "modeExisting": "Gamitin ang data na nasa folder na ito",
-      "modeExistingDesc": "May laman na itong Tabularis data, halimbawa na-sync mula sa ibang makina.",
+      "modeExistingDesc": "May laman na itong ForgeDB data, halimbawa na-sync mula sa ibang makina.",
       "modeCopy": "Kopyahin ang kasalukuyang data ko sa folder na ito",
       "modeCopyDesc": "Pinapanatili ang mga file na nasa folder na. Hindi kinokopya ang mga naka-install na plugin.",
       "modeEmpty": "Magsimula sa walang lamang folder",
       "apply": "Ilapat",
       "restartRequired": "Kailangan i-restart",
-      "restartRequiredDesc": "Gagamitin ng Tabularis ang {{path}} pagkatapos ng restart.",
+      "restartRequiredDesc": "Gagamitin ng ForgeDB ang {{path}} pagkatapos ng restart.",
       "restartNow": "I-restart ngayon",
-      "restartServer": "I-restart ang Tabularis server para mailapat."
+      "restartServer": "I-restart ang ForgeDB server para mailapat."
     },
     "backup": {
       "title": "Backup",
       "directory": "Folder ng backup",
       "directoryDesc": "Wala pang napipiling folder.",
-      "serverDirectoryDesc": "Path ng folder sa server. Isinusulat ang mga backup sa Tabularis host; nagda-download din ang manual na aksyon ng kopya sa browser.",
+      "serverDirectoryDesc": "Path ng folder sa server. Isinusulat ang mga backup sa ForgeDB host; nagda-download din ang manual na aksyon ng kopya sa browser.",
       "chooseDirectory": "Pumili ng folder",
       "password": "Password ng backup",
       "passwordDesc": "Palaging naka-encrypt ang mga backup. Nakatago ang password sa system keychain.",
@@ -1457,8 +1457,8 @@
       "connectionProfilesSection": "Backup ng mga Connection Profile",
       "connectionProfilesDesc": "Awtomatikong i-back up ang mga naka-encrypt na connection configuration at credential.",
       "databaseContentSection": "Naka-iskedyul na Backup ng Laman ng Database",
-      "databaseContentDesc": "Mag-export ng araw-araw na SQL dump ng database habang tumatakbo ang Tabularis.",
-      "dbBackupAppOpenNotice": "Tumatakbo ang naka-iskedyul na backup ng laman ng database habang bukas ang Tabularis. (May nakaplanong supervised na system service sa susunod na milestone.)",
+      "databaseContentDesc": "Mag-export ng araw-araw na SQL dump ng database habang tumatakbo ang ForgeDB.",
+      "dbBackupAppOpenNotice": "Tumatakbo ang naka-iskedyul na backup ng laman ng database habang bukas ang ForgeDB. (May nakaplanong supervised na system service sa susunod na milestone.)",
       "dbBackupEnable": "I-enable ang araw-araw na backup",
       "dbBackupEnableDesc": "Awtomatikong gumawa ng araw-araw na dump para sa napiling connection.",
       "dbBackupConnection": "Database connection",
@@ -1519,7 +1519,7 @@
       "core_other": "May {{count}} update sa core",
       "plugins_one": "May {{count}} update sa plugin",
       "plugins_other": "May {{count}} update sa mga plugin",
-      "coreDetails": "Available na ang Tabularis {{version}}. Buksan ang Impormasyon para tingnan ang update sa core.",
+      "coreDetails": "Available na ang ForgeDB {{version}}. Buksan ang Impormasyon para tingnan ang update sa core.",
       "pluginDetails_one": "May update para sa: {{plugins}}",
       "pluginDetails_other": "May mga update para sa: {{plugins}}",
       "toastTitle": "May mga update sa plugin",
@@ -1543,9 +1543,9 @@
     "error": "Error sa Update",
     "currentVersion": "Kasalukuyang bersyon",
     "managedByPackageManager": "Ang mga update ay pinamamahalaan ng {{source}}",
-    "managedByPackageManagerDesc": "Gamitin ang iyong package manager para i-update ang Tabularis.",
+    "managedByPackageManagerDesc": "Gamitin ang iyong package manager para i-update ang ForgeDB.",
     "serverManagedTitle": "Mga update na pinamamahalaan ng server",
-    "serverManagedDesc": "Hindi mapapalitan ng browser ang binary ng Tabularis server. Hilingin sa administrator na sundin ang gabay sa pag-upgrade.",
+    "serverManagedDesc": "Hindi mapapalitan ng browser ang binary ng ForgeDB server. Hilingin sa administrator na sundin ang gabay sa pag-upgrade.",
     "serverVersion": "Bersyon ng server",
     "serverBuild": "Build ng server",
     "openServerUpgradeGuide": "Buksan ang gabay sa pag-upgrade ng server"
@@ -1688,7 +1688,7 @@
     },
     "advanced": "Advanced",
     "pipesAsConcat": "I-set ang PIPES_AS_CONCAT sql_mode sa connect",
-    "pipesAsConcatHint": "Panatilihing naka-enable — awtomatikong nilalaktawan ng Tabularis ito sa mga server na tumatanggi (Vitess/PlanetScale).",
+    "pipesAsConcatHint": "Panatilihing naka-enable — awtomatikong nilalaktawan ng ForgeDB ito sa mga server na tumatanggi (Vitess/PlanetScale).",
     "chooseContext": "Pumili ng context...",
     "chooseK8s": "Pumili ng connection...",
     "chooseNamespace": "Pumili ng namespace...",
@@ -2610,7 +2610,7 @@
           "noOptions": "Magdagdag ng kahit isang opsyon",
           "required": "Kailangan ng value",
           "emptyNeedsNull": "Maglagay ng value o i-check ang NULL",
-          "unknownType": "Hindi kilala ng bersyong ito ng Tabularis ang uri na ito"
+          "unknownType": "Hindi kilala ng bersyong ito ng ForgeDB ang uri na ito"
         },
         "errors": {
           "invalid": "Hindi maipadala ang parameter na @{{name}}: {{reason}}",
@@ -3106,7 +3106,7 @@
   "community": {
     "title": "Sumali sa Komunidad",
     "subtitle": "Tulungan ang tabularis na lumago",
-    "description": "Ang Tabularis ay isang libre at open-source na proyekto. Kung nakatulong ito sa iyo, isaalang-alang ang pagsuporta sa proyekto at pakikipag-ugnayan sa komunidad.",
+    "description": "Ang ForgeDB ay isang libre at open-source na proyekto. Kung nakatulong ito sa iyo, isaalang-alang ang pagsuporta sa proyekto at pakikipag-ugnayan sa komunidad.",
     "starTitle": "Mag-star sa GitHub",
     "starDesc": "Ang star ay tumutulong sa iba na mahanap ang proyekto",
     "discordTitle": "Sumali sa Discord",
@@ -3114,9 +3114,9 @@
     "dismiss": "Baka mamaya"
   },
   "whatsNew": {
-    "supportTitle": "Kumusta, ako si Andrea, ang lumikha ng Tabularis",
+    "supportTitle": "Kumusta, ako si Andrea, ang lumikha ng ForgeDB",
     "supportStarAction": "Magbigay ng star sa GitHub",
-    "supportDescription": "Ang pagsuporta mo sa TabularisDB sa GitHub ay nakatutulong sa pagpopondo ng mga bagong feature at sa pagpapanatiling open source ng Tabularis.",
+    "supportDescription": "Ang pagsuporta mo sa TabularisDB sa GitHub ay nakatutulong sa pagpopondo ng mga bagong feature at sa pagpapanatiling open source ng ForgeDB.",
     "supportThanks": "Salamat sa pagiging bahagi ng proyektong ito!",
     "supportNeverShow": "Huwag nang ipakita muli",
     "supportHideError": "Hindi ma-save ang iyong kagustuhan. Pakisubukang muli.",
@@ -3186,7 +3186,7 @@
       "sourceTableNotFound": "Hindi nakita ang source na talahanayan.",
       "targetTableNotFound": "Walang target na talahanayan. Hindi gumagawa ng talahanayan ang paglilipat.",
       "sourceEqualsTarget": "Iisang talahanayan ang source at target.",
-      "targetIdentityUnverified": "Hindi makumpirma ng Tabularis na magkaibang database ang naaabot ng source at target na koneksyon, kaya naka-block ang paglilipat upang hindi masulat ang isang talahanayan sa sarili nito.",
+      "targetIdentityUnverified": "Hindi makumpirma ng ForgeDB na magkaibang database ang naaabot ng source at target na koneksyon, kaya naka-block ang paglilipat upang hindi masulat ang isang talahanayan sa sarili nito.",
       "unknownSourceColumn": "Hindi kilalang source column",
       "unknownTargetColumn": "Hindi kilalang target column",
       "noTargetColumn": "Walang tugmang target column; imapa o tahasang laktawan",
@@ -3255,7 +3255,7 @@
     "rows": "Mga row",
     "source": "In-export mula sa",
     "exported": "Petsa ng pag-export",
-    "tabularisVersion": "Bersyon ng Tabularis",
+    "tabularisVersion": "Bersyon ng ForgeDB",
     "structureSource": "Pinagmulan ng istruktura",
     "structureSourceDriver": "Driver",
     "structureSourceGenerated": "Binuo mula sa mga column",
@@ -3406,7 +3406,7 @@
       "processCount_other": "{{count}} system process ang tumatakbo"
     },
     "tabularisProcess": {
-      "title": "Tabularis Process",
+      "title": "ForgeDB Process",
       "cpu": "CPU",
       "ram": "RAM",
       "diskRead": "Disk Read/s",
@@ -3636,12 +3636,12 @@
     "approve": "Aprubahan",
     "deny": "Tanggihan",
     "notificationTitle": "Kailangan ng MCP approval",
-    "notificationBody": "Buksan ang Tabularis para suriin ang nakabinbing MCP approval.",
+    "notificationBody": "Buksan ang ForgeDB para suriin ang nakabinbing MCP approval.",
     "decisionFailed": "Hindi maipadala ang desisyon: {{error}}"
   },
   "discordCallout": {
     "title": "Bagong Discord community!",
-    "body": "Kakalunsad lang namin ng dedikadong tahanan para sa mga Tabularis user. Humingi ng tulong, magbahagi ng tips, hubugin ang roadmap.",
+    "body": "Kakalunsad lang namin ng dedikadong tahanan para sa mga ForgeDB user. Humingi ng tulong, magbahagi ng tips, hubugin ang roadmap.",
     "cta": "Sumali na",
     "dismiss": "I-dismiss"
   },
@@ -3825,7 +3825,7 @@
     },
     "keychain": {
       "summary": "Hindi magamit ang keychain ng system",
-      "recovery": "Hindi maabot ng Tabularis ang credential store ng OS para i-save ang mga password. Sa Linux, tiyaking tumatakbo at naka-unlock ang isang Secret Service provider (GNOME Keyring, KWallet, KeePassXC), o i-off ang \"I-save ang mga password sa Keychain\" para sa koneksyong ito."
+      "recovery": "Hindi maabot ng ForgeDB ang credential store ng OS para i-save ang mga password. Sa Linux, tiyaking tumatakbo at naka-unlock ang isang Secret Service provider (GNOME Keyring, KWallet, KeePassXC), o i-off ang \"I-save ang mga password sa Keychain\" para sa koneksyong ito."
     }
   },
   "connectionTest": {
@@ -3868,7 +3868,7 @@
     "registryMismatch": "Ang package na ito ay mula sa ibang registry. Tahasang palitan ang naka-configure na registry bago ito i-update.",
     "importedTheme": "Na-import na tema",
     "manage": "Pamahalaan ang mga tema",
-    "importJSON": "Mag-import ng Tabularis JSON",
+    "importJSON": "Mag-import ng ForgeDB JSON",
     "importVSCode": "Mag-import mula sa VS Code",
     "edit": "I-edit ang personal na tema",
     "localPackage": "Lokal na pakete",
@@ -3924,7 +3924,7 @@
     "downloads": "Mga download: {{count}}",
     "downloadsUnavailable": "Hindi available ang bilang ng download",
     "installedVersion": "Naka-install: {{version}}",
-    "minimumVersion": "Kailangan ang Tabularis {{version}} o mas bago",
+    "minimumVersion": "Kailangan ang ForgeDB {{version}} o mas bago",
     "incompatible": "Hindi compatible ang release o walang eksaktong isang universal archive.",
     "packageWarning": "Apektado ang lahat ng variant. Pinapanatili ang mga naka-save na pagpili at ibinabalik kapag available muli.",
     "deleteWarning": "Tanggalin ang personal na tema? Gagamit ng mga default na tema ang mga naka-save nitong pagpili.",
@@ -3932,7 +3932,7 @@
     "exportError": "Nabigo ang pag-export ng pakete; available pa rin ang hiwalay na JSON export.",
     "runtimeWarning": "Ilagay ang unang release na talagang sumusuporta rito. Hindi patunay ng compatibility sa lumang client ang numero ng development build.",
     "packageName": "Identifier ng pakete (maliliit na titik)",
-    "minimumRuntime": "Pinakamababang bersyon ng Tabularis",
+    "minimumRuntime": "Pinakamababang bersyon ng ForgeDB",
     "license": "Lisensya at pagkilala sa may-akda",
     "rightsAcknowledged": "Nasuri ko ang karapatan sa muling pamamahagi at pagkilala sa may-akda.",
     "groups": {
@@ -4133,7 +4133,7 @@
   "appMenu": {
     "checkForUpdates": "Tingnan ang mga Update…",
     "settings": "Mga Setting…",
-    "website": "Website ng Tabularis",
+    "website": "Website ng ForgeDB",
     "reportIssue": "Mag-ulat ng Isyu…",
     "discord": "Komunidad sa Discord",
     "newConnection": "Bagong koneksyon…",
@@ -4201,7 +4201,7 @@
     "terminateSession": "Wakasan",
     "readOnlyNotice": "Read-only na koneksyon",
     "readOnlyBlocked": "Nakabloke sa mga read-only na koneksyon",
-    "currentSessionWarning": "Ito ang sariling session ng Tabularis. Maaaring maapektuhan ang kasalukuyang koneksyon kung ititigil ito.",
+    "currentSessionWarning": "Ito ang sariling session ng ForgeDB. Maaaring maapektuhan ang kasalukuyang koneksyon kung ititigil ito.",
     "columns": {
       "id": "ID",
       "user": "User",

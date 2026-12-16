@@ -26,7 +26,7 @@ import {flattenGroupTree} from '@/utils/groupTree';
 import {Select} from '@/components/ui/Select';
 import {PasswordInput} from '@/components/ui/PasswordInput';
 import {BetaBadge} from '@/components/ui/BetaBadge';
-import {GITHUB_ISSUES_URL, WEBSITE_URL} from '@/config/links';
+import {GITHUB_ISSUES_URL} from '@/config/links';
 import type {ConnectionImportFile} from '@/api/contract';
 import type {SourcePickerEntry} from '@/utils/importSources';
 import type {
@@ -64,7 +64,9 @@ const GROUP_KEEP = '__keep__';
 /** Bulk-only sentinel: leave each connection's own action untouched. */
 const ACTION_KEEP = '__keep__';
 /** Wiki section that lists every app Tabularis can import connections from. */
-const SUPPORTED_SOURCES_URL = `${WEBSITE_URL}/wiki/connections#import-from-other-sql-clients-beta`;
+// Tabularis's own documentation of the import sources (ForgeDB has no website).
+const SUPPORTED_SOURCES_URL =
+    'https://tabularis.dev/wiki/connections#import-from-other-sql-clients-beta';
 
 export const ImportFromAppModal = ({isOpen, onClose, onImported}: ImportFromAppModalProps) => {
     const {t} = useTranslation();

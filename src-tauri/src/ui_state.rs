@@ -5,7 +5,7 @@
 //! `localStorage`. That storage is private to one browser origin, so the
 //! desktop app and every browser that opens the Web UI kept their own copy.
 //! This module keeps those values in a SQLite database next to the other
-//! Tabularis data files instead, so every host sees the same state.
+//! ForgeDB data files instead, so every host sees the same state.
 //!
 //! The database lives in the active config directory, which follows the
 //! custom storage location feature. It is opened in WAL mode with a busy
@@ -113,7 +113,7 @@ async fn migrate(pool: &SqlitePool) -> Result<(), String> {
         .map_err(|error| error.to_string())?;
     if version > SCHEMA_VERSION {
         return Err(format!(
-            "The UI state database was created by a newer Tabularis (schema {version})"
+            "The UI state database was created by a newer ForgeDB (schema {version})"
         ));
     }
     if version < 1 {

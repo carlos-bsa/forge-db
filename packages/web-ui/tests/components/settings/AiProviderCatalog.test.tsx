@@ -28,7 +28,7 @@ const gemini: RegistryPluginWithStatus = {
     name: 'Google Gemini',
     description: 'Native Gemini API',
     kind: 'ai-assistant',
-    author: 'Tabularis',
+    author: 'ForgeDB',
     homepage: '',
     latest_version: '1.0.0',
     installed_version: null,

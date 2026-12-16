@@ -1235,7 +1235,7 @@ fn configure_askpass(
             Ok(Some(server))
         }
         Err(e) => Err(format!(
-            "{ASKPASS_UNAVAILABLE_PREFIX} ({e}). Tabularis supplies this prompt itself; \
+            "{ASKPASS_UNAVAILABLE_PREFIX} ({e}). ForgeDB supplies this prompt itself; \
              a system askpass program such as /usr/X11R6/bin/ssh-askpass is not required."
         )),
     }

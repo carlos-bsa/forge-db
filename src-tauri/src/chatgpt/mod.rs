@@ -82,7 +82,7 @@ pub async fn sign_out_chatgpt(profile_id: String) -> Result<Option<String>, Stri
             .await
             .is_err()
         {
-            warning = Some("Signed out locally. Remote revocation could not be confirmed. Disconnect Tabularis in ChatGPT Settings.".into());
+            warning = Some("Signed out locally. Remote revocation could not be confirmed. Disconnect ForgeDB in ChatGPT Settings.".into());
         }
     }
     // Keep the registration and host ID for later reauthorization.

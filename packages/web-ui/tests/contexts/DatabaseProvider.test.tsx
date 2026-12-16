@@ -760,7 +760,7 @@ describe('DatabaseProvider', () => {
             React.createElement(DatabaseProvider, null, children);
         const {result} = renderHook(() => useDatabase(), {wrapper});
 
-        expect(document.title).toBe('tabularis');
+        expect(document.title).toBe('ForgeDB');
         await act(async () => {
             await result.current.connect('conn-123');
         });
