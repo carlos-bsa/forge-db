@@ -3,13 +3,7 @@ import {useTranslation} from 'react-i18next';
 import clsx from 'clsx';
 import {MonacoEditor as Editor} from '@/components/ui/LazyMonaco';
 import {Activity, Check, Copy, Cpu, ShieldCheck, Terminal} from 'lucide-react';
-import {
-    AnthropicIcon,
-    AntigravityIcon,
-    CursorIcon,
-    OpenAIIcon,
-    WindsurfIcon,
-} from '@/components/icons/ClientIcons';
+import {AnthropicIcon} from '@/components/icons/ClientIcons';
 import {AiActivityPanel} from '@/components/settings/AiActivityPanel';
 import {McpSafetySection} from '@/components/modals/mcp/McpSafetySection';
 import {useAlert} from '@/hooks/useAlert';
@@ -27,14 +21,6 @@ const ClientIcon = ({clientId, size = 20}: {clientId: string; size?: number}) =>
         case 'claude':
         case 'claude_code':
             return <AnthropicIcon size={size} />;
-        case 'cursor':
-            return <CursorIcon size={size} className="text-primary" />;
-        case 'windsurf':
-            return <WindsurfIcon size={size} className="text-primary" />;
-        case 'antigravity':
-            return <AntigravityIcon size={size} />;
-        case 'codex':
-            return <OpenAIIcon size={size} className="text-[#10a37f]" />;
         default:
             return <Cpu size={size} />;
     }

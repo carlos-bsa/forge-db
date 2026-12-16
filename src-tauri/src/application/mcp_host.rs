@@ -173,38 +173,6 @@ fn get_all_clients() -> Vec<McpClient> {
                 .map(|base| base.home_dir().join(".claude.json")),
             client_type: "command",
         },
-        McpClient {
-            id: "codex",
-            name: "Codex",
-            config_path: base
-                .as_ref()
-                .map(|base| base.home_dir().join(".codex/config.toml")),
-            client_type: "command",
-        },
-        McpClient {
-            id: "cursor",
-            name: "Cursor",
-            config_path: base
-                .as_ref()
-                .map(|base| base.home_dir().join(".cursor/mcp.json")),
-            client_type: "file",
-        },
-        McpClient {
-            id: "windsurf",
-            name: "Windsurf",
-            config_path: base
-                .as_ref()
-                .map(|base| base.home_dir().join(".codeium/windsurf/mcp_config.json")),
-            client_type: "file",
-        },
-        McpClient {
-            id: "antigravity",
-            name: "Antigravity",
-            config_path: base
-                .as_ref()
-                .map(|base| base.home_dir().join(".gemini/antigravity/mcp_config.json")),
-            client_type: "file",
-        },
     ]
 }
 
@@ -224,11 +192,7 @@ fn is_command_client_installed(path: &PathBuf) -> bool {
         return false;
     }
     fs::read_to_string(path)
-        .map(|content| {
-            content.contains("\"forgedb\"")
-                || content.contains("[mcp_servers.forgedb]")
-                || content.contains("[mcp_servers.\"forgedb\"]")
-        })
+        .map(|content| content.contains("\"forgedb\""))
         .unwrap_or(false)
 }
 
@@ -245,13 +209,6 @@ fn build_command_client_invocation(
             .into_iter()
             .map(str::to_string)
             .collect(),
-        )),
-        "codex" => Some((
-            "codex".to_string(),
-            vec!["mcp", "add", "forgedb", "--", executable, "--mcp"]
-                .into_iter()
-                .map(str::to_string)
-                .collect(),
         )),
         _ => None,
     }

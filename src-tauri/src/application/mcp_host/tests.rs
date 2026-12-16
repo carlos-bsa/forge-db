@@ -1,30 +1,9 @@
 use super::*;
 
 #[test]
-fn lists_codex_as_command_client() {
-    let clients = get_all_clients();
-    let codex = clients
-        .iter()
-        .find(|client| client.id == "codex")
-        .expect("Codex should be listed as an MCP client");
-
-    assert_eq!(codex.name, "Codex");
-    assert_eq!(codex.client_type, "command");
-    assert!(
-        codex
-            .config_path
-            .as_ref()
-            .is_some_and(|path| path.ends_with(".codex/config.toml")),
-        "Codex config path should point to ~/.codex/config.toml"
-    );
-}
-
-#[test]
-fn builds_codex_manual_command() {
-    assert_eq!(
-        build_manual_command("codex", "/Applications/ForgeDB.app/tabularis").as_deref(),
-        Some("codex mcp add forgedb -- /Applications/ForgeDB.app/tabularis --mcp")
-    );
+fn lists_only_claude_desktop_and_claude_code() {
+    let ids: Vec<&str> = get_all_clients().iter().map(|client| client.id).collect();
+    assert_eq!(ids, ["claude", "claude_code"]);
 }
 
 #[test]
@@ -36,16 +15,12 @@ fn builds_claude_code_manual_command() {
 }
 
 #[test]
-fn detects_codex_toml_config() {
+fn detects_claude_code_config() {
     let temp_dir = tempfile::tempdir().unwrap();
-    let config_path = temp_dir.path().join("config.toml");
+    let config_path = temp_dir.path().join(".claude.json");
     fs::write(
         &config_path,
-        r#"
-[mcp_servers.forgedb]
-command = "/Applications/ForgeDB.app/tabularis"
-args = ["--mcp"]
-"#,
+        r#"{"mcpServers":{"forgedb":{"command":"/Applications/ForgeDB.app/tabularis","args":["--mcp"]}}}"#,
     )
     .unwrap();
 
