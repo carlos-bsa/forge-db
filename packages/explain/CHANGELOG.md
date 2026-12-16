@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4.0](https://github.com/carlos-bsa/forge-db/compare/explain-v0.3.1...explain-v0.4.0) (2026-12-16)
+
+
+### Features
+
+* **explain:** copy selected node details to clipboard ([#1400](https://github.com/carlos-bsa/forge-db/issues/1400)) ([#1424](https://github.com/carlos-bsa/forge-db/issues/1424)) ([ececaea](https://github.com/carlos-bsa/forge-db/commit/ececaeacc2a1453c77be8dee6adf68ac63ce43a0))
+* **explain:** save plan snapshots and compare against a baseline ([#1431](https://github.com/carlos-bsa/forge-db/issues/1431)) ([fc82c8c](https://github.com/carlos-bsa/forge-db/commit/fc82c8c2bf2d9eeb3b40046eef4ef1b4567933d2))
+* **plugins:** sandbox plugin UI extensions and EXPLAIN parsers in CSP-restricted iframes ([a17be51](https://github.com/carlos-bsa/forge-db/commit/a17be51ff38ff7c6f8c88a4ce2a8f1416cb04bdd))
+
+
+### Bug Fixes
+
+* **connections:** use shared outside-click handling for environment menu ([ad810a1](https://github.com/carlos-bsa/forge-db/commit/ad810a107b524ef685ff5e6eb4ded60dfa2447f1))
+* **editor:** integrate Vim mode and preserve notebook content height ([efe3205](https://github.com/carlos-bsa/forge-db/commit/efe3205ccca21873b428cc3b98a4a5a84e9e223e))
+* **explain:** cancel the graph's fit-view timer when it unmounts ([7ffaba8](https://github.com/carlos-bsa/forge-db/commit/7ffaba8311c10b4b0368aa6c0dfaafffea208246))
+* **explain:** cancel the graph's fit-view timer when it unmounts ([97dce42](https://github.com/carlos-bsa/forge-db/commit/97dce4217153e14a5c7163b531a07c38307a2e3d))
+* **explain:** parse never-executed nodes and Buffers in Postgres text plans ([#1548](https://github.com/carlos-bsa/forge-db/issues/1548)) ([e9b401b](https://github.com/carlos-bsa/forge-db/commit/e9b401b1bba45c81330fa1e7161157d59b197e5c))
+
 ## [0.3.1](https://github.com/TabularisDB/tabularis/compare/explain-v0.3.0...explain-v0.3.1) (2026-11-14)
 
 
