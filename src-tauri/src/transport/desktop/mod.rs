@@ -223,7 +223,15 @@ pub fn run(args: crate::cli::Args, log_buffer: crate::logger::SharedLogBuffer) {
                     .state::<std::sync::Arc<crate::connection_cache::ConnectionCache>>()
                     .inner()
                     .clone();
+                // The driver plugins that ship inside the Windows setup
+                // (`plugins::bundled`) go in first, so a PostgreSQL connection
+                // finds the bundled plugin instead of going to the registry.
+                let resource_dir = app.path().resource_dir().ok();
                 tauri::async_runtime::spawn(async move {
+                    if let Some(resource_dir) = resource_dir {
+                        crate::plugins::bundled::ensure_bundled_plugins(&runtime, &resource_dir)
+                            .await;
+                    }
                     crate::plugins::force_install::ensure_replacement_plugins(&runtime).await;
                     // The install step may have moved connections on disk.
                     cache.invalidate();

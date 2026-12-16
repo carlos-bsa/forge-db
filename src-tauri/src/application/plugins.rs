@@ -299,6 +299,40 @@ pub async fn install_plugin(
     Ok(())
 }
 
+/// Install (and load) a plugin from a ZIP archive the app already has, such as
+/// one bundled with the installer. Same checks and hot-registration as
+/// [`install_plugin`], without the registry.
+pub async fn install_plugin_archive(
+    runtime: &RuntimeContext,
+    plugin_id: &str,
+    archive: &[u8],
+    version: &str,
+    source: &str,
+) -> Result<(), String> {
+    validate_plugin_id(plugin_id)?;
+    let install_guard = crate::plugins::install_cancellation::begin(plugin_id)?;
+    let cancellation = install_guard.cancellation();
+    let plugins_dir = runtime.paths.plugins_dir();
+    installer::install_archive_into(
+        &plugins_dir,
+        plugin_id,
+        archive,
+        Some(version),
+        cancellation,
+        source,
+    )
+    .await?;
+
+    let config = super::persistence::load_config(runtime);
+    let (interpreter_override, settings) = plugin_configuration(&config, plugin_id);
+    let plugin_dir = crate::plugins::layout::resolve_driver(&plugins_dir, plugin_id)?;
+    crate::plugins::manager::load_plugin_from_dir(&plugin_dir, interpreter_override, settings)
+        .await
+        .map_err(|error| format!("Plugin installed but failed to load: {error}"))?;
+    notify_plugin_reload(runtime, plugin_id);
+    Ok(())
+}
+
 pub fn cancel_plugin_install(plugin_id: String) -> Result<bool, String> {
     validate_plugin_id(&plugin_id)?;
     Ok(crate::plugins::install_cancellation::cancel(&plugin_id))

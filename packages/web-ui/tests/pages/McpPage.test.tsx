@@ -75,7 +75,7 @@ describe('McpPage transport parity', () => {
         });
     });
 
-    it('updates the restart hint when switching command clients', async () => {
+    it('shows the restart hint for Claude Code', async () => {
         mocks.call.mockResolvedValueOnce([
             {
                 client_id: 'claude_code',
@@ -85,19 +85,15 @@ describe('McpPage transport parity', () => {
                 manual_command: 'claude mcp add --scope user tabularis tabularis -- --mcp',
             },
             {
-                client_id: 'codex',
-                client_name: 'Codex',
-                client_type: 'command',
+                client_id: 'claude',
+                client_name: 'Claude Desktop',
+                client_type: 'file',
                 installed: false,
-                manual_command: 'codex mcp add tabularis -- tabularis --mcp',
             },
         ]);
         render(<McpPage />);
 
-        fireEvent.click(await screen.findByText('Codex'));
-        expect(screen.getByText(/then restart Codex\./)).toBeInTheDocument();
-
-        fireEvent.click(screen.getByText('Claude Code'));
+        fireEvent.click(await screen.findByText('Claude Code'));
         expect(screen.getByText(/then restart Claude Code\./)).toBeInTheDocument();
     });
 });

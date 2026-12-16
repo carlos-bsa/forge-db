@@ -1,0 +1,2 @@
+# Downloaded by scripts/fetch-bundled-plugins.mjs; only plugins.json is kept in git.
+*.zip

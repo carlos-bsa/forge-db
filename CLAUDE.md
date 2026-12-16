@@ -54,6 +54,21 @@ Kept on purpose (renaming would break compatibility or is invisible):
   packages declare `min_tabularis_version` and are checked against the app version, so a
   ForgeDB 0.1.0 would refuse them.
 
+## AI clients and built-in plugins (2026-12-16)
+
+- The MCP page offers only **Claude Desktop and Claude Code** (Carlos); Codex, Cursor,
+  Windsurf and Antigravity were removed (`application/mcp_host.rs`).
+- **Built-in driver plugins** (Carlos): PostgreSQL, SQL Server, Elasticsearch, Google Sheets
+  and CSV Folder ship inside the Windows setup. They are the Tabularis plugins, unchanged,
+  pinned with their SHA-256 in `src-tauri/bundled-plugins/plugins.json`; the release build
+  downloads them with `scripts/fetch-bundled-plugins.mjs` into the app's resources, and
+  `plugins/bundled.rs` installs and activates them on start, offline. Each version is offered
+  once (`.forgedb-bundled.json` in the plugins folder): an uninstalled one stays uninstalled
+  until a newer one is bundled, and a newer copy from the registry is never downgraded. They
+  update from the registry like any plugin. To bundle a newer version: change its entry
+  (version, url, sha256) in `plugins.json`.
+- CSV Folder is a Python script: it needs Python 3 on the user's PATH (`python` on Windows).
+
 ## Releases and updates
 
 Same model as ForgeSites and ForgeGIT: one releases-only repo per app.

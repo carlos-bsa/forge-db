@@ -1,0 +1,44 @@
+{
+  "plugins": [
+    {
+      "id": "postgresql",
+      "version": "1.0.0-rc.17",
+      "platform": "win-x64",
+      "file": "postgresql-plugin-win-x64.zip",
+      "url": "https://github.com/TabularisDB/tabularis-postgresql-plugin/releases/download/v1.0.0-rc.17/postgresql-plugin-win-x64.zip",
+      "sha256": "b720c48dfba22a5b0bc702de568763e7e29d8a9d7bf6ab27b3bc682c809e2dcd"
+    },
+    {
+      "id": "sqlserver",
+      "version": "1.0.3",
+      "platform": "win-x64",
+      "file": "sqlserver-plugin-win-x64.zip",
+      "url": "https://github.com/TabularisDB/tabularis-sqlserver-plugin/releases/download/v1.0.3/sqlserver-plugin-win-x64.zip",
+      "sha256": "fe508c45a9f4a1b62d42192ea4cf71a566d125ce0a1729e417415212fdd9f263"
+    },
+    {
+      "id": "elasticsearch",
+      "version": "0.1.8",
+      "platform": "win-x64",
+      "file": "elasticsearch-plugin-win-x64.zip",
+      "url": "https://github.com/TabularisDB/tabularis-elasticsearch-plugin/releases/download/v0.1.8/elasticsearch-plugin-win-x64.zip",
+      "sha256": "9aeec1ebbb0e8b9909d885aa91c6a045f14d9297079cb601c3e81e8563717065"
+    },
+    {
+      "id": "google-sheets",
+      "version": "0.3.1",
+      "platform": "win-x64",
+      "file": "google-sheets-plugin-win-x64.zip",
+      "url": "https://github.com/TabularisDB/tabularis-google-sheets-plugin/releases/download/v0.3.1/google-sheets-plugin-win-x64.zip",
+      "sha256": "c9c82c13dadb08c73b2ab5c1c0dea351fe3b39ba4de93483b00ed72ebcf7e961"
+    },
+    {
+      "id": "csv",
+      "version": "1.0.5",
+      "platform": "any",
+      "file": "tabularis-csv-plugin-1.0.5-universal.zip",
+      "url": "https://github.com/TabularisDB/tabularis-csv-plugin/releases/download/v1.0.5/tabularis-csv-plugin-1.0.5-universal.zip",
+      "sha256": "0a14cc5a78d08229f2b21ea890bd34f456a729d58de060ebf58925617df61bb7"
+    }
+  ]
+}

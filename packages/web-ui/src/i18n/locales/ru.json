@@ -564,7 +564,7 @@
   },
   "mcp": {
     "title": "Интеграция MCP-сервера",
-    "subtitle": "Подключить ForgeDB к Claude Desktop, Cursor и другим клиентам",
+    "subtitle": "Подключить ForgeDB к Claude Desktop и Claude Code",
     "description": "Model Context Protocol (MCP) позволяет AI-ассистентам (например, Claude) подключаться к локальным инструментам. ForgeDB предоставляет MCP-сервер, через который AI читает схему базы данных и выполняет запросы.",
     "checking": "Проверка конфигурации...",
     "configPath": "Файл конфигурации",

@@ -564,7 +564,7 @@
   },
   "mcp": {
     "title": "MCP サーバー連携",
-    "subtitle": "ForgeDB を Claude Desktop、Cursor などに接続",
+    "subtitle": "ForgeDB を Claude Desktop と Claude Code に接続",
     "description": "Model Context Protocol (MCP) を使うと、AI アシスタント (Claude など) がローカルツールに接続できます。ForgeDB は MCP サーバーを公開しており、AI がデータベーススキーマを読み取り、クエリを安全に実行できるようにします。",
     "checking": "設定を確認中...",
     "configPath": "設定ファイル",

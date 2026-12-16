@@ -12,3 +12,12 @@ the removal of Tabularis's community, sponsorship and roadmap screens. The chang
 in this repository's git history after that commit.
 
 "Tabularis" is the name of the original project; ForgeDB is not endorsed by it.
+
+The Windows setup also ships these Tabularis driver plugins unchanged, each under the
+Apache License, Version 2.0 (see LICENSE), from its project's GitHub releases
+(versions in src-tauri/bundled-plugins/plugins.json):
+- PostgreSQL: https://github.com/TabularisDB/tabularis-postgresql-plugin
+- SQL Server: https://github.com/TabularisDB/tabularis-sqlserver-plugin
+- Elasticsearch: https://github.com/TabularisDB/tabularis-elasticsearch-plugin
+- Google Sheets: https://github.com/TabularisDB/tabularis-google-sheets-plugin
+- CSV Folder: https://github.com/TabularisDB/tabularis-csv-plugin
