@@ -113,7 +113,7 @@ fn group_by_session(text: &str) -> BTreeMap<&str, Values<'_>> {
 }
 
 /// Driver label and default SSH-tunnel flag for the HeidiSQL `NetType` ordinals
-/// (`TNetType` in HeidiSQL's `dbstructures.pas`) that Tabularis can open.
+/// (`TNetType` in HeidiSQL's `dbstructures.pas`) that ForgeDB can open.
 /// The flag only applies when the session has no `SSHtunnelActive` key.
 fn map_net_type(net_type: u32) -> Option<(&'static str, bool)> {
     match net_type {

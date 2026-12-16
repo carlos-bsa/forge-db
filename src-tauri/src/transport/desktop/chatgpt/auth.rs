@@ -68,7 +68,7 @@ pub(super) async fn sign_in(
         }
     } else {
         url.query_pairs_mut()
-            .append_pair("agent_name_hint", "Tabularis");
+            .append_pair("agent_name_hint", "ForgeDB");
     }
     // Never include the authorization URL in errors or logs: it may contain an ID token.
     app.opener()

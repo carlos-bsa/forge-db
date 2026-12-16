@@ -546,7 +546,7 @@ pub async fn apply_prepared_tabularis_import(
         .lock()
         .map_err(|_| "Import cache poisoned".to_string())?
         .remove(&session_id)
-        .ok_or_else(|| "No Tabularis import preview found; run preview first".to_string())?;
+        .ok_or_else(|| "No ForgeDB import preview found; run preview first".to_string())?;
     let existing_groups = load_file(runtime)?.groups;
     let payload = tabularis::apply(&payload, &resolutions, &existing_groups);
     apply_export_payload(

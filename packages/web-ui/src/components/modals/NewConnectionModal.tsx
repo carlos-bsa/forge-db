@@ -3714,7 +3714,7 @@ export const NewConnectionModal = ({
                     <p className="text-xs text-muted">
                         {t('newConnection.pipesAsConcatHint', {
                             defaultValue:
-                                'Leave enabled — Tabularis automatically skips it on servers that reject it (Vitess/PlanetScale).',
+                                'Leave enabled — ForgeDB automatically skips it on servers that reject it (Vitess/PlanetScale).',
                         })}
                     </p>
                 </div>

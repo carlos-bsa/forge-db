@@ -123,8 +123,8 @@ function McpSetupPanel() {
             JSON.stringify(
                 {
                     mcpServers: {
-                        tabularis: {
-                            command: selectedClient?.executable_path || 'tabularis',
+                        forgedb: {
+                            command: selectedClient?.executable_path || 'forgedb',
                             args: ['--mcp'],
                         },
                     },
@@ -139,7 +139,7 @@ function McpSetupPanel() {
         () =>
             selectedClient?.manual_command ||
             `claude mcp add --scope user tabularis ${
-                selectedClient?.executable_path || 'tabularis'
+                selectedClient?.executable_path || 'forgedb'
             } -- --mcp`,
         [selectedClient?.executable_path, selectedClient?.manual_command],
     );

@@ -3,7 +3,7 @@
 //! When a connection opts into SSH passphrase/PIN prompts (e.g. FIDO2
 //! security keys), the system `ssh` process needs an `SSH_ASKPASS` helper to
 //! collect the secret. Instead of depending on a desktop-specific helper
-//! being installed (`ksshaskpass`, `seahorse`, ...), Tabularis acts as its
+//! being installed (`ksshaskpass`, `seahorse`, ...), ForgeDB acts as its
 //! own: ssh re-executes this binary in a thin client mode that forwards the
 //! prompt to the running app over a private local socket, and the app shows
 //! a native modal.

@@ -521,7 +521,7 @@ pub fn write_logs_to_path(log_buffer: &SharedLogBuffer, path: &Path) -> Result<(
     }
     let mut writer = BufWriter::new(create_private_file(path)?);
     writer
-        .write_all(b"Tabularis Application Logs\n==========================\n\n")
+        .write_all(b"ForgeDB Application Logs\n==========================\n\n")
         .map_err(|error| format!("Failed to write log file: {error}"))?;
     for entry in entries {
         write!(

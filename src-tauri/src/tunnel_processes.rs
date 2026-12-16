@@ -41,7 +41,7 @@ impl Registry {
     pub(crate) fn spawn(&self, command: &mut Command, stop: StopChild) -> io::Result<SharedChild> {
         let mut state = self.lock();
         if state.stopped {
-            return Err(io::Error::other("Tabularis is shutting down"));
+            return Err(io::Error::other("ForgeDB is shutting down"));
         }
         let child = Arc::new(Mutex::new(command.spawn()?));
         state

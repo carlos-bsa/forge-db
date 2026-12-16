@@ -1656,7 +1656,7 @@ async fn selected_export_includes_jump_host_chain_transitively_and_round_trips_i
         .all(|s| s.password.is_none() && s.key_passphrase.is_none()));
 
     // With secrets enabled, export and import into an empty store via the full
-    // Tabularis import pipeline and verify the restored multi-hop SSH route.
+    // ForgeDB import pipeline and verify the restored multi-hop SSH route.
     let with_secrets = export_payload(&src_runtime, true, Some(vec!["db-prod".to_string()]))
         .await
         .unwrap();
@@ -1810,8 +1810,5 @@ async fn selected_export_skips_retained_ssh_profile_when_ssh_is_disabled() {
         .ssh_connections
         .iter()
         .any(|s| s.id == bastion.id));
-    assert!(explicit_ssh
-        .ssh_connections
-        .iter()
-        .any(|s| s.id == gate.id));
+    assert!(explicit_ssh.ssh_connections.iter().any(|s| s.id == gate.id));
 }

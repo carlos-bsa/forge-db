@@ -60,7 +60,7 @@ pub struct PluginInstallRequest {
 ///   * `tabularis:install/<slug>` (some launchers strip the `//`)
 pub fn parse_install_url(raw: &str) -> Option<PluginInstallRequest> {
     let url = Url::parse(raw).ok()?;
-    if url.scheme() != "tabularis" {
+    if url.scheme() != "forgedb" {
         return None;
     }
 
@@ -146,7 +146,7 @@ mod tests {
     #[test]
     fn parses_canonical_install_url() {
         let req = parse_install_url(
-            "tabularis://install/duckdb?version=0.2.0&registry=https%3A%2F%2Fr.example",
+            "forgedb://install/duckdb?version=0.2.0&registry=https%3A%2F%2Fr.example",
         )
         .expect("valid URL");
         assert_eq!(req.slug, "duckdb");
@@ -158,7 +158,7 @@ mod tests {
     fn parses_query_based_install_url() {
         // Format emitted by the Tabularium frontend's "Open in App" button.
         let req = parse_install_url(
-            "tabularis://install?registry=https%3A%2F%2Fregistry.tabularis.dev&slug=firestore-tabularis&version=0.2.0",
+            "forgedb://install?registry=https%3A%2F%2Fregistry.tabularis.dev&slug=firestore-tabularis&version=0.2.0",
         )
         .expect("valid URL");
         assert_eq!(req.slug, "firestore-tabularis");
@@ -171,7 +171,7 @@ mod tests {
 
     #[test]
     fn parses_minimal_install_url() {
-        let req = parse_install_url("tabularis://install/csv").expect("valid URL");
+        let req = parse_install_url("forgedb://install/csv").expect("valid URL");
         assert_eq!(req.slug, "csv");
         assert!(req.version.is_none());
         assert!(req.registry.is_none());
@@ -185,29 +185,29 @@ mod tests {
 
     #[test]
     fn rejects_unknown_actions() {
-        assert!(parse_install_url("tabularis://browse/foo").is_none());
+        assert!(parse_install_url("forgedb://browse/foo").is_none());
     }
 
     #[test]
     fn rejects_missing_slug() {
-        assert!(parse_install_url("tabularis://install/").is_none());
-        assert!(parse_install_url("tabularis://install").is_none());
+        assert!(parse_install_url("forgedb://install/").is_none());
+        assert!(parse_install_url("forgedb://install").is_none());
     }
 
     #[test]
     fn parses_no_double_slash_form() {
         // Some launchers strip the `//`, leaving a cannot-be-a-base URL.
-        let req = parse_install_url("tabularis:install/duckdb").expect("valid URL");
+        let req = parse_install_url("forgedb:install/duckdb").expect("valid URL");
         assert_eq!(req.slug, "duckdb");
         assert!(req.version.is_none());
 
-        let req = parse_install_url("tabularis:install/duckdb?version=1.2.3").expect("valid URL");
+        let req = parse_install_url("forgedb:install/duckdb?version=1.2.3").expect("valid URL");
         assert_eq!(req.slug, "duckdb");
         assert_eq!(req.version.as_deref(), Some("1.2.3"));
     }
 
     #[test]
     fn rejects_bad_slug_in_no_double_slash_form() {
-        assert!(parse_install_url("tabularis:install/../etc").is_none());
+        assert!(parse_install_url("forgedb:install/../etc").is_none());
     }
 }

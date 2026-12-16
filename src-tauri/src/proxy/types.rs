@@ -20,7 +20,7 @@ pub enum ProxyMode {
     Disabled,
 }
 
-/// Global routing policy for HTTP traffic managed by Tabularis.
+/// Global routing policy for HTTP traffic managed by ForgeDB.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub enum HttpProxyMode {

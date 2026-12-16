@@ -7,7 +7,7 @@ describe('themeRegistry', () => {
             const theme = themeRegistry.getPreset('tabularis-dark');
             expect(theme).toBeDefined();
             expect(theme?.id).toBe('tabularis-dark');
-            expect(theme?.name).toBe('Tabularis Dark');
+            expect(theme?.name).toBe('ForgeDB Dark');
             expect(theme?.isPreset).toBe(true);
         });
 
@@ -15,7 +15,7 @@ describe('themeRegistry', () => {
             const theme = themeRegistry.getPreset('tabularis-light');
             expect(theme).toBeDefined();
             expect(theme?.id).toBe('tabularis-light');
-            expect(theme?.name).toBe('Tabularis Light');
+            expect(theme?.name).toBe('ForgeDB Light');
         });
 
         it('should return monokai theme', () => {
@@ -116,7 +116,7 @@ describe('themeRegistry', () => {
         it('should return tabularis-dark as default', () => {
             const defaultTheme = themeRegistry.getDefault();
             expect(defaultTheme.id).toBe('tabularis-dark');
-            expect(defaultTheme.name).toBe('Tabularis Dark');
+            expect(defaultTheme.name).toBe('ForgeDB Dark');
         });
 
         it('should return a valid theme object', () => {

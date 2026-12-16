@@ -5,7 +5,7 @@ use serde_json::json;
 fn display_named_package() -> Vec<u8> {
     let mut value = manifest();
     value["id"] = json!("fixture-theme");
-    value["name"] = json!("Fixture Theme for Tabularis");
+    value["name"] = json!("Fixture Theme for ForgeDB");
     value["description"] = json!("Registry-owned metadata the host tolerates");
     value["tags"] = json!(["theme", "fixture"]);
     package(
@@ -79,12 +79,12 @@ fn display_named_packages_install_and_resolve_under_their_id() {
         preview.variants[0].origin["identity"]["packageName"],
         "fixture-theme"
     );
-    assert_eq!(preview.manifest["name"], "Fixture Theme for Tabularis");
+    assert_eq!(preview.manifest["name"], "Fixture Theme for ForgeDB");
     // Registry installs compare the archive with the requested slug, never the display name.
     assert!(validate_theme_archive(&bytes, "fixture-theme", "1.0.0", "0.99.0", &|| Ok(())).is_ok());
     assert!(validate_theme_archive(
         &bytes,
-        "Fixture Theme for Tabularis",
+        "Fixture Theme for ForgeDB",
         "1.0.0",
         "0.99.0",
         &|| Ok(())

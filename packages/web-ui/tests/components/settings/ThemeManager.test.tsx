@@ -76,10 +76,10 @@ beforeEach(() => {
     };
 });
 
-function openActions(name = 'Tabularis Dark') {
+function openActions(name = 'ForgeDB Dark') {
     fireEvent.click(screen.getByRole('button', {name: `themePackages.manage — ${name}`}));
 }
-function chooseAction(action: string, name = 'Tabularis Dark') {
+function chooseAction(action: string, name = 'ForgeDB Dark') {
     openActions(name);
     fireEvent.click(screen.getByRole('menuitem', {name: `themePackages.${action}`}));
 }
@@ -95,11 +95,9 @@ describe('ThemeManager unified selection and management', () => {
         expect(
             screen.queryByRole('heading', {name: 'themePackages.manage'}),
         ).not.toBeInTheDocument();
-        expect(screen.getAllByRole('button', {name: 'Tabularis Dark', exact: true})).toHaveLength(
-            1,
-        );
+        expect(screen.getAllByRole('button', {name: 'ForgeDB Dark', exact: true})).toHaveLength(1);
         expect(screen.getAllByRole('button', {name: 'Fixture dark', exact: true})).toHaveLength(1);
-        expect(screen.getByRole('button', {name: 'Tabularis Dark', exact: true})).toHaveAttribute(
+        expect(screen.getByRole('button', {name: 'ForgeDB Dark', exact: true})).toHaveAttribute(
             'aria-pressed',
             'true',
         );
@@ -128,7 +126,7 @@ describe('ThemeManager unified selection and management', () => {
                 <ThemeManager />
             </MemoryRouter>,
         );
-        fireEvent.click(screen.getByRole('button', {name: 'Tabularis Light', exact: true}));
+        fireEvent.click(screen.getByRole('button', {name: 'ForgeDB Light', exact: true}));
         await waitFor(() =>
             expect(context.setTheme).toHaveBeenCalledExactlyOnceWith('tabularis-light'),
         );
@@ -276,7 +274,7 @@ describe('ThemeManager unified selection and management', () => {
         expect(screen.getByLabelText('themePackages.name')).toHaveFocus();
         fireEvent.click(screen.getByRole('button', {name: 'common.cancel'}));
         expect(
-            screen.getByRole('button', {name: 'themePackages.manage — Tabularis Dark'}),
+            screen.getByRole('button', {name: 'themePackages.manage — ForgeDB Dark'}),
         ).toHaveFocus();
     });
 

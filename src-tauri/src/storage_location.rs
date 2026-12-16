@@ -1,9 +1,9 @@
 //! Custom storage location.
 //!
-//! By default Tabularis keeps connections, settings, saved queries, themes,
+//! By default ForgeDB keeps connections, settings, saved queries, themes,
 //! notebooks and so on in the platform config directory (see
 //! [`crate::paths`]). Users who want to sync that data across machines (e.g.
-//! through iCloud Drive, Dropbox or a git repo) can point Tabularis at a
+//! through iCloud Drive, Dropbox or a git repo) can point ForgeDB at a
 //! different folder instead.
 //!
 //! The chosen folder is recorded in a small pointer file,
@@ -79,7 +79,7 @@ pub struct StorageLocationInspection {
     pub exists: bool,
     /// The folder exists and contains no entries at all.
     pub is_empty: bool,
-    /// The folder already holds Tabularis data (`connections.json` or
+    /// The folder already holds ForgeDB data (`connections.json` or
     /// `config.json`), e.g. synced from another machine.
     pub has_tabularis_data: bool,
 }

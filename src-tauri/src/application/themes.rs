@@ -19,7 +19,7 @@ pub const THEME_PACKAGE_UPLOAD_PURPOSE: &str = "theme-package";
 /// Where a local theme archive comes from.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum LocalThemeArchive {
-    /// A path on the host running Tabularis (desktop dialog or server file browser).
+    /// A path on the host running ForgeDB (desktop dialog or server file browser).
     Path(PathBuf),
     /// A file the browser uploaded for this session.
     Upload { owner: Uuid, token: String },

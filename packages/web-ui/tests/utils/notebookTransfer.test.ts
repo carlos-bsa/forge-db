@@ -157,7 +157,7 @@ describe('notebookTransfer', () => {
         expect(request.mimeType).toBe('application/sql;charset=utf-8');
         expect(request.filters).toEqual([{name: 'SQL', extensions: ['sql']}]);
         const sql = new TextDecoder('utf-8', {fatal: true}).decode(request.contents);
-        expect(sql).toContain('-- Tabularis notebook: Revenue / été');
+        expect(sql).toContain('-- ForgeDB notebook: Revenue / été');
         expect(sql).toContain('-- ---- Cell 1: Answer ----\nSELECT 42 AS answer\n');
         expect(sql).not.toContain('# Results');
         expect(sql).not.toContain('eu');

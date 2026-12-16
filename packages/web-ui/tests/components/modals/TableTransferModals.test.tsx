@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
     platform: {
         negotiation: {environment: 'tauri'},
         chooseSaveTarget: vi.fn(),
-        readInputBlob: vi.fn().mockResolvedValue(new Blob(['-- Tabularis table export'])),
+        readInputBlob: vi.fn().mockResolvedValue(new Blob(['-- ForgeDB table export'])),
     },
 }));
 vi.mock('@/hooks/useTabularisClient', () => ({useTabularisClient: () => mocks}));
@@ -394,10 +394,10 @@ describe('ImportTableModal', () => {
     });
 
     it('shows a refused plain script', async () => {
-        mocks.call.mockRejectedValue('This file is not a Tabularis table export.');
+        mocks.call.mockRejectedValue('This file is not a ForgeDB table export.');
         render(<ImportTableModal {...props()} />);
         expect(await screen.findByText('tableTransfer.importFailed')).toBeInTheDocument();
-        expect(screen.getByText('This file is not a Tabularis table export.')).toBeInTheDocument();
+        expect(screen.getByText('This file is not a ForgeDB table export.')).toBeInTheDocument();
         expect(
             screen.queryByRole('button', {name: 'tableTransfer.import'}),
         ).not.toBeInTheDocument();

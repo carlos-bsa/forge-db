@@ -82,7 +82,7 @@ describe('BrowserPlatformCapabilities browser adaptations', () => {
         expect(capabilities.negotiation.capabilities.chooseServerPath).toEqual({
             supported: false,
             adaptation: 'unsupported',
-            reason: 'Server file browsing is disabled. Start Tabularis with --server-file-browser-root <PATH> to enable it.',
+            reason: 'Server file browsing is disabled. Start ForgeDB with --server-file-browser-root <PATH> to enable it.',
         });
     });
 
@@ -204,7 +204,7 @@ describe('BrowserPlatformCapabilities file transfers', () => {
         const capabilities = new BrowserPlatformCapabilities(clientFixture({}), filePicker);
 
         const selected = await capabilities.chooseInputFile({
-            filters: [{name: 'Tabularis Notebook', extensions: ['tabularis-notebook']}],
+            filters: [{name: 'ForgeDB Notebook', extensions: ['tabularis-notebook']}],
         });
 
         expect(selected?.name).toBe('analysis.tabularis-notebook');
@@ -302,7 +302,7 @@ describe('BrowserPlatformCapabilities host-only integrations', () => {
             adaptation: 'unsupported',
         });
         await expect(capabilities.openStorageLocation()).rejects.toThrow(
-            'The browser cannot open folders on the Tabularis server',
+            'The browser cannot open folders on the ForgeDB server',
         );
         await expect(capabilities.setNativeWindowTheme('dark')).resolves.toBeUndefined();
         expect(capabilities.currentWindowLabel()).toBe('main');

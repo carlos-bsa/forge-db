@@ -1,19 +1,19 @@
 /* The sign-in page is served before the app bundle and the user's theme, so it
-   carries the Tabularis Light and Tabularis Dark token values itself
+   carries the ForgeDB Light and ForgeDB Dark token values itself
    (packages/web-ui/src/themes/builtin-themes.json) and follows the system
    appearance. Rules below paint only through these variables. */
 :root {
     color-scheme: light dark;
     --bg-base: #ffffff;
-    --bg-elevated: #f8fafc;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
+    --bg-elevated: #fafafa;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
     --text-inverse: #ffffff;
-    --accent-primary: #1e6ff5;
-    --accent-error: #e51414;
-    --border-default: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --border-focus: #3b82f6;
+    --accent-primary: #806339;
+    --accent-error: #d63040;
+    --border-default: #dedede;
+    --border-strong: #c9c9c9;
+    --border-focus: #a68254;
     --font-base: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
     --radius-lg: 0.75rem;
     --radius-xl: 1rem;
@@ -21,16 +21,16 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg-base: #020617;
-        --bg-elevated: #0f172a;
-        --text-primary: #f8fafc;
-        --text-secondary: #abb7c7;
-        --text-inverse: #020617;
-        --accent-primary: #3b82f6;
-        --accent-error: #ef4444;
-        --border-default: #334155;
-        --border-strong: #5b6b82;
-        --border-focus: #3b82f6;
+        --bg-base: #161718;
+        --bg-elevated: #1b1d1e;
+        --text-primary: #ececec;
+        --text-secondary: #b4b4b4;
+        --text-inverse: #0d0f13;
+        --accent-primary: #c9a46e;
+        --accent-error: #ff5c6c;
+        --border-default: #2c2e30;
+        --border-strong: #55575b;
+        --border-focus: #c9a46e;
     }
 }
 

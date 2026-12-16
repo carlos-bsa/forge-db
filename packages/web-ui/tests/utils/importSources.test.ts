@@ -56,7 +56,7 @@ describe('isSelectableSource', () => {
 
 describe('buildSourcePickerEntries', () => {
     const sources = [
-        source(TABULARIS_SOURCE_ID, 'Tabularis', {needsFile: true}),
+        source(TABULARIS_SOURCE_ID, 'ForgeDB', {needsFile: true}),
         source('dbeaver', 'DBeaver', {available: false}),
         source('tableplus', 'TablePlus', {available: false, manualPathSupported: true}),
         source('datagrip', 'DataGrip', {available: false, group: 'jetbrains'}),
@@ -76,9 +76,9 @@ describe('buildSourcePickerEntries', () => {
         expect(shown.join('|')).not.toContain('DataGrip');
     });
 
-    it('puts Tabularis first, Project Configuration last, and the rest by name', () => {
+    it('puts ForgeDB first, Project Configuration last, and the rest by name', () => {
         expect(names(buildSourcePickerEntries(sources, '', LABELS))).toEqual([
-            'Tabularis',
+            'ForgeDB',
             'HeidiSQL',
             'JetBrains IDEs: GoLand, PyCharm',
             'Sequel Ace',
@@ -128,7 +128,7 @@ describe('buildSourcePickerEntries', () => {
 describe('visibleSourceIds', () => {
     const entries = buildSourcePickerEntries(
         [
-            source(TABULARIS_SOURCE_ID, 'Tabularis', {needsFile: true}),
+            source(TABULARIS_SOURCE_ID, 'ForgeDB', {needsFile: true}),
             source('pycharm', 'PyCharm', {group: 'jetbrains'}),
             source('goland', 'GoLand', {group: 'jetbrains'}),
         ],

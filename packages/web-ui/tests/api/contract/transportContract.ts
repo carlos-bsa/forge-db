@@ -38,7 +38,7 @@ const PLUGIN_REGISTRY_ENTRY = {
     id: 'postgres-driver',
     name: 'PostgreSQL Driver',
     description: 'Contract plugin',
-    author: 'Tabularis',
+    author: 'ForgeDB',
     homepage: 'https://example.com/postgres-driver',
     latest_version: '1.2.3',
     releases: [

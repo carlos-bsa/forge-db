@@ -37,7 +37,7 @@ pub fn handle_url(app: &AppHandle, raw: &str) {
     }
 
     // Focus the main window so the user sees the confirmation modal —
-    // a second launch may otherwise leave Tabularis in the background.
+    // a second launch may otherwise leave ForgeDB in the background.
     if let Some(win) = app.get_webview_window("main") {
         let _ = win.unminimize();
         let _ = win.set_focus();

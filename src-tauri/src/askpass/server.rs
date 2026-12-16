@@ -267,10 +267,10 @@ impl AskpassServer {
     }
 
     /// Point ssh's askpass machinery at this server: ssh re-executes the
-    /// Tabularis binary, which detects [`SOCKET_ENV`] and runs in client mode.
+    /// ForgeDB binary, which detects [`SOCKET_ENV`] and runs in client mode.
     pub fn configure_command(&self, command: &mut Command) -> Result<(), String> {
         let exe = std::env::current_exe()
-            .map_err(|e| format!("Failed to locate Tabularis executable: {}", e))?;
+            .map_err(|e| format!("Failed to locate ForgeDB executable: {}", e))?;
         command
             .env("SSH_ASKPASS", exe)
             .env("SSH_ASKPASS_REQUIRE", "force")

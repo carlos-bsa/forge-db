@@ -207,7 +207,7 @@ pub fn run() {
         rt.block_on(async {
             let web_root =
                 transport::web::static_assets::resolve_web_root(web_args.web_root.as_deref())
-                    .expect("Failed to locate Tabularis Web assets");
+                    .expect("Failed to locate ForgeDB Web assets");
             let web_events = transport::web::events::WebEventBus::default();
             let runtime_context = runtime::RuntimeContext::new(
                 std::sync::Arc::new(runtime::paths::FixedRuntimePaths::system()),
@@ -219,7 +219,7 @@ pub fn run() {
                 runtime::bootstrap::BootstrapOptions::default(),
             )
             .await
-            .expect("Failed to bootstrap Tabularis Web services");
+            .expect("Failed to bootstrap ForgeDB Web services");
             let application_state =
                 std::sync::Arc::new(runtime::state::ApplicationState::default());
             let web_data_dir = application.context.paths.data_dir().to_path_buf();
@@ -264,7 +264,7 @@ pub fn run() {
             approval_watcher.abort();
             drop(approval_heartbeat);
             runtime::lifecycle::shutdown_headless_runtime(&application_state).await;
-            server_result.expect("Failed to run Tabularis Web server");
+            server_result.expect("Failed to run ForgeDB Web server");
         });
         return;
     }

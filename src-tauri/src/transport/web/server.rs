@@ -202,7 +202,7 @@ pub async fn run(options: WebServerOptions) -> Result<(), String> {
         }
     };
 
-    println!("Tabularis Web is available at {public_url}");
+    println!("ForgeDB Web is available at {public_url}");
     if options.open_browser && open::that(&launch_url).is_err() {
         log::warn!("Failed to open the Web UI in the default browser");
         // The user asked for a browser, so hand over the URL instead. It goes to

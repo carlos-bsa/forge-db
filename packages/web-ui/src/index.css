@@ -120,7 +120,7 @@
     font-size: var(--font-size-base);
     color-scheme: dark;
 
-    /* CSS Variables - Default (Tabularis Dark) */
+    /* CSS Variables - Default (ForgeDB Dark) */
     --bg-base: #020617;
     --bg-elevated: #0f172a;
     --bg-overlay: #1e293b;
@@ -782,7 +782,7 @@ select option:active {
     animation: fade-in 150ms ease-in;
 }
 
-/* emoji-picker-react theme override — match Tabularis dark theme */
+/* emoji-picker-react theme override — match ForgeDB dark theme */
 .emoji-picker-wrap .EmojiPickerReact {
     --epr-bg-color: var(--bg-base);
     --epr-category-label-bg-color: var(--bg-base);

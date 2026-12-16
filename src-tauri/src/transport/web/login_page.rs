@@ -8,9 +8,9 @@ use std::sync::OnceLock;
 
 const LOGIN_PAGE_STYLE: &str = include_str!("login_page.css");
 
-/// The Tabularis mark from `packages/web-ui/public/logo.svg`, inlined because
+/// The ForgeDB mark from `packages/web-ui/public/logo.svg`, inlined because
 /// signed-out requests cannot load app assets.
-const LOGO_SVG: &str = r##"<svg class="logo" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M499.561 756.104V915.577L337.96 815.641V671.051L499.561 756.104ZM686.677 832.65L525.077 915.577V756.104L686.677 675.304V832.65ZM499.561 728.462L354.971 649.788L499.561 577.493V728.462ZM686.677 645.535L525.077 726.335V568.987L686.677 488.188V645.535ZM318.831 469.051V630.65L159.357 543.472V383.998L318.831 469.051ZM499.561 551.977L342.213 628.524V471.177L499.561 392.503V551.977ZM684.552 458.419L525.079 537.093V381.871L684.552 303.197V458.419ZM484.675 371.24L331.58 447.787L178.485 364.86L331.58 288.313L484.675 371.24ZM865.288 369.113L705.814 445.661V294.692L865.288 213.893V369.113ZM663.286 284.061L512.317 360.608L357.097 275.556L508.064 199.008L663.286 284.061ZM844.028 192.629L693.06 271.303L537.839 186.25L690.934 107.576L844.028 192.629Z" fill="url(#logo-gradient)"/><defs><linearGradient id="logo-gradient" x1="803.953" y1="104.792" x2="159.356" y2="968.425" gradientUnits="userSpaceOnUse"><stop offset="0.264434" stop-color="#376AEC"/><stop offset="0.802885" stop-color="#3EE3CE"/></linearGradient></defs></svg>"##;
+const LOGO_SVG: &str = r##"<svg class="logo" viewBox="100 100 824 824" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="logo-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242628"/><stop offset="1" stop-color="#131516"/></linearGradient></defs><rect x="108.4" y="108.4" width="807.1" height="807.1" rx="177.3" fill="url(#logo-tile)" stroke="#A68254" stroke-width="16.9"/><path fill="#FFFFFF" transform="translate(512.00 459.66) scale(0.25162 -0.25162) translate(-756.50 -745.00)" d="M664 0C1117 0 1397 280 1397 745C1397 1210 1117 1490 664 1490H116V0ZM469 302V1188H644C905 1188 1044 1068 1044 745C1044 422 905 302 649 302Z"/><rect x="376.9" y="728.1" width="270.2" height="50.7" rx="25.3" fill="#C9A46E"/></svg>"##;
 
 const ERROR_ID: &str = "login-error";
 
@@ -43,6 +43,6 @@ pub(super) fn render_login_page(action: &str, error: Option<&str>, target: Optio
         })
         .unwrap_or_default();
     format!(
-        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"color-scheme\" content=\"light dark\"><title>Tabularis Web sign in</title><style>{LOGIN_PAGE_STYLE}</style></head><body><main>{LOGO_SVG}<h1>Sign in to Tabularis Web</h1><p class=\"hint\">Enter the password for this server.</p>{error}<form method=\"post\" action=\"{action}\">{target}<label for=\"password\">Password</label><input id=\"password\" type=\"password\" name=\"password\" required autofocus autocomplete=\"current-password\"{described}><button type=\"submit\">Sign in</button></form></main></body></html>"
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"color-scheme\" content=\"light dark\"><title>ForgeDB Web sign in</title><style>{LOGIN_PAGE_STYLE}</style></head><body><main>{LOGO_SVG}<h1>Sign in to ForgeDB Web</h1><p class=\"hint\">Enter the password for this server.</p>{error}<form method=\"post\" action=\"{action}\">{target}<label for=\"password\">Password</label><input id=\"password\" type=\"password\" name=\"password\" required autofocus autocomplete=\"current-password\"{described}><button type=\"submit\">Sign in</button></form></main></body></html>"
     )
 }

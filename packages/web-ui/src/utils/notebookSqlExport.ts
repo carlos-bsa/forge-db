@@ -45,7 +45,7 @@ export function exportNotebookToSql(title: string, cells: readonly NotebookCell[
 
     const safeTitle = sanitizeSqlCommentText(title);
     const preamble = [
-        `-- Tabularis notebook${safeTitle ? `: ${safeTitle}` : ''}`,
+        `-- ForgeDB notebook${safeTitle ? `: ${safeTitle}` : ''}`,
         '-- SQL source of the notebook cells, in notebook order.',
         '-- WARNING: this is notebook source, not a runnable script.',
         '-- Notebook placeholders (@name, ${name}) and cell references ({{cell_N}}, {{alias}})',

@@ -48,14 +48,14 @@ function browserCapabilityNegotiation(serverFileBrowser: boolean): PlatformCapab
             : {
                   supported: false,
                   adaptation: 'unsupported',
-                  reason: 'Server file browsing is disabled. Start Tabularis with --server-file-browser-root <PATH> to enable it.',
+                  reason: 'Server file browsing is disabled. Start ForgeDB with --server-file-browser-root <PATH> to enable it.',
               },
         chooseServerPath: serverFileBrowser
             ? {supported: true, adaptation: 'adapted'}
             : {
                   supported: false,
                   adaptation: 'unsupported',
-                  reason: 'Server file browsing is disabled. Start Tabularis with --server-file-browser-root <PATH> to enable it.',
+                  reason: 'Server file browsing is disabled. Start ForgeDB with --server-file-browser-root <PATH> to enable it.',
               },
         confirm: {supported: true, adaptation: 'adapted'},
         showMessage: {supported: true, adaptation: 'adapted'},
@@ -70,12 +70,12 @@ function browserCapabilityNegotiation(serverFileBrowser: boolean): PlatformCapab
         restartApplication: {
             supported: false,
             adaptation: 'unsupported',
-            reason: 'The browser cannot restart the Tabularis server',
+            reason: 'The browser cannot restart the ForgeDB server',
         },
         openStorageLocation: {
             supported: false,
             adaptation: 'unsupported',
-            reason: 'The browser cannot open folders on the Tabularis server',
+            reason: 'The browser cannot open folders on the ForgeDB server',
         },
         linkLocalFolders: {
             supported: false,
@@ -322,7 +322,7 @@ export class BrowserPlatformCapabilities implements PlatformCapabilities {
             route: buildConnectionRoute(request.connectionId),
             target: 'new',
             label: buildRouteWindowLabel('connection-window', request.connectionId),
-            title: request.title ? `tabularis - ${request.title}` : 'tabularis',
+            title: request.title ? `ForgeDB - ${request.title}` : 'ForgeDB',
         });
     }
 

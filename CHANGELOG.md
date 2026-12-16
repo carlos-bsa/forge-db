@@ -1,5 +1,7 @@
 # [0.36.0](https://github.com/TabularisDB/tabularis/compare/v0.35.0...v0.36.0) (2026-12-11)
 
+ForgeDB's first release: Tabularis 0.36.0 as Blacksmith Agency's ForgeDB, with its own name, icon, colours, data folder and update source (see NOTICE). Tabularis's notes for 0.36.0 follow.
+
 
 ### Bug Fixes
 

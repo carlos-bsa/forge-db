@@ -1,9 +1,9 @@
 //! Askpass client mode.
 //!
 //! When the SSH tunnel code launches `ssh` with `SSH_ASKPASS` pointing at the
-//! Tabularis executable, ssh re-runs this binary with the prompt as its only
+//! ForgeDB executable, ssh re-runs this binary with the prompt as its only
 //! argument. This module detects that situation (via the endpoint env var the
-//! server injected), forwards the prompt to the main Tabularis process over a
+//! server injected), forwards the prompt to the main ForgeDB process over a
 //! local socket, prints the user's answer to stdout for ssh, and exits without
 //! ever booting the full application.
 
@@ -14,7 +14,7 @@ use super::protocol::{decode_response, encode_request, PromptKind};
 /// Env var carrying the server endpoint: a unix socket path on unix, a
 /// `127.0.0.1:<port>` address on Windows.
 pub const SOCKET_ENV: &str = "TABULARIS_ASKPASS_SOCKET";
-/// Shared secret proving the client was spawned by this Tabularis process.
+/// Shared secret proving the client was spawned by this ForgeDB process.
 /// A same-user process can otherwise connect to the socket and request a
 /// stored password or passphrase without the user seeing a prompt.
 pub const TOKEN_ENV: &str = "TABULARIS_ASKPASS_TOKEN";
@@ -38,7 +38,7 @@ fn run(endpoint: &str, kind: PromptKind, prompt: &str) -> i32 {
     let stream = match connect(endpoint) {
         Ok(s) => s,
         Err(e) => {
-            eprintln!("[Askpass] Failed to reach Tabularis: {}", e);
+            eprintln!("[Askpass] Failed to reach ForgeDB: {}", e);
             return 1;
         }
     };
@@ -81,7 +81,7 @@ fn exchange<S: Read + Write>(
         return Ok(None);
     }
     decode_response(line.trim_end_matches(['\n', '\r']))
-        .ok_or_else(|| "Malformed response from Tabularis".to_string())
+        .ok_or_else(|| "Malformed response from ForgeDB".to_string())
 }
 
 fn write_auth(stream: &mut impl Write) -> Result<(), String> {

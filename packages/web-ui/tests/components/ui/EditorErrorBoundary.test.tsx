@@ -300,7 +300,7 @@ describe('EditorErrorBoundary', () => {
                 [
                     'The editor could not render a component.',
                     '',
-                    '1. **Restart Tabularis** and reopen the connection.',
+                    '1. **Restart ForgeDB** and reopen the connection.',
                     '2. Check the error mentioning `ReviewFixture`.',
                     '',
                     '```text',
@@ -312,7 +312,7 @@ describe('EditorErrorBoundary', () => {
             renderAtEditor(<Crasher />);
             fireEvent.click(screen.getByText('editor.errorBoundary.analyzeWithAi'));
 
-            const bold = await screen.findByText('Restart Tabularis');
+            const bold = await screen.findByText('Restart ForgeDB');
             expect(bold.tagName).toBe('STRONG');
             expect(screen.getAllByRole('listitem')).toHaveLength(2);
             expect(screen.getByText('ReviewFixture').tagName).toBe('CODE');

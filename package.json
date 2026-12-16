@@ -1,18 +1,13 @@
 {
-  "name": "tabularis",
+  "name": "forgedb",
   "private": true,
   "version": "0.36.0",
   "type": "module",
   "links": {
-    "website": "https://tabularis.dev",
-    "discord": "https://discord.com/invite/K2hmhfHRSt",
-    "github": "https://github.com/TabularisDB/tabularis",
-    "github-sponsors": "https://github.com/sponsors/TabularisDB",
-    "github-issues": "https://github.com/TabularisDB/tabularis/issues",
-    "x": "https://x.com/tabularisdb",
-    "bluesky": "https://bsky.app/profile/tabularis.bsky.social",
-    "mastodon": "https://mastodon.social/@tabularis",
-    "linkedin": "https://www.linkedin.com/company/tabularisdb"
+    "website": "https://github.com/carlos-bsa/forge-db-releases",
+    "github": "https://github.com/carlos-bsa/forge-db",
+    "github-issues": "https://github.com/carlos-bsa/forge-db/issues",
+    "releases": "https://github.com/carlos-bsa/forge-db-releases"
   },
   "scripts": {
     "dev": "pnpm --filter @tabularis/web-ui dev",
@@ -47,7 +42,7 @@
     "roadmap": "node scripts/update-roadmap.js",
     "sync-links": "node scripts/sync-links.js",
     "sync-sponsors": "node scripts/sync-sponsors.js",
-    "version": "node scripts/sync-version.js && conventional-changelog -p angular -i CHANGELOG.md -s && git add README.md docs/translations/README.*.md CHANGELOG.md src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock packages/web-ui/package.json packages/web-ui/src/version.ts",
+    "version": "node scripts/sync-version.js && conventional-changelog -p angular -i CHANGELOG.md -s && git add README.md CHANGELOG.md src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock packages/web-ui/package.json packages/web-ui/src/version.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

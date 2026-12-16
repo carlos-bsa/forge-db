@@ -95,7 +95,7 @@ const plugin: RegistryPluginWithStatus = {
     id: 'postgresql',
     name: 'PostgreSQL',
     description: 'PostgreSQL driver',
-    author: 'Tabularis',
+    author: 'ForgeDB',
     homepage: '',
     installed_version: '2.0.0',
     latest_version: '2.0.0',

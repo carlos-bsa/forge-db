@@ -445,7 +445,7 @@ pub fn spawn_database_backup_scheduler(
     cancellation_state: Arc<DumpCancellationState>,
 ) -> crate::async_rt::JoinHandle<()> {
     crate::async_rt::spawn(async move {
-        // App-open boundary: scheduler runs every 30 seconds while Tabularis is open
+        // App-open boundary: scheduler runs every 30 seconds while ForgeDB is open
         loop {
             tokio::time::sleep(std::time::Duration::from_secs(30)).await;
 

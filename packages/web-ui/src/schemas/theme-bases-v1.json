@@ -1,7 +1,7 @@
 {
   "dark": {
     "id": "tabularis-dark",
-    "name": "Tabularis Dark",
+    "name": "ForgeDB Dark",
     "isPreset": true,
     "isReadOnly": true,
     "colors": {
@@ -94,7 +94,7 @@
   },
   "light": {
     "id": "tabularis-light",
-    "name": "Tabularis Light",
+    "name": "ForgeDB Light",
     "isPreset": true,
     "isReadOnly": true,
     "colors": {

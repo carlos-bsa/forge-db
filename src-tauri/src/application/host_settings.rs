@@ -1,7 +1,7 @@
 //! Host-level settings shared by the desktop app and the Web UI: proxy
 //! credentials kept in the OS keychain and the custom storage location.
 //!
-//! Paths are always paths on the machine running Tabularis. The browser RPC
+//! Paths are always paths on the machine running ForgeDB. The browser RPC
 //! layer confines them to the configured server file-browser roots before
 //! building a [`HostSettingsCommand`].
 

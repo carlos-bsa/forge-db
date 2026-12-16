@@ -47,8 +47,8 @@ pub async fn open_connection_window(
     }
 
     let window_title = match title {
-        Some(t) => format!("tabularis - {}", t),
-        None => "tabularis".to_string(),
+        Some(t) => format!("ForgeDB - {}", t),
+        None => "ForgeDB".to_string(),
     };
 
     let url = connection_route(&connection_id);

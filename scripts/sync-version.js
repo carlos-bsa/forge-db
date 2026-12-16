@@ -1,4 +1,4 @@
-import {readFileSync, writeFileSync, readdirSync} from 'fs';
+import {readFileSync, writeFileSync} from 'fs';
 import {resolve} from 'path';
 
 // File paths
@@ -10,13 +10,8 @@ const paths = {
     appVersion: resolve('packages/web-ui/src/version.ts'),
 };
 
-// README.md at the root plus its translations in docs/translations (README.it.md, README.zh-CN.md, ...)
-const readmeFiles = [
-    resolve('README.md'),
-    ...readdirSync(resolve('docs/translations'))
-        .filter((name) => /^README\..+\.md$/.test(name))
-        .map((name) => resolve('docs/translations', name)),
-];
+// ForgeDB's README (Tabularis's own READMEs, kept in docs/, keep their versions).
+const readmeFiles = [resolve('README.md')];
 
 // 1. Read the new version from package.json (already updated by npm version)
 const pkg = JSON.parse(readFileSync(paths.package, 'utf-8'));
@@ -56,10 +51,7 @@ for (const readmePath of readmeFiles) {
 
     readme = readme.replace(/releases\/download\/v.*?\//g, `releases/download/v${newVersion}/`);
 
-    readme = readme.replace(/tabularis_\d+\.\d+\.\d+_/g, `tabularis_${newVersion}_`);
-
-    // .rpm assets use dashes: tabularis-X.Y.Z-1.x86_64.rpm
-    readme = readme.replace(/tabularis-\d+\.\d+\.\d+-/g, `tabularis-${newVersion}-`);
+    readme = readme.replace(/ForgeDB_\d+\.\d+\.\d+_/g, `ForgeDB_${newVersion}_`);
 
     writeFileSync(readmePath, readme);
     console.log(`✅ Updated ${readmePath.split('/').pop()}`);

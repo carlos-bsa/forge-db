@@ -1,61 +1,61 @@
 [
   {
     "id": "tabularis-dark",
-    "name": "Tabularis Dark",
+    "name": "ForgeDB Dark",
     "isPreset": true,
     "isReadOnly": true,
     "colors": {
       "bg": {
-        "base": "#020617",
-        "elevated": "#0f172a",
-        "overlay": "#1e293b",
-        "input": "#0f172a",
-        "tooltip": "#1e293b"
+        "base": "#161718",
+        "elevated": "#1b1d1e",
+        "overlay": "#242628",
+        "input": "#111213",
+        "tooltip": "#242628"
       },
       "surface": {
-        "primary": "#1e293b",
-        "secondary": "#334155",
-        "tertiary": "#475569",
-        "hover": "#334155",
-        "active": "#3b82f6",
-        "disabled": "#1e293b"
+        "primary": "#1b1d1e",
+        "secondary": "#2c2e30",
+        "tertiary": "#3a3c3f",
+        "hover": "#2b2925",
+        "active": "#806339",
+        "disabled": "#1b1d1e"
       },
       "text": {
-        "primary": "#f8fafc",
-        "secondary": "#abb7c7",
-        "muted": "#a2acbf",
-        "disabled": "#475569",
-        "accent": "#7dacf9",
-        "inverse": "#020617"
+        "primary": "#ececec",
+        "secondary": "#b4b4b4",
+        "muted": "#a3a3a3",
+        "disabled": "#5a5c60",
+        "accent": "#c9a46e",
+        "inverse": "#0d0f13"
       },
       "accent": {
-        "primary": "#3b82f6",
-        "secondary": "#9063f6",
-        "success": "#22c55e",
-        "warning": "#f59e0b",
-        "error": "#ef4444",
-        "info": "#06b6d4"
+        "primary": "#c9a46e",
+        "secondary": "#a594ea",
+        "success": "#36e07c",
+        "warning": "#ffad1f",
+        "error": "#ff5c6c",
+        "info": "#1fb5ff"
       },
       "border": {
-        "subtle": "#1e293b",
-        "default": "#334155",
-        "strong": "#5b6b82",
-        "focus": "#3b82f6"
+        "subtle": "#242628",
+        "default": "#2c2e30",
+        "strong": "#55575b",
+        "focus": "#c9a46e"
       },
       "semantic": {
         "string": "#f87171",
         "number": "#60a5fa",
         "boolean": "#a78bfa",
         "date": "#4ade80",
-        "null": "#718199",
+        "null": "#7f8a9c",
         "primaryKey": "#fbbf24",
         "foreignKey": "#22d3ee",
         "index": "#c084fc",
-        "connectionActive": "#22c55e",
+        "connectionActive": "#36e07c",
         "connectionInactive": "#64748b",
-        "modified": "#3b82f6",
-        "deleted": "#ef4444",
-        "new": "#22c55e"
+        "modified": "#c9a46e",
+        "deleted": "#ff5c6c",
+        "new": "#36e07c"
       }
     },
     "typography": {
@@ -94,46 +94,46 @@
   },
   {
     "id": "tabularis-light",
-    "name": "Tabularis Light",
+    "name": "ForgeDB Light",
     "isPreset": true,
     "isReadOnly": true,
     "colors": {
       "bg": {
         "base": "#ffffff",
-        "elevated": "#f8fafc",
-        "overlay": "#f1f5f9",
+        "elevated": "#fafafa",
+        "overlay": "#f2f2f2",
         "input": "#ffffff",
-        "tooltip": "#f1f5f9"
+        "tooltip": "#f2f2f2"
       },
       "surface": {
-        "primary": "#f1f5f9",
-        "secondary": "#e2e8f0",
-        "tertiary": "#cbd5e1",
-        "hover": "#e2e8f0",
-        "active": "#3b82f6",
-        "disabled": "#f1f5f9"
+        "primary": "#f2f2f2",
+        "secondary": "#ececec",
+        "tertiary": "#dedede",
+        "hover": "#ece4d8",
+        "active": "#806339",
+        "disabled": "#f2f2f2"
       },
       "text": {
-        "primary": "#0f172a",
-        "secondary": "#475569",
-        "muted": "#5b697e",
-        "disabled": "#94a3b8",
-        "accent": "#0b5ee7",
+        "primary": "#1a1a1a",
+        "secondary": "#4a4a4a",
+        "muted": "#575757",
+        "disabled": "#a3a3a3",
+        "accent": "#7a5e38",
         "inverse": "#ffffff"
       },
       "accent": {
-        "primary": "#1e6ff5",
-        "secondary": "#8250f5",
+        "primary": "#806339",
+        "secondary": "#7a4ce3",
         "success": "#17843f",
         "warning": "#a06707",
-        "error": "#e51414",
+        "error": "#d63040",
         "info": "#047e92"
       },
       "border": {
-        "subtle": "#f1f5f9",
-        "default": "#e2e8f0",
-        "strong": "#cbd5e1",
-        "focus": "#3b82f6"
+        "subtle": "#f2f2f2",
+        "default": "#dedede",
+        "strong": "#c9c9c9",
+        "focus": "#a68254"
       },
       "semantic": {
         "string": "#dc2626",
@@ -146,8 +146,8 @@
         "index": "#9333ea",
         "connectionActive": "#22c55e",
         "connectionInactive": "#64748b",
-        "modified": "#186bf4",
-        "deleted": "#e51414",
+        "modified": "#806339",
+        "deleted": "#d63040",
         "new": "#17843f"
       }
     },

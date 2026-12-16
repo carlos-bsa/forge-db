@@ -157,7 +157,7 @@ export function usePluginSetting(pluginId: string) {
 /**
  * Hook for plugin components to access their own translations.
  * Uses the plugin ID as the i18next namespace, which must be pre-loaded
- * by the Tabularis plugin loader before the component mounts.
+ * by the ForgeDB plugin loader before the component mounts.
  */
 export function usePluginTranslation(pluginId: string) {
     const {t} = useTranslation(pluginId);

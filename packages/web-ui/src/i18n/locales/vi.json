@@ -39,7 +39,7 @@
   },
   "serverFilePicker": {
     "title": "Duyệt tệp trên máy chủ",
-    "subtitle": "Chọn một tệp hoặc thư mục trên máy chủ Tabularis",
+    "subtitle": "Chọn một tệp hoặc thư mục trên máy chủ ForgeDB",
     "roots": "Thư mục gốc đã cấu hình",
     "empty": "Thư mục này trống",
     "fileName": "Tên tệp",
@@ -82,7 +82,7 @@
       "errorTooLarge": "Không đủ chỗ để lưu thêm bộ lọc. Hãy xóa bớt trước.",
       "errorNotFound": "Bộ lọc này không còn tồn tại",
       "errorLoading": "Các bộ lọc đã lưu vẫn đang được tải. Hãy thử lại sau giây lát.",
-      "errorLoadFailed": "Không thể tải các bộ lọc đã lưu nên không thể thay đổi chúng. Hãy khởi động lại Tabularis để thử lại.",
+      "errorLoadFailed": "Không thể tải các bộ lọc đã lưu nên không thể thay đổi chúng. Hãy khởi động lại ForgeDB để thử lại.",
       "errorConflict": "Không thể lưu bộ lọc vì nó đã được thay đổi ở cửa sổ khác. Vui lòng thử lại.",
       "errorSave": "Không thể lưu bộ lọc: {{error}}"
     },
@@ -262,12 +262,12 @@
       "saveAs": "Lưu thành bản sao…",
       "modified": {
         "title": "Tệp đã thay đổi trên đĩa",
-        "message": "{{name}} đã bị sửa bên ngoài Tabularis kể từ lúc bạn mở hoặc lưu lần cuối. Chưa có gì được ghi. Hãy ghi đè tệp bằng phiên bản của bạn, lưu thành bản sao, hoặc tải lại phiên bản trên đĩa và bỏ các chỉnh sửa.",
+        "message": "{{name}} đã bị sửa bên ngoài ForgeDB kể từ lúc bạn mở hoặc lưu lần cuối. Chưa có gì được ghi. Hãy ghi đè tệp bằng phiên bản của bạn, lưu thành bản sao, hoặc tải lại phiên bản trên đĩa và bỏ các chỉnh sửa.",
         "overwrite": "Ghi đè tệp"
       },
       "missing": {
         "title": "Không thấy tệp trên đĩa",
-        "message": "{{name}} đã bị xóa hoặc di chuyển bên ngoài Tabularis. Các chỉnh sửa của bạn vẫn còn trong trình soạn thảo. Hãy tạo lại tệp bằng phiên bản của bạn hoặc lưu thành bản sao ở nơi khác.",
+        "message": "{{name}} đã bị xóa hoặc di chuyển bên ngoài ForgeDB. Các chỉnh sửa của bạn vẫn còn trong trình soạn thảo. Hãy tạo lại tệp bằng phiên bản của bạn hoặc lưu thành bản sao ở nơi khác.",
         "overwrite": "Tạo lại tệp"
       }
     }
@@ -541,7 +541,7 @@
     "historyInsightsSortAvgDuration": "Thời gian trung bình",
     "historyInsightsSortCallCount": "Số lần gọi",
     "historyInsightsRegressionsOnly": "Chỉ hiện suy giảm",
-    "historyInsightsClientObservedNote": "Thời gian quan sát phía client từ các truy vấn chạy trong Tabularis ({{executions}} trong khung, lưu {{stored}}/{{maxStored}}).",
+    "historyInsightsClientObservedNote": "Thời gian quan sát phía client từ các truy vấn chạy trong ForgeDB ({{executions}} trong khung, lưu {{stored}}/{{maxStored}}).",
     "historyInsightsMissingDurationsNote": "{{count}} lần chạy trong khung này không có thời lượng được ghi nhận và được loại khỏi trung bình.",
     "historyInsightsRetentionCapWarning": "Đã đạt giới hạn lưu trữ lịch sử ({{maxStored}}); khung so sánh trước đó có thể bị cắt bớt.",
     "historyInsightsEmptyWindow": "Không có lần chạy truy vấn nào trong khung thời gian đã chọn.",
@@ -562,8 +562,8 @@
   },
   "mcp": {
     "title": "Tích hợp MCP Server",
-    "subtitle": "Kết nối Tabularis với Claude Desktop, Cursor và nhiều công cụ khác",
-    "description": "Model Context Protocol (MCP) cho phép các trợ lý AI (như Claude) kết nối với công cụ trên máy của bạn. Tabularis cung cấp một MCP server để AI đọc schema cơ sở dữ liệu và chạy truy vấn một cách an toàn.",
+    "subtitle": "Kết nối ForgeDB với Claude Desktop, Cursor và nhiều công cụ khác",
+    "description": "Model Context Protocol (MCP) cho phép các trợ lý AI (như Claude) kết nối với công cụ trên máy của bạn. ForgeDB cung cấp một MCP server để AI đọc schema cơ sở dữ liệu và chạy truy vấn một cách an toàn.",
     "checking": "Đang kiểm tra cấu hình...",
     "configPath": "Tệp cấu hình",
     "notFound": "Không tìm thấy tệp cấu hình (hãy tạo thủ công)",
@@ -597,7 +597,7 @@
       "allowListDesc": "Mọi kết nối khác vẫn ở chế độ chỉ đọc. Chỉ những kết nối được chọn ở đây mới được ghi.",
       "approvalTitle": "Phê duyệt",
       "approvalMode": "Yêu cầu phê duyệt",
-      "approvalModeDesc": "Tạm dừng các thao tác ghi (hoặc mọi truy vấn) và yêu cầu người dùng phê duyệt trong Tabularis trước khi chạy trên cơ sở dữ liệu.",
+      "approvalModeDesc": "Tạm dừng các thao tác ghi (hoặc mọi truy vấn) và yêu cầu người dùng phê duyệt trong ForgeDB trước khi chạy trên cơ sở dữ liệu.",
       "modeOff": "Tắt",
       "modeWritesOnly": "Chỉ thao tác ghi",
       "modeAll": "Mọi truy vấn",
@@ -606,7 +606,7 @@
       "preflightExplain": "Chạy EXPLAIN trước",
       "preflightExplainDesc": "Chạy EXPLAIN cho truy vấn trước khi hiện hộp thoại phê duyệt, để người dùng thấy kế hoạch thực thi.",
       "approvalAlwaysOnTop": "Đưa hộp thoại phê duyệt lên trên cùng",
-      "approvalAlwaysOnTopDesc": "Khi một thao tác MCP không phải đọc cần phê duyệt, đưa Tabularis lên trước và tạm thời giữ nó trên các cửa sổ khác.",
+      "approvalAlwaysOnTopDesc": "Khi một thao tác MCP không phải đọc cần phê duyệt, đưa ForgeDB lên trước và tạm thời giữ nó trên các cửa sổ khác.",
       "approvalNotifySound": "Gửi thông báo và phát âm thanh",
       "approvalNotifySoundDesc": "Hiện thông báo hệ thống và phát một âm báo ngắn khi có yêu cầu phê duyệt MCP mới."
     }
@@ -986,7 +986,7 @@
     "safetyConfirmationDelay": "Trì hoãn nút xác nhận an toàn",
     "safetyConfirmationDelayDesc": "Khóa nút xác nhận trong năm giây với các truy vấn mang tính phá hủy và thao tác ghi trên production.",
     "notifyLongQueries": "Thông báo khi truy vấn chạy lâu hoàn tất",
-    "notifyLongQueriesDesc": "Gửi thông báo trên desktop khi một truy vấn chạy xong trong lúc Tabularis đang chạy nền.",
+    "notifyLongQueriesDesc": "Gửi thông báo trên desktop khi một truy vấn chạy xong trong lúc ForgeDB đang chạy nền.",
     "notifyLongQueriesThreshold": "Ngưỡng thông báo",
     "notifyLongQueriesThresholdDesc": "Chỉ thông báo với các truy vấn chạy ít nhất trong khoảng thời gian này.",
     "formatter_title": "Định dạng SQL",
@@ -1041,7 +1041,7 @@
     "starOnGithub": "Star trên GitHub",
     "ai": {
       "chatgpt": {
-        "description": "Kết nối tài khoản ChatGPT Plus hoặc Pro đủ điều kiện để dùng gói của bạn cho các tính năng AI của Tabularis mà không cần API key.",
+        "description": "Kết nối tài khoản ChatGPT Plus hoặc Pro đủ điều kiện để dùng gói của bạn cho các tính năng AI của ForgeDB mà không cần API key.",
         "account": "Tài khoản ChatGPT",
         "continue": "Tiếp tục với ChatGPT",
         "addAccount": "Thêm tài khoản",
@@ -1059,7 +1059,7 @@
       "description": "Cấu hình nhà cung cấp AI để chuyển ngôn ngữ tự nhiên thành SQL. Key được lưu an toàn trong keychain của hệ thống.",
       "enable": "Bật tính năng AI",
       "enableDesc": "Hiện nút AI Assist và Explain trong trình soạn thảo",
-      "providerHelp": "Chọn cách Tabularis kết nối với AI.",
+      "providerHelp": "Chọn cách ForgeDB kết nối với AI.",
       "planAccess": "Gói ChatGPT",
       "keyAccess": "API key",
       "localAccess": "Model cục bộ",
@@ -1217,9 +1217,9 @@
     "plugins": {
       "runtimeTitle": "Môi trường chạy plugin",
       "callTimeout": "Thời gian chờ mỗi lời gọi",
-      "callTimeoutDesc": "Thời gian tối đa Tabularis chờ plugin phản hồi một yêu cầu (bao gồm cả truy vấn). Đặt 0 để bỏ giới hạn. Mỗi plugin có thể ghi đè giá trị này trong cài đặt riêng.",
+      "callTimeoutDesc": "Thời gian tối đa ForgeDB chờ plugin phản hồi một yêu cầu (bao gồm cả truy vấn). Đặt 0 để bỏ giới hạn. Mỗi plugin có thể ghi đè giá trị này trong cài đặt riêng.",
       "shutdownGrace": "Thời gian chờ khi tắt",
-      "shutdownGraceDesc": "Thời gian Tabularis chờ các yêu cầu đang xử lý của plugin hoàn tất trước khi dừng plugin (tối thiểu 1 giây). Mỗi plugin có thể ghi đè giá trị này trong cài đặt riêng.",
+      "shutdownGraceDesc": "Thời gian ForgeDB chờ các yêu cầu đang xử lý của plugin hoàn tất trước khi dừng plugin (tối thiểu 1 giây). Mỗi plugin có thể ghi đè giá trị này trong cài đặt riêng.",
       "title": "Plugin",
       "overviewTitle": "Trung tâm plugin",
       "overviewDesc": "Cài tiện ích mở rộng, quản lý driver dạng plugin và kiểm soát cài đặt môi trường chạy.",
@@ -1259,7 +1259,7 @@
       "manageThemes": "Quản lý trong mục Giao diện",
       "searchNoResults": "Không có plugin nào khớp với tìm kiếm.",
       "version": "Phiên bản",
-      "requiresVersion": "Yêu cầu Tabularis ≥ {{version}}",
+      "requiresVersion": "Yêu cầu ForgeDB ≥ {{version}}",
       "installedPlugins": "Plugin đã cài",
       "installedDesc": "Bật hoặc tắt driver cơ sở dữ liệu. Không thể tắt driver tích hợp sẵn.",
       "remove": "Gỡ",
@@ -1284,7 +1284,7 @@
         "subtitle": "Đã xảy ra lỗi khi gỡ plugin. Xem chi tiết bên dưới."
       },
       "devRuntimeWarning": {
-        "title": "Bản build phát triển: plugin \"{{plugin}}\" đã bỏ qua bước kiểm tra phiên bản Tabularis"
+        "title": "Bản build phát triển: plugin \"{{plugin}}\" đã bỏ qua bước kiểm tra phiên bản ForgeDB"
       },
       "startError": {
         "title": "Không khởi động được plugin",
@@ -1416,24 +1416,24 @@
       "changeFolder": "Đổi thư mục…",
       "openFolder": "Mở thư mục",
       "resetToDefault": "Dùng vị trí mặc định",
-      "concurrencyWarning": "Tabularis đọc thư mục này khi khởi động. Tránh chạy hai phiên bản cùng lúc trên cùng một thư mục, ví dụ trên hai máy trong lúc thư mục vẫn đang đồng bộ.",
+      "concurrencyWarning": "ForgeDB đọc thư mục này khi khởi động. Tránh chạy hai phiên bản cùng lúc trên cùng một thư mục, ví dụ trên hai máy trong lúc thư mục vẫn đang đồng bộ.",
       "newFolder": "Thư mục mới",
       "modeExisting": "Dùng dữ liệu có sẵn trong thư mục này",
-      "modeExistingDesc": "Thư mục này đã chứa dữ liệu Tabularis, ví dụ được đồng bộ từ máy khác.",
+      "modeExistingDesc": "Thư mục này đã chứa dữ liệu ForgeDB, ví dụ được đồng bộ từ máy khác.",
       "modeCopy": "Sao chép dữ liệu hiện tại vào thư mục này",
       "modeCopyDesc": "Các tệp đã có trong thư mục được giữ nguyên. Plugin đã cài không được sao chép.",
       "modeEmpty": "Bắt đầu với thư mục trống",
       "apply": "Áp dụng",
       "restartRequired": "Cần khởi động lại",
-      "restartRequiredDesc": "Tabularis sẽ dùng {{path}} sau khi khởi động lại.",
+      "restartRequiredDesc": "ForgeDB sẽ dùng {{path}} sau khi khởi động lại.",
       "restartNow": "Khởi động lại ngay",
-      "restartServer": "Khởi động lại Tabularis server để áp dụng."
+      "restartServer": "Khởi động lại ForgeDB server để áp dụng."
     },
     "backup": {
       "title": "Sao lưu",
       "directory": "Thư mục sao lưu",
       "directoryDesc": "Chưa chọn thư mục nào.",
-      "serverDirectoryDesc": "Đường dẫn thư mục trên máy chủ. Bản sao lưu được ghi trên máy chủ Tabularis; thao tác thủ công còn tải một bản về trình duyệt.",
+      "serverDirectoryDesc": "Đường dẫn thư mục trên máy chủ. Bản sao lưu được ghi trên máy chủ ForgeDB; thao tác thủ công còn tải một bản về trình duyệt.",
       "chooseDirectory": "Chọn thư mục",
       "password": "Mật khẩu sao lưu",
       "passwordDesc": "Bản sao lưu luôn được mã hóa. Mật khẩu được lưu trong keychain của hệ thống.",
@@ -1479,8 +1479,8 @@
       "connectionProfilesSection": "Sao lưu cấu hình kết nối",
       "connectionProfilesDesc": "Tự động sao lưu cấu hình kết nối và thông tin đăng nhập đã mã hóa.",
       "databaseContentSection": "Sao lưu dữ liệu cơ sở dữ liệu theo lịch",
-      "databaseContentDesc": "Xuất bản dump SQL hằng ngày của một cơ sở dữ liệu trong lúc Tabularis đang chạy.",
-      "dbBackupAppOpenNotice": "Sao lưu dữ liệu theo lịch chỉ chạy khi Tabularis đang mở. (Dịch vụ hệ thống chạy nền dự kiến có ở mốc phát triển tiếp theo).",
+      "databaseContentDesc": "Xuất bản dump SQL hằng ngày của một cơ sở dữ liệu trong lúc ForgeDB đang chạy.",
+      "dbBackupAppOpenNotice": "Sao lưu dữ liệu theo lịch chỉ chạy khi ForgeDB đang mở. (Dịch vụ hệ thống chạy nền dự kiến có ở mốc phát triển tiếp theo).",
       "dbBackupEnable": "Bật sao lưu hằng ngày",
       "dbBackupEnableDesc": "Tự động dump hằng ngày cho kết nối đã chọn.",
       "dbBackupConnection": "Kết nối cơ sở dữ liệu",
@@ -1541,7 +1541,7 @@
       "core_other": "Có {{count}} bản cập nhật lõi",
       "plugins_one": "Có {{count}} bản cập nhật plugin",
       "plugins_other": "Có {{count}} bản cập nhật plugin",
-      "coreDetails": "Đã có Tabularis {{version}}. Mở mục Thông tin để xem bản cập nhật lõi.",
+      "coreDetails": "Đã có ForgeDB {{version}}. Mở mục Thông tin để xem bản cập nhật lõi.",
       "pluginDetails_one": "Có bản cập nhật cho: {{plugins}}",
       "pluginDetails_other": "Có bản cập nhật cho: {{plugins}}",
       "toastTitle": "Có bản cập nhật plugin",
@@ -1565,10 +1565,10 @@
     "error": "Lỗi cập nhật",
     "currentVersion": "Phiên bản hiện tại",
     "managedByPackageManager": "Cập nhật được quản lý bởi {{source}}",
-    "managedByPackageManagerDesc": "Hãy dùng trình quản lý gói để cập nhật Tabularis.",
+    "managedByPackageManagerDesc": "Hãy dùng trình quản lý gói để cập nhật ForgeDB.",
     "nightlyWarning": "Bản Nightly là bản phát hành thử nghiệm, chưa ổn định. Chỉ cài các tệp được build cho kênh nightly.",
     "serverManagedTitle": "Cập nhật do máy chủ quản lý",
-    "serverManagedDesc": "Trình duyệt không thể thay thế tệp thực thi của Tabularis server. Hãy nhờ quản trị viên máy chủ làm theo hướng dẫn nâng cấp.",
+    "serverManagedDesc": "Trình duyệt không thể thay thế tệp thực thi của ForgeDB server. Hãy nhờ quản trị viên máy chủ làm theo hướng dẫn nâng cấp.",
     "serverVersion": "Phiên bản máy chủ",
     "serverBuild": "Bản build máy chủ",
     "openServerUpgradeGuide": "Mở hướng dẫn nâng cấp máy chủ"
@@ -1711,7 +1711,7 @@
     },
     "advanced": "Nâng cao",
     "pipesAsConcat": "Đặt sql_mode PIPES_AS_CONCAT khi kết nối",
-    "pipesAsConcatHint": "Cứ để bật — Tabularis tự bỏ qua trên các máy chủ không chấp nhận (Vitess/PlanetScale).",
+    "pipesAsConcatHint": "Cứ để bật — ForgeDB tự bỏ qua trên các máy chủ không chấp nhận (Vitess/PlanetScale).",
     "chooseContext": "Chọn context...",
     "chooseK8s": "Chọn kết nối...",
     "chooseNamespace": "Chọn namespace...",
@@ -2621,7 +2621,7 @@
           "noOptions": "Thêm ít nhất một tùy chọn",
           "required": "Cần có giá trị",
           "emptyNeedsNull": "Nhập giá trị hoặc chọn NULL",
-          "unknownType": "Phiên bản Tabularis này không nhận biết được kiểu này"
+          "unknownType": "Phiên bản ForgeDB này không nhận biết được kiểu này"
         },
         "errors": {
           "invalid": "Không thể gửi tham số @{{name}}: {{reason}}",
@@ -3112,7 +3112,7 @@
   "community": {
     "title": "Tham gia cộng đồng",
     "subtitle": "Giúp tabularis phát triển",
-    "description": "Tabularis là dự án mã nguồn mở miễn phí. Nếu thấy hữu ích, hãy cân nhắc ủng hộ dự án và kết nối với cộng đồng.",
+    "description": "ForgeDB là dự án mã nguồn mở miễn phí. Nếu thấy hữu ích, hãy cân nhắc ủng hộ dự án và kết nối với cộng đồng.",
     "starTitle": "Star trên GitHub",
     "starDesc": "Một star giúp nhiều người biết đến dự án hơn",
     "discordTitle": "Tham gia Discord",
@@ -3120,9 +3120,9 @@
     "dismiss": "Để sau"
   },
   "whatsNew": {
-    "supportTitle": "Xin chào, tôi là Andrea, người tạo ra Tabularis",
+    "supportTitle": "Xin chào, tôi là Andrea, người tạo ra ForgeDB",
     "supportStarAction": "Star trên GitHub",
-    "supportDescription": "Khi tài trợ cho TabularisDB trên GitHub, bạn góp phần phát triển các tính năng mới và duy trì Tabularis như một dự án mã nguồn mở.",
+    "supportDescription": "Khi tài trợ cho TabularisDB trên GitHub, bạn góp phần phát triển các tính năng mới và duy trì ForgeDB như một dự án mã nguồn mở.",
     "supportThanks": "Cảm ơn bạn đã đồng hành cùng dự án!",
     "supportNeverShow": "Không hiện lại nữa",
     "supportHideError": "Không lưu được lựa chọn của bạn. Hãy thử lại.",
@@ -3192,7 +3192,7 @@
       "sourceTableNotFound": "Không tìm thấy bảng nguồn.",
       "targetTableNotFound": "Bảng đích không tồn tại. Việc chuyển không bao giờ tạo bảng.",
       "sourceEqualsTarget": "Nguồn và đích là cùng một bảng.",
-      "targetIdentityUnverified": "Tabularis không thể xác nhận kết nối nguồn và đích trỏ tới các cơ sở dữ liệu khác nhau, nên việc chuyển bị chặn để tránh ghi một bảng vào chính nó.",
+      "targetIdentityUnverified": "ForgeDB không thể xác nhận kết nối nguồn và đích trỏ tới các cơ sở dữ liệu khác nhau, nên việc chuyển bị chặn để tránh ghi một bảng vào chính nó.",
       "unknownSourceColumn": "Cột nguồn không xác định",
       "unknownTargetColumn": "Cột đích không xác định",
       "noTargetColumn": "Không có cột đích khớp; hãy ánh xạ hoặc bỏ qua rõ ràng",
@@ -3261,7 +3261,7 @@
     "rows": "Số dòng",
     "source": "Xuất từ",
     "exported": "Ngày xuất",
-    "tabularisVersion": "Phiên bản Tabularis",
+    "tabularisVersion": "Phiên bản ForgeDB",
     "structureSource": "Nguồn cấu trúc",
     "structureSourceDriver": "Driver",
     "structureSourceGenerated": "Tạo từ các cột",
@@ -3412,7 +3412,7 @@
       "processCount_other": "{{count}} tiến trình hệ thống đang chạy"
     },
     "tabularisProcess": {
-      "title": "Tiến trình Tabularis",
+      "title": "Tiến trình ForgeDB",
       "cpu": "CPU",
       "ram": "RAM",
       "diskRead": "Đọc đĩa/giây",
@@ -3642,12 +3642,12 @@
     "approve": "Phê duyệt",
     "deny": "Từ chối",
     "notificationTitle": "Cần phê duyệt MCP",
-    "notificationBody": "Mở Tabularis để xem yêu cầu phê duyệt MCP đang chờ.",
+    "notificationBody": "Mở ForgeDB để xem yêu cầu phê duyệt MCP đang chờ.",
     "decisionFailed": "Không thể gửi quyết định: {{error}}"
   },
   "discordCallout": {
     "title": "Cộng đồng Discord mới toanh!",
-    "body": "Chúng tôi vừa ra mắt nơi sinh hoạt riêng cho người dùng Tabularis. Nhận hỗ trợ, chia sẻ mẹo hay, cùng định hướng lộ trình phát triển.",
+    "body": "Chúng tôi vừa ra mắt nơi sinh hoạt riêng cho người dùng ForgeDB. Nhận hỗ trợ, chia sẻ mẹo hay, cùng định hướng lộ trình phát triển.",
     "cta": "Tham gia ngay",
     "dismiss": "Bỏ qua"
   },
@@ -3794,7 +3794,7 @@
   },
   "deepLink": {
     "installTitle": "Cài plugin từ registry",
-    "installSubtitle": "Một registry Tabularium đã yêu cầu Tabularis cài một plugin.",
+    "installSubtitle": "Một registry Tabularium đã yêu cầu ForgeDB cài một plugin.",
     "plugin": "Plugin",
     "version": "Phiên bản",
     "registry": "Registry",
@@ -3877,7 +3877,7 @@
     },
     "keychain": {
       "summary": "Không thể truy cập kho khóa hệ thống",
-      "recovery": "Tabularis không thể truy cập kho thông tin đăng nhập của hệ điều hành để lưu mật khẩu. Trên Linux, hãy bảo đảm dịch vụ Secret Service (GNOME Keyring, KWallet, KeePassXC) đang chạy và đã được mở khóa, hoặc tắt tùy chọn \"Save passwords in Keychain\" cho kết nối này."
+      "recovery": "ForgeDB không thể truy cập kho thông tin đăng nhập của hệ điều hành để lưu mật khẩu. Trên Linux, hãy bảo đảm dịch vụ Secret Service (GNOME Keyring, KWallet, KeePassXC) đang chạy và đã được mở khóa, hoặc tắt tùy chọn \"Save passwords in Keychain\" cho kết nối này."
     }
   },
   "connectionTest": {
@@ -3920,7 +3920,7 @@
     "registryMismatch": "Gói này thuộc về registry khác. Hãy chủ động đổi registry đã cấu hình trước khi cập nhật gói.",
     "importedTheme": "Theme đã nhập",
     "manage": "Quản lý theme",
-    "importJSON": "Nhập JSON của Tabularis",
+    "importJSON": "Nhập JSON của ForgeDB",
     "importVSCode": "Nhập từ VS Code",
     "edit": "Sửa theme cá nhân",
     "localPackage": "Gói trên máy",
@@ -3976,7 +3976,7 @@
     "downloads": "Lượt tải: {{count}}",
     "downloadsUnavailable": "Không có số lượt tải",
     "installedVersion": "Đã cài: {{version}}",
-    "minimumVersion": "Yêu cầu Tabularis {{version}} trở lên",
+    "minimumVersion": "Yêu cầu ForgeDB {{version}} trở lên",
     "incompatible": "Bản phát hành này không tương thích hoặc không có đúng một tệp dùng chung cho mọi nền tảng.",
     "packageWarning": "Thao tác này ảnh hưởng tới mọi biến thể trong gói. Các lựa chọn đã lưu vẫn được giữ và sẽ được khôi phục khi gói khả dụng trở lại.",
     "deleteWarning": "Xóa theme cá nhân này? Những nơi đang chọn theme này sẽ chuyển về theme mặc định.",
@@ -3984,7 +3984,7 @@
     "exportError": "Xuất gói thất bại; vẫn có thể xuất JSON độc lập.",
     "runtimeWarning": "Hãy nhập bản phát hành đầu tiên thực sự hỗ trợ. Số build phát triển không chứng minh được khả năng tương thích với client cũ.",
     "packageName": "Slug của gói (chữ thường)",
-    "minimumRuntime": "Phiên bản Tabularis tối thiểu",
+    "minimumRuntime": "Phiên bản ForgeDB tối thiểu",
     "license": "Giấy phép và ghi nhận tác giả",
     "rightsAcknowledged": "Tôi đã kiểm tra quyền phân phối lại và ghi nhận tác giả.",
     "groups": {
@@ -4185,7 +4185,7 @@
   "appMenu": {
     "checkForUpdates": "Kiểm tra cập nhật…",
     "settings": "Cài đặt…",
-    "website": "Trang web Tabularis",
+    "website": "Trang web ForgeDB",
     "reportIssue": "Báo cáo sự cố…",
     "discord": "Cộng đồng Discord",
     "newConnection": "Kết nối mới…",
@@ -4253,7 +4253,7 @@
     "terminateSession": "Ngắt phiên",
     "readOnlyNotice": "Kết nối chỉ đọc",
     "readOnlyBlocked": "Bị chặn trên kết nối chỉ đọc",
-    "currentSessionWarning": "Đây là phiên của chính Tabularis. Việc ngắt phiên này có thể ảnh hưởng đến kết nối hiện tại.",
+    "currentSessionWarning": "Đây là phiên của chính ForgeDB. Việc ngắt phiên này có thể ảnh hưởng đến kết nối hiện tại.",
     "columns": {
       "id": "ID",
       "user": "Người dùng",

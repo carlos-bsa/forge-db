@@ -9,7 +9,7 @@ import type {VimAdapterInstance} from 'monaco-vim';
  * monaco-vim's key handler is registered after this hook's listener (Monaco
  * fires `editor.onKeyDown` listeners in registration order) and skips any
  * event whose browser event is already default-prevented, so `shouldBypass`
- * can reserve combos like Ctrl/Cmd+Enter for Tabularis: returning true
+ * can reserve combos like Ctrl/Cmd+Enter for ForgeDB: returning true
  * default-prevents the event before the Vim layer sees it. Only
  * `preventDefault` is called — stopping propagation would keep the event from
  * reaching Monaco's container-level keybinding dispatch, which is what runs

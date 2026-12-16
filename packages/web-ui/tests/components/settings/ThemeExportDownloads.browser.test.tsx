@@ -64,9 +64,7 @@ describe('theme exports in the browser', () => {
                 <ThemeManager />
             </MemoryRouter>,
         );
-        fireEvent.click(
-            screen.getByRole('button', {name: 'themePackages.manage — Tabularis Dark'}),
-        );
+        fireEvent.click(screen.getByRole('button', {name: 'themePackages.manage — ForgeDB Dark'}));
         fireEvent.click(screen.getByRole('menuitem', {name: 'themePackages.exportJSON'}));
         await waitFor(() => expect(mocks.downloadFile).toHaveBeenCalledOnce());
         const request = mocks.downloadFile.mock.calls[0][0];

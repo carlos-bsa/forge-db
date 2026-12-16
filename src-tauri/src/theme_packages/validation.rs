@@ -190,10 +190,7 @@ pub fn validate_runtime_version(manifest: &Value, host_version: &str) -> Result<
         .map_err(|error| error.to_string())?;
     let host = semver::Version::parse(host_version).map_err(|error| error.to_string())?;
     if host.cmp_precedence(&floor).is_lt() {
-        return Err(format!(
-            "Theme package requires Tabularis {} or newer",
-            floor
-        ));
+        return Err(format!("Theme package requires ForgeDB {} or newer", floor));
     }
     Ok(())
 }

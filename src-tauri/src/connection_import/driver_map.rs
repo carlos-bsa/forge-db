@@ -1,4 +1,4 @@
-//! Maps a foreign app's database label to a Tabularis driver id.
+//! Maps a foreign app's database label to a ForgeDB driver id.
 //!
 //! Built-in drivers are `postgres`, `mysql`, `sqlite` (see
 //! `packages/web-ui/src/utils/connections.ts`). MariaDB rides the MySQL driver. Anything else
@@ -14,7 +14,7 @@ pub fn map_driver_label(label: &str, registered_ids: &[String]) -> (String, bool
     (id, installed)
 }
 
-/// Normalize a source-app driver label/provider/subprotocol to a Tabularis id.
+/// Normalize a source-app driver label/provider/subprotocol to a ForgeDB id.
 /// Built-ins win; for everything else we lower-case the label as a best guess
 /// at a plugin id (e.g. "MongoDB" -> "mongodb").
 pub fn canonical_id(label: &str) -> String {
@@ -37,7 +37,7 @@ pub fn canonical_id(label: &str) -> String {
     }
 }
 
-/// Default port for a Tabularis driver id, used when the source omits one.
+/// Default port for a ForgeDB driver id, used when the source omits one.
 /// 0 means "no port" (file-based drivers such as SQLite).
 pub fn default_port(driver_id: &str) -> u16 {
     match driver_id {

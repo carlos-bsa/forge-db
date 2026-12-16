@@ -93,7 +93,7 @@ impl LockedStore {
             .open(dir.join("chatgpt.lock"))
             .map_err(|_| "Could not lock ChatGPT storage.")?;
         lock.try_lock_exclusive()
-            .map_err(|_| "ChatGPT is in use by another Tabularis process.")?;
+            .map_err(|_| "ChatGPT is in use by another ForgeDB process.")?;
         Ok(Self {
             path: dir.join("chatgpt.enc"),
             _lock: lock,

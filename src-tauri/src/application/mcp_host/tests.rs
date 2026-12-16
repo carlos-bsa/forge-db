@@ -22,18 +22,16 @@ fn lists_codex_as_command_client() {
 #[test]
 fn builds_codex_manual_command() {
     assert_eq!(
-        build_manual_command("codex", "/Applications/Tabularis.app/tabularis").as_deref(),
-        Some("codex mcp add tabularis -- /Applications/Tabularis.app/tabularis --mcp")
+        build_manual_command("codex", "/Applications/ForgeDB.app/tabularis").as_deref(),
+        Some("codex mcp add forgedb -- /Applications/ForgeDB.app/tabularis --mcp")
     );
 }
 
 #[test]
 fn builds_claude_code_manual_command() {
     assert_eq!(
-        build_manual_command("claude_code", "/Applications/Tabularis.app/tabularis").as_deref(),
-        Some(
-            "claude mcp add --scope user tabularis /Applications/Tabularis.app/tabularis -- --mcp"
-        )
+        build_manual_command("claude_code", "/Applications/ForgeDB.app/tabularis").as_deref(),
+        Some("claude mcp add --scope user forgedb /Applications/ForgeDB.app/tabularis -- --mcp")
     );
 }
 
@@ -44,8 +42,8 @@ fn detects_codex_toml_config() {
     fs::write(
         &config_path,
         r#"
-[mcp_servers.tabularis]
-command = "/Applications/Tabularis.app/tabularis"
+[mcp_servers.forgedb]
+command = "/Applications/ForgeDB.app/tabularis"
 args = ["--mcp"]
 "#,
     )

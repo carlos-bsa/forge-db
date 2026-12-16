@@ -80,7 +80,7 @@ export function useSqlDiagnostics(
                           : monaco.MarkerSeverity.Info,
                 message: t(MESSAGE_KEYS[diagnostic.code], {name: diagnostic.name}),
                 code: diagnostic.code,
-                source: 'Tabularis',
+                source: 'ForgeDB',
                 startLineNumber: start.lineNumber,
                 startColumn: start.column,
                 endLineNumber: end.lineNumber,

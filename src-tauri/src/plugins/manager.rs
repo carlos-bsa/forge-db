@@ -58,7 +58,7 @@ pub struct ConfigManifest {
     /// The registry guarantees `version` in the manifest (`.tabularium`).
     pub version: String,
     pub description: String,
-    /// First Tabularis release this plugin can run on, if it declares one.
+    /// First ForgeDB release this plugin can run on, if it declares one.
     #[serde(default)]
     pub min_runtime_version: Option<String>,
     #[serde(default)]

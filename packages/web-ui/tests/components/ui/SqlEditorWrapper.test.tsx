@@ -1357,7 +1357,7 @@ describe('SqlEditorWrapper', () => {
             expect(runEvent.preventDefault).toHaveBeenCalledOnce();
             expect(runEvent.stopPropagation).not.toHaveBeenCalled();
 
-            // Regular vim keys are not reserved for Tabularis.
+            // Regular vim keys are not reserved for ForgeDB.
             const jEvent = {
                 browserEvent: new KeyboardEvent('keydown', {key: 'j'}),
                 preventDefault: vi.fn(),

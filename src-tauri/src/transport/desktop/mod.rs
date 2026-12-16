@@ -68,7 +68,7 @@ fn close_devtools(window: tauri::WebviewWindow) {
 
 pub fn run(args: crate::cli::Args, log_buffer: crate::logger::SharedLogBuffer) {
     // Log startup message
-    log::info!("Tabularis application starting...");
+    log::info!("ForgeDB application starting...");
     if args.debug {
         log::info!("Debug mode enabled - verbose logging active");
     } else {
@@ -258,7 +258,7 @@ pub fn run(args: crate::cli::Args, log_buffer: crate::logger::SharedLogBuffer) {
                         sandbox.name()
                     ),
                     None => {
-                        if let Err(e) = deep_link.register("tabularis") {
+                        if let Err(e) = deep_link.register("forgedb") {
                             log::warn!("Failed to register tabularis:// scheme: {}", e);
                         }
                     }

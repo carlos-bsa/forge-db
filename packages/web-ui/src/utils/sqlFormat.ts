@@ -3,7 +3,7 @@ import type {DialectInput} from './sqlSplitter';
 import {presetFormatter, type SqlSyntax} from './sqlSyntax';
 
 /**
- * Maps Tabularis' internal SQL dialect, or a resolved syntax (whose
+ * Maps ForgeDB' internal SQL dialect, or a resolved syntax (whose
  * declared `formatter` wins), to the matching `sql-formatter` language.
  * Unknown or generic dialects fall back to standard `sql`.
  */

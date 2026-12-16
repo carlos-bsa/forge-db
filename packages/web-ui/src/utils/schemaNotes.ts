@@ -1,7 +1,7 @@
 import type {SchemaNote, SchemaNoteTarget, SchemaNotesState} from '@/types/schemaNotes';
 
 export const SCHEMA_NOTES_FILE_FILTER = [
-    {name: 'Tabularis schema notes', extensions: ['json']},
+    {name: 'ForgeDB schema notes', extensions: ['json']},
 ] as const;
 
 export const EMPTY_SCHEMA_NOTES: SchemaNotesState = {

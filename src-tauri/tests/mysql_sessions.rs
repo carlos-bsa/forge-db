@@ -1,6 +1,6 @@
 //! Opt-in coverage of `mysql::list_server_sessions` against a real server:
 //! verifies that the dedicated observer connection is excluded, that `is_current`
-//! marks only live Tabularis pooled connections, and that polling refreshes do not
+//! marks only live ForgeDB pooled connections, and that polling refreshes do not
 //! replay side-effecting startup scripts.
 
 use futures::FutureExt;
@@ -144,10 +144,10 @@ async fn list_sessions_excludes_observer_and_marks_live_pool_current() {
         let pool_row = sessions
             .iter()
             .find(|s| s.id == pool_session_id)
-            .expect("live Tabularis pooled connection should appear in session list");
+            .expect("live ForgeDB pooled connection should appear in session list");
         assert!(
             pool_row.is_current,
-            "live Tabularis pooled connection must be marked current"
+            "live ForgeDB pooled connection must be marked current"
         );
 
         let external_row = sessions

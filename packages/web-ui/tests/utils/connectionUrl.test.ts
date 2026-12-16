@@ -306,7 +306,7 @@ describe('connectionUrl', () => {
         });
     });
 
-    // Copied URLs other clients accept, but Tabularis' own import refuses.
+    // Copied URLs other clients accept, but ForgeDB' own import refuses.
     describe('URLs the import cannot read back', () => {
         it.each<[string, Partial<ConnectionUrlSource>, string, string]>([
             [

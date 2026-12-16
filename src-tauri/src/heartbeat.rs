@@ -1,5 +1,5 @@
 //! Approval-host heartbeat used by the MCP subprocess to detect whether a
-//! Tabularis desktop or web runtime is currently running.
+//! ForgeDB desktop or web runtime is currently running.
 //!
 //! The approval host refreshes `<config_dir>/tabularis.alive` every `TICK_INTERVAL`.
 //! The MCP subprocess calls `is_alive()` before queueing approval requests

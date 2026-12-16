@@ -58,7 +58,7 @@ describe('formatEditorCrashReport', () => {
         expect(formatEditorCrashReport(report())).toBe(
             [
                 'Message: Importing a module script failed.',
-                'Tabularis version: 0.30.0',
+                'ForgeDB version: 0.30.0',
                 'Platform: MacIntel',
                 'Mode: desktop',
                 'Error stack:\nTypeError: Importing a module script failed.\n    at loadMonaco (LazyMonaco.tsx:12)',

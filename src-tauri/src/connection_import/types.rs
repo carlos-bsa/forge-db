@@ -2,7 +2,7 @@
 //!
 //! Each importer reads a third-party client's on-disk config and produces an
 //! [`ImportEnvelope`]. The analyzer then annotates each connection and the
-//! converter turns the envelope into Tabularis' own `ExportPayload`.
+//! converter turns the envelope into ForgeDB' own `ExportPayload`.
 
 use serde::{Deserialize, Serialize};
 
@@ -15,7 +15,7 @@ pub struct ImportedConnection {
     pub database: String,
     pub username: String,
     /// Human-readable database label as named by the source app
-    /// (e.g. "PostgreSQL", "MySQL", "MariaDB"). Mapped to a Tabularis driver id
+    /// (e.g. "PostgreSQL", "MySQL", "MariaDB"). Mapped to a ForgeDB driver id
     /// by `driver_map`.
     pub driver_label: String,
     #[serde(skip_serializing_if = "Option::is_none")]

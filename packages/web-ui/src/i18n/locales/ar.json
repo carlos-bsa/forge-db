@@ -39,7 +39,7 @@
   },
   "serverFilePicker": {
     "title": "استعراض ملفات الخادم",
-    "subtitle": "اختر ملفًا أو مجلدًا على مضيف Tabularis",
+    "subtitle": "اختر ملفًا أو مجلدًا على مضيف ForgeDB",
     "roots": "الجذور المكوَّنة",
     "empty": "هذا المجلد فارغ",
     "fileName": "اسم الملف",
@@ -82,7 +82,7 @@
       "errorTooLarge": "لا توجد مساحة كافية لحفظ المزيد من الإعدادات. احذف بعضها أولًا.",
       "errorNotFound": "هذا الإعداد لم يعد موجودًا",
       "errorLoading": "لا تزال الإعدادات المحفوظة قيد التحميل. حاول مرة أخرى بعد لحظات.",
-      "errorLoadFailed": "تعذّر تحميل الإعدادات المحفوظة، لذا لا يمكن تغييرها. أعد تشغيل Tabularis للمحاولة مرة أخرى.",
+      "errorLoadFailed": "تعذّر تحميل الإعدادات المحفوظة، لذا لا يمكن تغييرها. أعد تشغيل ForgeDB للمحاولة مرة أخرى.",
       "errorConflict": "تعذّر حفظ الإعداد لأنه تغيّر في نافذة أخرى. يُرجى المحاولة مرة أخرى.",
       "errorSave": "تعذر حفظ الإعدادات: {{error}}"
     },
@@ -262,12 +262,12 @@
       "saveAs": "حفظ كنسخة…",
       "modified": {
         "title": "تغيّر الملف على القرص",
-        "message": "تم تعديل {{name}} خارج Tabularis منذ أن فتحته أو حفظته آخر مرة. لم تتم كتابة أي شيء. استبدل الملف بنسختك، أو احفظ نسختك كنسخة منفصلة، أو أعِد تحميل النسخة الموجودة على القرص وتجاهل تعديلاتك.",
+        "message": "تم تعديل {{name}} خارج ForgeDB منذ أن فتحته أو حفظته آخر مرة. لم تتم كتابة أي شيء. استبدل الملف بنسختك، أو احفظ نسختك كنسخة منفصلة، أو أعِد تحميل النسخة الموجودة على القرص وتجاهل تعديلاتك.",
         "overwrite": "استبدال الملف"
       },
       "missing": {
         "title": "الملف مفقود على القرص",
-        "message": "تم حذف {{name}} أو نقله خارج Tabularis. تعديلاتك محفوظة في المحرر. أعِد إنشاء الملف بنسختك، أو احفظه كنسخة في مكان آخر.",
+        "message": "تم حذف {{name}} أو نقله خارج ForgeDB. تعديلاتك محفوظة في المحرر. أعِد إنشاء الملف بنسختك، أو احفظه كنسخة في مكان آخر.",
         "overwrite": "إعادة إنشاء الملف"
       }
     }
@@ -543,7 +543,7 @@
     "historyInsightsSortAvgDuration": "متوسط الوقت",
     "historyInsightsSortCallCount": "عدد الاستدعاءات",
     "historyInsightsRegressionsOnly": "حالات التراجع فقط",
-    "historyInsightsClientObservedNote": "أوقات مرصودة من جهة العميل لاستعلامات نُفِّذت في Tabularis ({{executions}} في النافذة، والمحتفَظ به {{stored}}/{{maxStored}}).",
+    "historyInsightsClientObservedNote": "أوقات مرصودة من جهة العميل لاستعلامات نُفِّذت في ForgeDB ({{executions}} في النافذة، والمحتفَظ به {{stored}}/{{maxStored}}).",
     "historyInsightsMissingDurationsNote": "عمليات تنفيذ في هذه النافذة بلا مدة مسجَّلة ({{count}})، وهي مستبعدة من متوسطات التوقيت.",
     "historyInsightsRetentionCapWarning": "تم بلوغ الحد الأقصى للاحتفاظ بالمحفوظات ({{maxStored}})؛ قد تكون نافذة المقارنة السابقة مقتطعة جزئيًا.",
     "historyInsightsEmptyWindow": "لم تُسجَّل أي عمليات تنفيذ للاستعلامات في نافذة المقارنة المحددة.",
@@ -564,8 +564,8 @@
   },
   "mcp": {
     "title": "تكامل خادم MCP",
-    "subtitle": "اربط Tabularis بـ Claude Desktop وCursor وغيرهما",
-    "description": "يتيح بروتوكول سياق النموذج (MCP) لمساعدي الذكاء الاصطناعي (مثل Claude) الاتصال بأدواتك المحلية. يوفّر Tabularis خادم MCP يتيح للذكاء الاصطناعي قراءة مخطط قاعدة بياناتك وتنفيذ الاستعلامات بأمان.",
+    "subtitle": "اربط ForgeDB بـ Claude Desktop وCursor وغيرهما",
+    "description": "يتيح بروتوكول سياق النموذج (MCP) لمساعدي الذكاء الاصطناعي (مثل Claude) الاتصال بأدواتك المحلية. يوفّر ForgeDB خادم MCP يتيح للذكاء الاصطناعي قراءة مخطط قاعدة بياناتك وتنفيذ الاستعلامات بأمان.",
     "checking": "جارٍ التحقق من التكوين...",
     "configPath": "ملف التكوين",
     "notFound": "لم يتم العثور على ملف التكوين (أنشئه يدويًا)",
@@ -599,7 +599,7 @@
       "allowListDesc": "تبقى جميع الاتصالات الأخرى للقراءة فقط. لا يمكن تنفيذ عمليات الكتابة إلا على الاتصالات المحددة هنا.",
       "approvalTitle": "بوابة الموافقة",
       "approvalMode": "الموافقة مطلوبة",
-      "approvalModeDesc": "إيقاف عمليات الكتابة (أو كل استعلام) مؤقتًا وطلب موافقة المستخدم عليها داخل Tabularis قبل أن تصل إلى قاعدة البيانات.",
+      "approvalModeDesc": "إيقاف عمليات الكتابة (أو كل استعلام) مؤقتًا وطلب موافقة المستخدم عليها داخل ForgeDB قبل أن تصل إلى قاعدة البيانات.",
       "modeOff": "إيقاف",
       "modeWritesOnly": "عمليات الكتابة فقط",
       "modeAll": "جميع الاستعلامات",
@@ -608,7 +608,7 @@
       "preflightExplain": "تشغيل EXPLAIN مسبقًا",
       "preflightExplainDesc": "تشغيل EXPLAIN على الاستعلام قبل عرض نافذة الموافقة ليرى المستخدم خطة التنفيذ.",
       "approvalAlwaysOnTop": "إحضار مربع حوار الموافقة إلى المقدمة",
-      "approvalAlwaysOnTopDesc": "عندما يحتاج إجراء MCP غير مقتصر على القراءة إلى موافقة، يتم إحضار Tabularis إلى المقدمة وإبقاؤه مؤقتًا فوق النوافذ الأخرى.",
+      "approvalAlwaysOnTopDesc": "عندما يحتاج إجراء MCP غير مقتصر على القراءة إلى موافقة، يتم إحضار ForgeDB إلى المقدمة وإبقاؤه مؤقتًا فوق النوافذ الأخرى.",
       "approvalNotifySound": "إرسال إشعار وتشغيل صوت",
       "approvalNotifySoundDesc": "إظهار إشعار من النظام وتشغيل صوت تنبيه قصير عند وصول طلب موافقة MCP جديد."
     }
@@ -1014,7 +1014,7 @@
     "safetyConfirmationDelay": "تأخير تأكيدات الأمان",
     "safetyConfirmationDelayDesc": "تعطيل أزرار التأكيد لمدة خمس ثوانٍ للاستعلامات المدمِّرة وعمليات الكتابة على الإنتاج.",
     "notifyLongQueries": "الإشعار عند انتهاء الاستعلامات الطويلة",
-    "notifyLongQueriesDesc": "إرسال إشعار سطح المكتب عند انتهاء استعلام أثناء عمل Tabularis في الخلفية.",
+    "notifyLongQueriesDesc": "إرسال إشعار سطح المكتب عند انتهاء استعلام أثناء عمل ForgeDB في الخلفية.",
     "notifyLongQueriesThreshold": "حد الإشعار",
     "notifyLongQueriesThresholdDesc": "الإشعار فقط للاستعلامات التي استغرق تشغيلها هذه المدة على الأقل.",
     "formatter_title": "منسِّق SQL",
@@ -1069,7 +1069,7 @@
     "starOnGithub": "منح نجمة على GitHub",
     "ai": {
       "chatgpt": {
-        "description": "اربط حساب ChatGPT Plus أو Pro مؤهلًا لاستخدام خطتك مع ميزات الذكاء الاصطناعي في Tabularis دون مفتاح API.",
+        "description": "اربط حساب ChatGPT Plus أو Pro مؤهلًا لاستخدام خطتك مع ميزات الذكاء الاصطناعي في ForgeDB دون مفتاح API.",
         "account": "حساب ChatGPT",
         "continue": "المتابعة باستخدام ChatGPT",
         "addAccount": "إضافة حساب",
@@ -1087,7 +1087,7 @@
       "description": "كوّن مزوِّدي الذكاء الاصطناعي لتفعيل تحويل اللغة الطبيعية إلى SQL. يتم تخزين المفاتيح بأمان في سلسلة مفاتيح نظامك.",
       "enable": "تفعيل ميزات الذكاء الاصطناعي",
       "enableDesc": "إظهار زري مساعدة الذكاء الاصطناعي والشرح في المحرر",
-      "providerHelp": "اختر طريقة اتصال Tabularis بالذكاء الاصطناعي.",
+      "providerHelp": "اختر طريقة اتصال ForgeDB بالذكاء الاصطناعي.",
       "planAccess": "خطة ChatGPT",
       "keyAccess": "مفتاح API",
       "localAccess": "النماذج المحلية",
@@ -1245,9 +1245,9 @@
     "plugins": {
       "runtimeTitle": "بيئة تشغيل الإضافات",
       "callTimeout": "مهلة الاستدعاء",
-      "callTimeoutDesc": "أقصى وقت ينتظره Tabularis لرد الإضافة على طلب واحد (بما في ذلك الاستعلامات). اضبطه على 0 لتعطيل الحد. يمكن لكل إضافة تجاوز هذه القيمة في إعداداتها الخاصة.",
+      "callTimeoutDesc": "أقصى وقت ينتظره ForgeDB لرد الإضافة على طلب واحد (بما في ذلك الاستعلامات). اضبطه على 0 لتعطيل الحد. يمكن لكل إضافة تجاوز هذه القيمة في إعداداتها الخاصة.",
       "shutdownGrace": "فترة السماح عند الإيقاف",
-      "shutdownGraceDesc": "المدة التي ينتظرها Tabularis حتى تنتهي طلبات الإضافة الجارية قبل إيقاف الإضافة (ثانية واحدة على الأقل). يمكن لكل إضافة تجاوز هذه القيمة في إعداداتها الخاصة.",
+      "shutdownGraceDesc": "المدة التي ينتظرها ForgeDB حتى تنتهي طلبات الإضافة الجارية قبل إيقاف الإضافة (ثانية واحدة على الأقل). يمكن لكل إضافة تجاوز هذه القيمة في إعداداتها الخاصة.",
       "title": "الإضافات",
       "overviewTitle": "مركز الإضافات",
       "overviewDesc": "ثبّت الامتدادات، وأدِر برامج تشغيل الإضافات، وتحكّم في إعدادات بيئة التشغيل.",
@@ -1287,7 +1287,7 @@
       "manageThemes": "الإدارة في المظهر",
       "searchNoResults": "لا توجد إضافات تطابق بحثك.",
       "version": "الإصدار",
-      "requiresVersion": "يتطلب Tabularis ≥ {{version}}",
+      "requiresVersion": "يتطلب ForgeDB ≥ {{version}}",
       "installedPlugins": "الإضافات المثبَّتة",
       "installedDesc": "فعّل برامج تشغيل قواعد البيانات أو عطّلها. لا يمكن تعطيل برامج التشغيل المضمَّنة.",
       "remove": "إزالة",
@@ -1296,7 +1296,7 @@
       "enabled": "مفعَّلة",
       "disabled": "معطَّلة",
       "openFolder": "فتح مجلد الإضافات",
-      "legacyGoogleSheetsOAuthHint": "حدّث إضافة Google Sheets لاستعادة تسجيل الدخول باستخدام Google في هذا الإصدار من Tabularis.",
+      "legacyGoogleSheetsOAuthHint": "حدّث إضافة Google Sheets لاستعادة تسجيل الدخول باستخدام Google في هذا الإصدار من ForgeDB.",
       "closePluginOverlay": "إغلاق نافذة الإضافة",
       "saveFileTitle": "حفظ ملف من إضافة",
       "saveFileMessage": "تريد الإضافة “{{plugin}}” تنزيل “{{fileName}}” ({{size}}).",
@@ -1314,7 +1314,7 @@
         "subtitle": "حدث خطأ أثناء إزالة تثبيت الإضافة. راجع التفاصيل أدناه."
       },
       "devRuntimeWarning": {
-        "title": "إصدار تطوير: تخطّت الإضافة \"{{plugin}}\" التحقق من إصدار Tabularis"
+        "title": "إصدار تطوير: تخطّت الإضافة \"{{plugin}}\" التحقق من إصدار ForgeDB"
       },
       "startError": {
         "title": "تعذّر بدء تشغيل الإضافة",
@@ -1452,24 +1452,24 @@
       "changeFolder": "تغيير المجلد…",
       "openFolder": "فتح المجلد",
       "resetToDefault": "استخدام الموقع الافتراضي",
-      "concurrencyWarning": "يقرأ Tabularis هذا المجلد عند بدء تشغيله. تجنّب تشغيل نسختين على المجلد نفسه في الوقت ذاته، على سبيل المثال على جهازين بينما لا تزال المزامنة جارية.",
+      "concurrencyWarning": "يقرأ ForgeDB هذا المجلد عند بدء تشغيله. تجنّب تشغيل نسختين على المجلد نفسه في الوقت ذاته، على سبيل المثال على جهازين بينما لا تزال المزامنة جارية.",
       "newFolder": "المجلد الجديد",
       "modeExisting": "استخدام البيانات الموجودة بالفعل في هذا المجلد",
-      "modeExistingDesc": "يحتوي هذا المجلد بالفعل على بيانات Tabularis، مثلًا بعد مزامنتها من جهاز آخر.",
+      "modeExistingDesc": "يحتوي هذا المجلد بالفعل على بيانات ForgeDB، مثلًا بعد مزامنتها من جهاز آخر.",
       "modeCopy": "نسخ بياناتي الحالية إلى هذا المجلد",
       "modeCopyDesc": "يتم الاحتفاظ بالملفات الموجودة بالفعل في المجلد. لا يتم نسخ الإضافات المثبَّتة.",
       "modeEmpty": "البدء بمجلد فارغ",
       "apply": "تطبيق",
       "restartRequired": "يلزم إعادة التشغيل",
-      "restartRequiredDesc": "سيستخدم Tabularis المسار {{path}} بعد إعادة التشغيل.",
+      "restartRequiredDesc": "سيستخدم ForgeDB المسار {{path}} بعد إعادة التشغيل.",
       "restartNow": "إعادة التشغيل الآن",
-      "restartServer": "أعِد تشغيل خادم Tabularis للتطبيق."
+      "restartServer": "أعِد تشغيل خادم ForgeDB للتطبيق."
     },
     "backup": {
       "title": "النسخ الاحتياطي",
       "directory": "مجلد النسخ الاحتياطية",
       "directoryDesc": "لم يتم تحديد مجلد بعد.",
-      "serverDirectoryDesc": "مسار المجلد على الخادم. تُكتب النسخ الاحتياطية على مضيف Tabularis؛ ويؤدي الإجراء اليدوي أيضًا إلى تنزيل نسخة عبر المتصفح.",
+      "serverDirectoryDesc": "مسار المجلد على الخادم. تُكتب النسخ الاحتياطية على مضيف ForgeDB؛ ويؤدي الإجراء اليدوي أيضًا إلى تنزيل نسخة عبر المتصفح.",
       "chooseDirectory": "اختيار مجلد",
       "password": "كلمة مرور النسخ الاحتياطي",
       "passwordDesc": "النسخ الاحتياطية مشفَّرة دائمًا. يتم تخزين كلمة المرور في سلسلة مفاتيح النظام.",
@@ -1515,8 +1515,8 @@
       "connectionProfilesSection": "النسخ الاحتياطي لملفات تعريف الاتصالات",
       "connectionProfilesDesc": "النسخ الاحتياطي التلقائي لتكوينات الاتصالات وبيانات الاعتماد المشفَّرة.",
       "databaseContentSection": "النسخ الاحتياطي المجدول لمحتوى قواعد البيانات",
-      "databaseContentDesc": "تصدير تفريغات SQL يومية لقاعدة بيانات أثناء تشغيل Tabularis.",
-      "dbBackupAppOpenNotice": "تعمل النسخ الاحتياطية المجدولة لمحتوى قواعد البيانات أثناء فتح Tabularis. (خدمة نظام خاضعة للإشراف مخطط لها في المرحلة القادمة).",
+      "databaseContentDesc": "تصدير تفريغات SQL يومية لقاعدة بيانات أثناء تشغيل ForgeDB.",
+      "dbBackupAppOpenNotice": "تعمل النسخ الاحتياطية المجدولة لمحتوى قواعد البيانات أثناء فتح ForgeDB. (خدمة نظام خاضعة للإشراف مخطط لها في المرحلة القادمة).",
       "dbBackupEnable": "تفعيل النسخ الاحتياطي اليومي",
       "dbBackupEnableDesc": "تشغيل تفريغ يومي تلقائيًا للاتصال المحدد.",
       "dbBackupConnection": "اتصال قاعدة البيانات",
@@ -1588,7 +1588,7 @@
       "plugins_few": "تتوفر {{count}} تحديثات للإضافات",
       "plugins_many": "يتوفر {{count}} تحديثًا للإضافات",
       "plugins_other": "يتوفر {{count}} تحديث للإضافات",
-      "coreDetails": "يتوفر Tabularis {{version}}. افتح \"معلومات\" لمراجعة التحديث الأساسي.",
+      "coreDetails": "يتوفر ForgeDB {{version}}. افتح \"معلومات\" لمراجعة التحديث الأساسي.",
       "pluginDetails_zero": "تتوفر تحديثات لـ: {{plugins}}",
       "pluginDetails_one": "يتوفر تحديث لـ: {{plugins}}",
       "pluginDetails_two": "تتوفر تحديثات لـ: {{plugins}}",
@@ -1616,10 +1616,10 @@
     "error": "خطأ في التحديث",
     "currentVersion": "الإصدار الحالي",
     "managedByPackageManager": "التحديثات تُدار بواسطة {{source}}",
-    "managedByPackageManagerDesc": "استخدم مدير الحزم لتحديث Tabularis.",
+    "managedByPackageManagerDesc": "استخدم مدير الحزم لتحديث ForgeDB.",
     "nightlyWarning": "الإصدارات الليلية إصدارات أولية غير مستقرة. لا يتم تثبيت إلا الملفات المبنية للقناة الليلية.",
     "serverManagedTitle": "تحديثات يديرها الخادم",
-    "serverManagedDesc": "لا يمكن للمتصفح استبدال الملف التنفيذي لخادم Tabularis. اطلب من مسؤول الخادم اتباع دليل الترقية.",
+    "serverManagedDesc": "لا يمكن للمتصفح استبدال الملف التنفيذي لخادم ForgeDB. اطلب من مسؤول الخادم اتباع دليل الترقية.",
     "serverVersion": "إصدار الخادم",
     "serverBuild": "بنية الخادم",
     "openServerUpgradeGuide": "فتح دليل ترقية الخادم"
@@ -1762,7 +1762,7 @@
     },
     "advanced": "متقدم",
     "pipesAsConcat": "تعيين sql_mode بالقيمة PIPES_AS_CONCAT عند الاتصال",
-    "pipesAsConcatHint": "اتركه مفعَّلًا — يتخطاه Tabularis تلقائيًا على الخوادم التي ترفضه (Vitess/PlanetScale).",
+    "pipesAsConcatHint": "اتركه مفعَّلًا — يتخطاه ForgeDB تلقائيًا على الخوادم التي ترفضه (Vitess/PlanetScale).",
     "chooseContext": "اختر سياقًا...",
     "chooseK8s": "اختر اتصالًا...",
     "chooseNamespace": "اختر مساحة اسم...",
@@ -2725,7 +2725,7 @@
           "noOptions": "أضف خيارًا واحدًا على الأقل",
           "required": "القيمة مطلوبة",
           "emptyNeedsNull": "أدخل قيمة أو حدِّد NULL",
-          "unknownType": "هذا الإصدار من Tabularis لا يعرف هذا النوع"
+          "unknownType": "هذا الإصدار من ForgeDB لا يعرف هذا النوع"
         },
         "errors": {
           "invalid": "لا يمكن إرسال المعلمة @{{name}}: {{reason}}",
@@ -3223,8 +3223,8 @@
   },
   "community": {
     "title": "انضم إلى المجتمع",
-    "subtitle": "ساعد Tabularis على النمو",
-    "description": "Tabularis مشروع مجاني ومفتوح المصدر. إذا وجدته مفيدًا، ففكّر في دعم المشروع والتواصل مع المجتمع.",
+    "subtitle": "ساعد ForgeDB على النمو",
+    "description": "ForgeDB مشروع مجاني ومفتوح المصدر. إذا وجدته مفيدًا، ففكّر في دعم المشروع والتواصل مع المجتمع.",
     "starTitle": "أضف نجمة على GitHub",
     "starDesc": "تساعد النجمة الآخرين على اكتشاف المشروع",
     "discordTitle": "انضم إلى Discord",
@@ -3232,9 +3232,9 @@
     "dismiss": "ربما لاحقًا"
   },
   "whatsNew": {
-    "supportTitle": "مرحبًا، أنا Andrea، منشئ Tabularis",
+    "supportTitle": "مرحبًا، أنا Andrea، منشئ ForgeDB",
     "supportStarAction": "أضف نجمة على GitHub",
-    "supportDescription": "بدعمك لمؤسسة TabularisDB على GitHub، تساهم في تمويل تطوير ميزات جديدة وتساعد في إبقاء Tabularis مفتوح المصدر.",
+    "supportDescription": "بدعمك لمؤسسة TabularisDB على GitHub، تساهم في تمويل تطوير ميزات جديدة وتساعد في إبقاء ForgeDB مفتوح المصدر.",
     "supportThanks": "شكرًا لكونك جزءًا من هذا المشروع!",
     "supportNeverShow": "عدم الإظهار مرة أخرى",
     "supportHideError": "تعذّر حفظ تفضيلك. يُرجى المحاولة مرة أخرى.",
@@ -3304,7 +3304,7 @@
       "sourceTableNotFound": "لم يُعثر على الجدول المصدر.",
       "targetTableNotFound": "الجدول الهدف غير موجود. لا ينشئ النقل الجداول أبدًا.",
       "sourceEqualsTarget": "المصدر والهدف هما الجدول نفسه.",
-      "targetIdentityUnverified": "يتعذّر على Tabularis التأكد من أن اتصالَي المصدر والهدف يصلان إلى قاعدتي بيانات مختلفتين، لذا حُظر النقل لتجنب كتابة جدول في نفسه.",
+      "targetIdentityUnverified": "يتعذّر على ForgeDB التأكد من أن اتصالَي المصدر والهدف يصلان إلى قاعدتي بيانات مختلفتين، لذا حُظر النقل لتجنب كتابة جدول في نفسه.",
       "unknownSourceColumn": "عمود مصدر غير معروف",
       "unknownTargetColumn": "عمود هدف غير معروف",
       "noTargetColumn": "لا يوجد عمود هدف مطابق؛ عيِّنه أو تخطَّه صراحةً",
@@ -3373,7 +3373,7 @@
     "rows": "الصفوف",
     "source": "مُصدَّر من",
     "exported": "تاريخ التصدير",
-    "tabularisVersion": "إصدار Tabularis",
+    "tabularisVersion": "إصدار ForgeDB",
     "structureSource": "مصدر البنية",
     "structureSourceDriver": "برنامج التشغيل",
     "structureSourceGenerated": "مُنشأة من الأعمدة",
@@ -3528,7 +3528,7 @@
       "processCount_other": "{{count}} عملية نظام قيد التشغيل"
     },
     "tabularisProcess": {
-      "title": "عملية Tabularis",
+      "title": "عملية ForgeDB",
       "cpu": "CPU",
       "ram": "RAM",
       "diskRead": "قراءة القرص/ث",
@@ -3781,12 +3781,12 @@
     "approve": "موافقة",
     "deny": "رفض",
     "notificationTitle": "مطلوب موافقة MCP",
-    "notificationBody": "افتح Tabularis لمراجعة موافقة MCP المعلّقة.",
+    "notificationBody": "افتح ForgeDB لمراجعة موافقة MCP المعلّقة.",
     "decisionFailed": "تعذّر إرسال القرار: {{error}}"
   },
   "discordCallout": {
     "title": "مجتمع Discord جديد كليًا!",
-    "body": "أطلقنا للتو مساحة مخصصة لمستخدمي Tabularis. احصل على المساعدة، وشارك النصائح، وساهم في رسم خارطة الطريق.",
+    "body": "أطلقنا للتو مساحة مخصصة لمستخدمي ForgeDB. احصل على المساعدة، وشارك النصائح، وساهم في رسم خارطة الطريق.",
     "cta": "انضم الآن",
     "dismiss": "تجاهل"
   },
@@ -3934,7 +3934,7 @@
   },
   "deepLink": {
     "installTitle": "تثبيت إضافة من المستودع",
-    "installSubtitle": "طلب مستودع Tabularium من Tabularis تثبيت إضافة.",
+    "installSubtitle": "طلب مستودع Tabularium من ForgeDB تثبيت إضافة.",
     "plugin": "الإضافة",
     "version": "الإصدار",
     "registry": "المستودع",
@@ -4078,7 +4078,7 @@
     },
     "keychain": {
       "summary": "سلسلة مفاتيح النظام غير متاحة",
-      "recovery": "تعذّر على Tabularis الوصول إلى مخزن بيانات الاعتماد في نظام التشغيل لحفظ كلمات المرور. على Linux، تأكد من تشغيل مزوِّد Secret Service (GNOME Keyring أو KWallet أو KeePassXC) وإلغاء قفله، أو أوقف خيار \"حفظ كلمات المرور في سلسلة المفاتيح\" لهذا الاتصال."
+      "recovery": "تعذّر على ForgeDB الوصول إلى مخزن بيانات الاعتماد في نظام التشغيل لحفظ كلمات المرور. على Linux، تأكد من تشغيل مزوِّد Secret Service (GNOME Keyring أو KWallet أو KeePassXC) وإلغاء قفله، أو أوقف خيار \"حفظ كلمات المرور في سلسلة المفاتيح\" لهذا الاتصال."
     }
   },
   "connectionTest": {
@@ -4121,7 +4121,7 @@
     "registryMismatch": "تنتمي هذه الحزمة إلى مستودع آخر. غيّر المستودع المُهيأ صراحةً قبل تحديثها.",
     "importedTheme": "سمة مستوردة",
     "manage": "إدارة السمات",
-    "importJSON": "استيراد JSON من Tabularis",
+    "importJSON": "استيراد JSON من ForgeDB",
     "importVSCode": "استيراد من VS Code",
     "edit": "تعديل السمة الشخصية",
     "localPackage": "حزمة محلية",
@@ -4177,7 +4177,7 @@
     "downloads": "التنزيلات: {{count}}",
     "downloadsUnavailable": "عدد التنزيلات غير متاح",
     "installedVersion": "المثبّت: {{version}}",
-    "minimumVersion": "يتطلب Tabularis {{version}} أو أحدث",
+    "minimumVersion": "يتطلب ForgeDB {{version}} أو أحدث",
     "incompatible": "هذا الإصدار غير متوافق أو لا يحتوي على أصل عام واحد بالضبط.",
     "packageWarning": "يؤثر هذا في كل متغيرات الحزمة. يُحتفظ بالاختيارات المحفوظة وتُستعاد عندما تصبح متاحة مجددًا.",
     "deleteWarning": "هل تريد حذف هذه السمة الشخصية؟ ستستخدم اختيارات التطبيق المحفوظة لها السمات الافتراضية.",
@@ -4185,7 +4185,7 @@
     "exportError": "فشل تصدير الحزمة؛ لا يزال تصدير JSON المستقل متاحًا.",
     "runtimeWarning": "أدخل أول إصدار فعلي يدعمها. رقم إصدار التطوير ليس دليلًا على التوافق مع العملاء القدامى.",
     "packageName": "المعرّف النصي للحزمة (أحرف صغيرة)",
-    "minimumRuntime": "الحد الأدنى لإصدار Tabularis",
+    "minimumRuntime": "الحد الأدنى لإصدار ForgeDB",
     "license": "نص الترخيص والإسناد",
     "rightsAcknowledged": "تحققت من حقوق إعادة التوزيع والإسناد.",
     "groups": {
@@ -4419,7 +4419,7 @@
   "appMenu": {
     "checkForUpdates": "التحقق من وجود تحديثات…",
     "settings": "الإعدادات…",
-    "website": "موقع Tabularis",
+    "website": "موقع ForgeDB",
     "reportIssue": "الإبلاغ عن مشكلة…",
     "discord": "مجتمع Discord",
     "newConnection": "اتصال جديد…",
@@ -4444,7 +4444,7 @@
     "terminateSession": "إنهاء الجلسة",
     "readOnlyNotice": "اتصال للقراءة فقط",
     "readOnlyBlocked": "محظور على اتصالات القراءة فقط",
-    "currentSessionWarning": "هذه هي جلسة Tabularis الخاصة. قد يؤدي إيقافها إلى قطع الاتصال الحالي.",
+    "currentSessionWarning": "هذه هي جلسة ForgeDB الخاصة. قد يؤدي إيقافها إلى قطع الاتصال الحالي.",
     "columns": {
       "id": "المعرّف",
       "user": "المستخدم",

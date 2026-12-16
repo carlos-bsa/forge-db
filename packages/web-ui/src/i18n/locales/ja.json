@@ -39,7 +39,7 @@
   },
   "serverFilePicker": {
     "title": "サーバーファイルを参照",
-    "subtitle": "Tabularis ホスト上のファイルまたはフォルダーを選択します",
+    "subtitle": "ForgeDB ホスト上のファイルまたはフォルダーを選択します",
     "roots": "設定済みルート",
     "empty": "このフォルダーは空です",
     "fileName": "ファイル名",
@@ -82,7 +82,7 @@
       "errorTooLarge": "プリセットを保存する容量が足りません。先にいくつか削除してください。",
       "errorNotFound": "このプリセットは存在しません",
       "errorLoading": "保存済みのプリセットを読み込み中です。しばらくしてからもう一度お試しください。",
-      "errorLoadFailed": "保存済みのプリセットを読み込めなかったため、変更できません。Tabularis を再起動してもう一度お試しください。",
+      "errorLoadFailed": "保存済みのプリセットを読み込めなかったため、変更できません。ForgeDB を再起動してもう一度お試しください。",
       "errorConflict": "別のウィンドウで変更されたため、プリセットを保存できませんでした。もう一度お試しください。",
       "errorSave": "プリセットを保存できませんでした: {{error}}"
     },
@@ -262,12 +262,12 @@
       "saveAs": "コピーとして保存…",
       "modified": {
         "title": "ファイルがディスク上で変更されました",
-        "message": "{{name}} は、開いたか最後に保存した後に Tabularis の外部で変更されました。何も書き込まれていません。自分のバージョンで上書きするか、コピーとして保存するか、ディスクのバージョンを再読み込みして編集を破棄してください。",
+        "message": "{{name}} は、開いたか最後に保存した後に ForgeDB の外部で変更されました。何も書き込まれていません。自分のバージョンで上書きするか、コピーとして保存するか、ディスクのバージョンを再読み込みして編集を破棄してください。",
         "overwrite": "ファイルを上書き"
       },
       "missing": {
         "title": "ディスク上にファイルがありません",
-        "message": "{{name}} は Tabularis の外部で削除または移動されました。編集内容はエディターに残っています。自分のバージョンでファイルを再作成するか、別の場所にコピーとして保存してください。",
+        "message": "{{name}} は ForgeDB の外部で削除または移動されました。編集内容はエディターに残っています。自分のバージョンでファイルを再作成するか、別の場所にコピーとして保存してください。",
         "overwrite": "ファイルを再作成"
       }
     }
@@ -543,7 +543,7 @@
     "historyInsightsSortAvgDuration": "平均実行時間",
     "historyInsightsSortCallCount": "実行回数",
     "historyInsightsRegressionsOnly": "パフォーマンス悪化のみ",
-    "historyInsightsClientObservedNote": "Tabularis で実行されたクエリのクライアント計測時間（期間内 {{executions}} 件、{{stored}}/{{maxStored}} 件保持）。",
+    "historyInsightsClientObservedNote": "ForgeDB で実行されたクエリのクライアント計測時間（期間内 {{executions}} 件、{{stored}}/{{maxStored}} 件保持）。",
     "historyInsightsMissingDurationsNote": "この期間内の {{count}} 件の実行には実行時間が記録されておらず、平均から除外されています。",
     "historyInsightsRetentionCapWarning": "履歴保持上限（{{maxStored}} 件）に達しているため、比較対象の前期間が一部切り捨てられている可能性があります。",
     "historyInsightsEmptyWindow": "選択した比較期間内に記録されたクエリ実行はありません。",
@@ -564,8 +564,8 @@
   },
   "mcp": {
     "title": "MCP サーバー連携",
-    "subtitle": "Tabularis を Claude Desktop、Cursor などに接続",
-    "description": "Model Context Protocol (MCP) を使うと、AI アシスタント (Claude など) がローカルツールに接続できます。Tabularis は MCP サーバーを公開しており、AI がデータベーススキーマを読み取り、クエリを安全に実行できるようにします。",
+    "subtitle": "ForgeDB を Claude Desktop、Cursor などに接続",
+    "description": "Model Context Protocol (MCP) を使うと、AI アシスタント (Claude など) がローカルツールに接続できます。ForgeDB は MCP サーバーを公開しており、AI がデータベーススキーマを読み取り、クエリを安全に実行できるようにします。",
     "checking": "設定を確認中...",
     "configPath": "設定ファイル",
     "notFound": "設定ファイルが見つかりません (手動で作成してください)",
@@ -599,7 +599,7 @@
       "allowListDesc": "他のすべての接続は読み取り専用のままです。ここでチェックされた接続のみ書き込みを実行できます。",
       "approvalTitle": "承認ゲート",
       "approvalMode": "承認が必要",
-      "approvalModeDesc": "書き込み（またはすべてのクエリ）を一時停止し、データベースに到達する前に Tabularis 内でユーザーに承認を求めます。",
+      "approvalModeDesc": "書き込み（またはすべてのクエリ）を一時停止し、データベースに到達する前に ForgeDB 内でユーザーに承認を求めます。",
       "modeOff": "オフ",
       "modeWritesOnly": "書き込みのみ",
       "modeAll": "すべてのクエリ",
@@ -608,7 +608,7 @@
       "preflightExplain": "プリフライト EXPLAIN",
       "preflightExplainDesc": "承認モーダルを表示する前にクエリに対して EXPLAIN を実行し、ユーザーに実行計画を表示します。",
       "approvalAlwaysOnTop": "承認ダイアログを最前面に表示",
-      "approvalAlwaysOnTopDesc": "読み取り以外の MCP アクションに承認が必要なとき、Tabularis を前面に出して一時的に他のウィンドウより上に表示します。",
+      "approvalAlwaysOnTopDesc": "読み取り以外の MCP アクションに承認が必要なとき、ForgeDB を前面に出して一時的に他のウィンドウより上に表示します。",
       "approvalNotifySound": "通知を送信して音を鳴らす",
       "approvalNotifySoundDesc": "新しい MCP 承認リクエストが届いたときに、ネイティブ通知を表示して短い通知音を再生します。"
     }
@@ -973,7 +973,7 @@
     "safetyConfirmationDelay": "安全確認を遅延",
     "safetyConfirmationDelayDesc": "破壊的なクエリと本番環境への書き込みでは、確認ボタンを5秒間無効にします。",
     "notifyLongQueries": "長時間のクエリ終了時に通知",
-    "notifyLongQueriesDesc": "Tabularisがバックグラウンドの間にクエリが終了すると、デスクトップ通知を送信します。",
+    "notifyLongQueriesDesc": "ForgeDBがバックグラウンドの間にクエリが終了すると、デスクトップ通知を送信します。",
     "notifyLongQueriesThreshold": "通知しきい値",
     "notifyLongQueriesThresholdDesc": "この時間以上実行されたクエリのみ通知します。",
     "formatter_title": "SQLフォーマッター",
@@ -1021,7 +1021,7 @@
     "projectStatus": "プロジェクトの状態",
     "roadmapDesc": "このプロジェクトは現在開発中 (WIP) です。主要機能は安定していますが、より大きな構想も進めています。",
     "support": "開発をサポート",
-    "supportDesc": "Tabularis を気に入っていただけたら、コードへの貢献、バグ報告、リポジトリへのスターなどでプロジェクトのサポートをご検討ください。",
+    "supportDesc": "ForgeDB を気に入っていただけたら、コードへの貢献、バグ報告、リポジトリへのスターなどでプロジェクトのサポートをご検討ください。",
     "followUs": "フォローする",
     "followUsDesc": "お気に入りのプラットフォームで最新情報を入手し、コミュニティとつながりましょう。",
     "version": "バージョン",
@@ -1178,9 +1178,9 @@
     "plugins": {
       "runtimeTitle": "プラグインランタイム",
       "callTimeout": "呼び出しタイムアウト",
-      "callTimeoutDesc": "Tabularis がプラグインからの単一リクエスト(クエリを含む)の応答を待つ最大時間です。0 で制限を無効にします。各プラグインは個別の設定でこの値を上書きできます。",
+      "callTimeoutDesc": "ForgeDB がプラグインからの単一リクエスト(クエリを含む)の応答を待つ最大時間です。0 で制限を無効にします。各プラグインは個別の設定でこの値を上書きできます。",
       "shutdownGrace": "シャットダウン猶予",
-      "shutdownGraceDesc": "プラグインを停止する前に、実行中のリクエストが完了するまで Tabularis が待つ時間です（最低 1 秒）。各プラグインは個別の設定でこの値を上書きできます。",
+      "shutdownGraceDesc": "プラグインを停止する前に、実行中のリクエストが完了するまで ForgeDB が待つ時間です（最低 1 秒）。各プラグインは個別の設定でこの値を上書きできます。",
       "title": "プラグイン",
       "overviewTitle": "プラグインセンター",
       "overviewDesc": "拡張機能のインストール、プラグインドライバの管理、実行時設定のコントロールを行います。",
@@ -1220,7 +1220,7 @@
       "manageThemes": "外観で管理",
       "searchNoResults": "検索に一致するプラグインがありません。",
       "version": "バージョン",
-      "requiresVersion": "Tabularis ≥ {{version}} が必要です",
+      "requiresVersion": "ForgeDB ≥ {{version}} が必要です",
       "installedPlugins": "インストール済みプラグイン",
       "installedDesc": "データベースドライバを有効化・無効化します。組み込みドライバは無効化できません。",
       "remove": "削除",
@@ -1229,7 +1229,7 @@
       "enabled": "有効",
       "disabled": "無効",
       "openFolder": "プラグインフォルダーを開く",
-      "legacyGoogleSheetsOAuthHint": "この Tabularis バージョンで Google ログインを再開するには、Google Sheets プラグインを更新してください。",
+      "legacyGoogleSheetsOAuthHint": "この ForgeDB バージョンで Google ログインを再開するには、Google Sheets プラグインを更新してください。",
       "closePluginOverlay": "Close plugin window",
       "saveFileTitle": "プラグインからファイルを保存",
       "saveFileMessage": "「{{plugin}}」が「{{fileName}}」({{size}})をダウンロードしようとしています。",
@@ -1247,7 +1247,7 @@
         "subtitle": "プラグインのアンインストール中にエラーが発生しました。詳細は下記を参照してください。"
       },
       "devRuntimeWarning": {
-        "title": "開発ビルド: プラグイン \"{{plugin}}\" は Tabularis のバージョンチェックをスキップしました"
+        "title": "開発ビルド: プラグイン \"{{plugin}}\" は ForgeDB のバージョンチェックをスキップしました"
       },
       "startError": {
         "title": "プラグインの起動に失敗",
@@ -1378,24 +1378,24 @@
       "changeFolder": "フォルダーを変更…",
       "openFolder": "フォルダーを開く",
       "resetToDefault": "デフォルトの場所を使用",
-      "concurrencyWarning": "Tabularis は起動時にこのフォルダーを読み込みます。同期中の 2 台のマシンなど、同じフォルダーで 2 つのインスタンスを同時に実行しないでください。",
+      "concurrencyWarning": "ForgeDB は起動時にこのフォルダーを読み込みます。同期中の 2 台のマシンなど、同じフォルダーで 2 つのインスタンスを同時に実行しないでください。",
       "newFolder": "新しいフォルダー",
       "modeExisting": "このフォルダーにあるデータをそのまま使用",
-      "modeExistingDesc": "このフォルダーには既に Tabularis のデータ(別のマシンから同期されたものなど)が含まれています。",
+      "modeExistingDesc": "このフォルダーには既に ForgeDB のデータ(別のマシンから同期されたものなど)が含まれています。",
       "modeCopy": "現在のデータをこのフォルダーにコピー",
       "modeCopyDesc": "フォルダー内の既存ファイルは保持されます。インストール済みプラグインはコピーされません。",
       "modeEmpty": "空のフォルダーから始める",
       "apply": "適用",
       "restartRequired": "再起動が必要です",
-      "restartRequiredDesc": "再起動後、Tabularis は {{path}} を使用します。",
+      "restartRequiredDesc": "再起動後、ForgeDB は {{path}} を使用します。",
       "restartNow": "今すぐ再起動",
-      "restartServer": "適用するには Tabularis サーバーを再起動してください。"
+      "restartServer": "適用するには ForgeDB サーバーを再起動してください。"
     },
     "backup": {
       "title": "バックアップ",
       "directory": "バックアップフォルダー",
       "directoryDesc": "フォルダーが選択されていません。",
-      "serverDirectoryDesc": "サーバー上のフォルダーパスです。バックアップは Tabularis ホストに保存され、手動実行時にはブラウザーにもコピーがダウンロードされます。",
+      "serverDirectoryDesc": "サーバー上のフォルダーパスです。バックアップは ForgeDB ホストに保存され、手動実行時にはブラウザーにもコピーがダウンロードされます。",
       "chooseDirectory": "フォルダーを選択",
       "password": "バックアップパスワード",
       "passwordDesc": "バックアップは常に暗号化されます。パスワードはシステムのキーチェーンに保存されます。",
@@ -1441,8 +1441,8 @@
       "connectionProfilesSection": "接続プロファイルのバックアップ",
       "connectionProfilesDesc": "暗号化された接続設定と認証情報を自動的にバックアップします。",
       "databaseContentSection": "データベース内容の定期バックアップ",
-      "databaseContentDesc": "Tabularis の実行中に、データベースの SQL ダンプを毎日エクスポートします。",
-      "dbBackupAppOpenNotice": "データベース内容の定期バックアップは Tabularis が開いている間に実行されます。（常駐するシステムサービスは次のマイルストーンで予定しています。）",
+      "databaseContentDesc": "ForgeDB の実行中に、データベースの SQL ダンプを毎日エクスポートします。",
+      "dbBackupAppOpenNotice": "データベース内容の定期バックアップは ForgeDB が開いている間に実行されます。（常駐するシステムサービスは次のマイルストーンで予定しています。）",
       "dbBackupEnable": "毎日のバックアップを有効にする",
       "dbBackupEnableDesc": "選択した接続のダンプを毎日自動で実行します。",
       "dbBackupConnection": "データベース接続",
@@ -1503,7 +1503,7 @@
       "core_other": "コアの更新が {{count}} 件あります",
       "plugins_one": "プラグインの更新が {{count}} 件あります",
       "plugins_other": "プラグインの更新が {{count}} 件あります",
-      "coreDetails": "Tabularis {{version}} が利用可能です。「情報」を開いてコアの更新を確認してください。",
+      "coreDetails": "ForgeDB {{version}} が利用可能です。「情報」を開いてコアの更新を確認してください。",
       "pluginDetails_one": "更新可能：{{plugins}}",
       "pluginDetails_other": "更新可能：{{plugins}}",
       "toastTitle": "プラグインの更新があります",
@@ -1527,9 +1527,9 @@
     "error": "アップデートエラー",
     "currentVersion": "現在のバージョン",
     "managedByPackageManager": "アップデートは {{source}} によって管理されています",
-    "managedByPackageManagerDesc": "Tabularis のアップデートにはパッケージマネージャを使用してください。",
+    "managedByPackageManagerDesc": "ForgeDB のアップデートにはパッケージマネージャを使用してください。",
     "serverManagedTitle": "サーバー管理のアップデート",
-    "serverManagedDesc": "ブラウザから Tabularis サーバーのバイナリを置き換えることはできません。サーバー管理者にアップグレードガイドの手順を依頼してください。",
+    "serverManagedDesc": "ブラウザから ForgeDB サーバーのバイナリを置き換えることはできません。サーバー管理者にアップグレードガイドの手順を依頼してください。",
     "serverVersion": "サーバーバージョン",
     "serverBuild": "サーバービルド",
     "openServerUpgradeGuide": "サーバーアップグレードガイドを開く"
@@ -1672,7 +1672,7 @@
     },
     "advanced": "詳細設定",
     "pipesAsConcat": "接続時に sql_mode PIPES_AS_CONCAT を設定",
-    "pipesAsConcatHint": "有効のままにしてください。Tabularis は受け付けないサーバー（Vitess/PlanetScale）では自動的にスキップします。",
+    "pipesAsConcatHint": "有効のままにしてください。ForgeDB は受け付けないサーバー（Vitess/PlanetScale）では自動的にスキップします。",
     "chooseContext": "コンテキストを選択...",
     "chooseK8s": "接続を選択...",
     "chooseNamespace": "ネームスペースを選択...",
@@ -2590,7 +2590,7 @@
           "noOptions": "選択肢を1つ以上追加してください",
           "required": "値が必要です",
           "emptyNeedsNull": "値を入力するか、NULL にチェックを入れてください",
-          "unknownType": "このバージョンの Tabularis では認識できないタイプです"
+          "unknownType": "このバージョンの ForgeDB では認識できないタイプです"
         },
         "errors": {
           "invalid": "パラメータ @{{name}} を送信できません: {{reason}}",
@@ -3086,8 +3086,8 @@
   },
   "community": {
     "title": "コミュニティに参加",
-    "subtitle": "Tabularis の成長をサポート",
-    "description": "Tabularis は無料のオープンソースプロジェクトです。便利だと感じたら、プロジェクトのサポートやコミュニティへの参加をご検討ください。",
+    "subtitle": "ForgeDB の成長をサポート",
+    "description": "ForgeDB は無料のオープンソースプロジェクトです。便利だと感じたら、プロジェクトのサポートやコミュニティへの参加をご検討ください。",
     "starTitle": "GitHub でスター",
     "starDesc": "スターはプロジェクトを他の人に見つけてもらう助けになります",
     "discordTitle": "Discord に参加",
@@ -3095,9 +3095,9 @@
     "dismiss": "あとで"
   },
   "whatsNew": {
-    "supportTitle": "こんにちは、Tabularisの生みの親、Andreaです",
+    "supportTitle": "こんにちは、ForgeDBの生みの親、Andreaです",
     "supportStarAction": "GitHubでスターを付ける",
-    "supportDescription": "GitHub で TabularisDB をスポンサーとして支援していただくと、新機能の開発と Tabularis のオープンソースとしての継続に役立ちます。",
+    "supportDescription": "GitHub で TabularisDB をスポンサーとして支援していただくと、新機能の開発と ForgeDB のオープンソースとしての継続に役立ちます。",
     "supportThanks": "このプロジェクトに参加してくださり、ありがとうございます！",
     "supportNeverShow": "今後表示しない",
     "supportHideError": "設定を保存できませんでした。もう一度お試しください。",
@@ -3236,7 +3236,7 @@
     "rows": "行数",
     "source": "エクスポート元",
     "exported": "エクスポート日時",
-    "tabularisVersion": "Tabularis のバージョン",
+    "tabularisVersion": "ForgeDB のバージョン",
     "structureSource": "構造の取得元",
     "structureSourceDriver": "ドライバー",
     "structureSourceGenerated": "列から生成",
@@ -3361,7 +3361,7 @@
       "processCount_other": "{{count}} 個のシステムプロセスが実行中"
     },
     "tabularisProcess": {
-      "title": "Tabularis プロセス",
+      "title": "ForgeDB プロセス",
       "cpu": "CPU",
       "ram": "RAM",
       "diskRead": "ディスク読み取り/秒",
@@ -3591,12 +3591,12 @@
     "approve": "承認",
     "deny": "拒否",
     "notificationTitle": "MCP の承認が必要です",
-    "notificationBody": "保留中の MCP 承認を確認するには Tabularis を開いてください。",
+    "notificationBody": "保留中の MCP 承認を確認するには ForgeDB を開いてください。",
     "decisionFailed": "判断を送信できませんでした: {{error}}"
   },
   "discordCallout": {
     "title": "Discord コミュニティが新登場！",
-    "body": "Tabularis ユーザー専用のコミュニティを立ち上げました。質問・情報交換・ロードマップへのフィードバックをお寄せください。",
+    "body": "ForgeDB ユーザー専用のコミュニティを立ち上げました。質問・情報交換・ロードマップへのフィードバックをお寄せください。",
     "cta": "今すぐ参加",
     "dismiss": "閉じる"
   },
@@ -3744,7 +3744,7 @@
   },
   "deepLink": {
     "installTitle": "レジストリからプラグインをインストール",
-    "installSubtitle": "Tabularium レジストリが Tabularis にプラグインのインストールを要求しました。",
+    "installSubtitle": "Tabularium レジストリが ForgeDB にプラグインのインストールを要求しました。",
     "plugin": "プラグイン",
     "version": "バージョン",
     "registry": "レジストリ",
@@ -3870,7 +3870,7 @@
     "registryMismatch": "このパッケージは別のレジストリのものです。更新する前に、設定済みのレジストリを明示的に変更してください。",
     "importedTheme": "インポートしたテーマ",
     "manage": "テーマを管理",
-    "importJSON": "Tabularis JSON をインポート",
+    "importJSON": "ForgeDB JSON をインポート",
     "importVSCode": "VS Code からインポート",
     "edit": "個人テーマを編集",
     "localPackage": "ローカルパッケージ",
@@ -3926,7 +3926,7 @@
     "downloads": "ダウンロード数: {{count}}",
     "downloadsUnavailable": "ダウンロード数を取得できません",
     "installedVersion": "インストール済み: {{version}}",
-    "minimumVersion": "Tabularis {{version}} 以降が必要",
+    "minimumVersion": "ForgeDB {{version}} 以降が必要",
     "incompatible": "互換性がないか、ユニバーサルアーカイブが一つだけではありません。",
     "packageWarning": "パッケージのすべてのバリアントに影響します。保存済みの選択は保持され、再び利用可能になると復元されます。",
     "deleteWarning": "個人テーマを削除しますか？保存済みのアプリ選択は既定のテーマになります。",
@@ -3934,7 +3934,7 @@
     "exportError": "パッケージのエクスポートに失敗しました。単独 JSON は引き続きエクスポートできます。",
     "runtimeWarning": "実際に初めて対応したリリースを入力してください。開発版の番号は旧クライアントとの互換性を保証しません。",
     "packageName": "パッケージ識別子（小文字）",
-    "minimumRuntime": "Tabularis の最小バージョン",
+    "minimumRuntime": "ForgeDB の最小バージョン",
     "license": "ライセンスと帰属表示",
     "rightsAcknowledged": "再配布権と帰属表示を確認しました。",
     "groups": {
@@ -4135,7 +4135,7 @@
   "appMenu": {
     "checkForUpdates": "アップデートを確認…",
     "settings": "設定…",
-    "website": "Tabularis ウェブサイト",
+    "website": "ForgeDB ウェブサイト",
     "reportIssue": "問題を報告…",
     "discord": "Discord コミュニティ",
     "newConnection": "新規接続…",
@@ -4203,7 +4203,7 @@
     "terminateSession": "終了",
     "readOnlyNotice": "読み取り専用接続",
     "readOnlyBlocked": "読み取り専用接続では実行できません",
-    "currentSessionWarning": "これは Tabularis 自身のセッションです。中断すると現在の接続に影響する可能性があります。",
+    "currentSessionWarning": "これは ForgeDB 自身のセッションです。中断すると現在の接続に影響する可能性があります。",
     "columns": {
       "id": "ID",
       "user": "ユーザー",

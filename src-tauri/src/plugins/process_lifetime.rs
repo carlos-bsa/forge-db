@@ -1,4 +1,4 @@
-//! Ties plugin processes to the lifetime of the Tabularis process that
+//! Ties plugin processes to the lifetime of the ForgeDB process that
 //! started them (issue #1280).
 //!
 //! The host stops its plugins on a clean shutdown, and a plugin is expected
@@ -25,7 +25,7 @@ pub(crate) fn bind_to_host(child: &tokio::process::Child) {
         };
         if let Err(error) = windows::assign_to_host_job(handle) {
             log::warn!(
-                "Plugin process {:?} will not be stopped if Tabularis is killed: {error}",
+                "Plugin process {:?} will not be stopped if ForgeDB is killed: {error}",
                 child.id()
             );
         }
@@ -101,7 +101,7 @@ pub(crate) mod windows {
         let job = host_job()?;
         // SAFETY: `process` is a live process handle owned by the caller's
         // `Child`. Windows 8 and later allow nested jobs, so this also works
-        // when an MCP client already runs Tabularis inside a job of its own.
+        // when an MCP client already runs ForgeDB inside a job of its own.
         let ok = unsafe { AssignProcessToJobObject(job.handle(), process) };
         if ok == 0 {
             return Err(format!(

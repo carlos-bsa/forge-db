@@ -39,7 +39,7 @@
   },
   "serverFilePicker": {
     "title": "浏览服务器文件",
-    "subtitle": "在 Tabularis 主机上选择文件或文件夹",
+    "subtitle": "在 ForgeDB 主机上选择文件或文件夹",
     "roots": "已配置的根目录",
     "empty": "此文件夹为空",
     "fileName": "文件名",
@@ -82,7 +82,7 @@
       "errorTooLarge": "空间不足，无法保存更多预设。请先删除一些。",
       "errorNotFound": "此预设已不存在",
       "errorLoading": "已保存的预设仍在加载中，请稍后再试。",
-      "errorLoadFailed": "无法加载已保存的预设，因此无法更改。请重新启动 Tabularis 后再试。",
+      "errorLoadFailed": "无法加载已保存的预设，因此无法更改。请重新启动 ForgeDB 后再试。",
       "errorConflict": "该预设已在其他窗口中更改，因此无法保存。请重试。",
       "errorSave": "无法保存预设：{{error}}"
     },
@@ -262,12 +262,12 @@
       "saveAs": "另存为副本…",
       "modified": {
         "title": "文件在磁盘上已更改",
-        "message": "自你打开或上次保存以来，{{name}} 已在 Tabularis 之外被修改。未写入任何内容。你可以用自己的版本覆盖文件、另存为副本，或重新加载磁盘版本并放弃你的编辑。",
+        "message": "自你打开或上次保存以来，{{name}} 已在 ForgeDB 之外被修改。未写入任何内容。你可以用自己的版本覆盖文件、另存为副本，或重新加载磁盘版本并放弃你的编辑。",
         "overwrite": "覆盖文件"
       },
       "missing": {
         "title": "磁盘上找不到文件",
-        "message": "{{name}} 已在 Tabularis 之外被删除或移动。你的编辑仍保留在编辑器中。你可以用自己的版本重新创建文件，或另存为副本到其他位置。",
+        "message": "{{name}} 已在 ForgeDB 之外被删除或移动。你的编辑仍保留在编辑器中。你可以用自己的版本重新创建文件，或另存为副本到其他位置。",
         "overwrite": "重新创建文件"
       }
     }
@@ -285,7 +285,7 @@
     "historyInsightsSortAvgDuration": "平均耗时",
     "historyInsightsSortCallCount": "执行次数",
     "historyInsightsRegressionsOnly": "仅显示性能下降",
-    "historyInsightsClientObservedNote": "在 Tabularis 中执行查询时由客户端测得的耗时（时间范围内 {{executions}} 次，已保留 {{stored}}/{{maxStored}} 次）。",
+    "historyInsightsClientObservedNote": "在 ForgeDB 中执行查询时由客户端测得的耗时（时间范围内 {{executions}} 次，已保留 {{stored}}/{{maxStored}} 次）。",
     "historyInsightsMissingDurationsNote": "此时间范围内有 {{count}} 次执行未记录耗时，计算平均耗时时不包含这些执行。",
     "historyInsightsRetentionCapWarning": "已达到历史记录保留上限（{{maxStored}}）；之前的比较时间范围可能被部分截断。",
     "historyInsightsEmptyWindow": "所选比较时间范围内没有执行记录。",
@@ -551,8 +551,8 @@
   },
   "mcp": {
     "title": "MCP 服务器集成",
-    "subtitle": "将 Tabularis 连接到 Claude Desktop、Cursor 等",
-    "description": "模型上下文协议 (MCP) 允许 AI 助手（如 Claude）连接到您的本地工具。Tabularis 暴露了一个 MCP 服务器，让 AI 可以安全地读取数据库模式并执行查询。",
+    "subtitle": "将 ForgeDB 连接到 Claude Desktop、Cursor 等",
+    "description": "模型上下文协议 (MCP) 允许 AI 助手（如 Claude）连接到您的本地工具。ForgeDB 暴露了一个 MCP 服务器，让 AI 可以安全地读取数据库模式并执行查询。",
     "checking": "检查配置中...",
     "configPath": "配置文件",
     "notFound": "未找到配置文件（请手动创建）",
@@ -586,7 +586,7 @@
       "allowListDesc": "其余连接保持只读。仅勾选的连接可以执行写入。",
       "approvalTitle": "审批门",
       "approvalMode": "需要审批",
-      "approvalModeDesc": "在执行前暂停写入(或所有查询)并要求用户在 Tabularis 中批准。",
+      "approvalModeDesc": "在执行前暂停写入(或所有查询)并要求用户在 ForgeDB 中批准。",
       "modeOff": "关闭",
       "modeWritesOnly": "仅写入",
       "modeAll": "所有查询",
@@ -595,7 +595,7 @@
       "preflightExplain": "预先 EXPLAIN",
       "preflightExplainDesc": "在显示审批模态之前运行 EXPLAIN,以便用户查看执行计划。",
       "approvalAlwaysOnTop": "将审批对话框置于最前",
-      "approvalAlwaysOnTopDesc": "当非只读的 MCP 操作需要审批时，将 Tabularis 拉到前台，并临时保持在其他窗口之上。",
+      "approvalAlwaysOnTopDesc": "当非只读的 MCP 操作需要审批时，将 ForgeDB 拉到前台，并临时保持在其他窗口之上。",
       "approvalNotifySound": "发送通知并播放提示音",
       "approvalNotifySoundDesc": "当新的 MCP 审批请求到达时，显示原生系统通知并播放短促提示音。"
     }
@@ -971,7 +971,7 @@
     "projectStatus": "项目状态",
     "roadmapDesc": "此项目是正在进行的工作 (WIP)。核心功能已稳定，但我们有更大的计划。",
     "support": "支持开发",
-    "supportDesc": "如果您喜欢 Tabularis 并希望看到更多功能，请考虑通过贡献代码、报告错误或 Star 项目来支持该项目。",
+    "supportDesc": "如果您喜欢 ForgeDB 并希望看到更多功能，请考虑通过贡献代码、报告错误或 Star 项目来支持该项目。",
     "followUs": "关注我们",
     "followUsDesc": "在您喜爱的平台上获取最新动态并与社区交流。",
     "version": "版本",
@@ -1122,9 +1122,9 @@
     "plugins": {
       "runtimeTitle": "插件运行时",
       "callTimeout": "调用超时",
-      "callTimeoutDesc": "Tabularis 等待插件响应单个请求(包括查询)的最长时间。设为 0 可取消限制。每个插件都可以在自己的设置中覆盖此值。",
+      "callTimeoutDesc": "ForgeDB 等待插件响应单个请求(包括查询)的最长时间。设为 0 可取消限制。每个插件都可以在自己的设置中覆盖此值。",
       "shutdownGrace": "关闭宽限期",
-      "shutdownGraceDesc": "Tabularis 在停止插件前等待进行中的请求完成的时间（至少 1 秒）。每个插件都可以在自己的设置中覆盖此值。",
+      "shutdownGraceDesc": "ForgeDB 在停止插件前等待进行中的请求完成的时间（至少 1 秒）。每个插件都可以在自己的设置中覆盖此值。",
       "title": "插件",
       "overviewTitle": "插件中心",
       "overviewDesc": "安装扩展、管理插件驱动，并控制运行时设置。",
@@ -1164,7 +1164,7 @@
       "manageThemes": "在外观中管理",
       "searchNoResults": "没有匹配的插件。",
       "version": "版本",
-      "requiresVersion": "需要 Tabularis ≥ {{version}}",
+      "requiresVersion": "需要 ForgeDB ≥ {{version}}",
       "installedPlugins": "已安装插件",
       "installedDesc": "启用或禁用数据库驱动程序。内置驱动程序无法禁用。",
       "remove": "移除",
@@ -1173,7 +1173,7 @@
       "enabled": "已启用",
       "disabled": "已禁用",
       "openFolder": "打开插件文件夹",
-      "legacyGoogleSheetsOAuthHint": "请更新 Google Sheets 插件，以在此 Tabularis 版本中恢复 Google 登录。",
+      "legacyGoogleSheetsOAuthHint": "请更新 Google Sheets 插件，以在此 ForgeDB 版本中恢复 Google 登录。",
       "closePluginOverlay": "Close plugin window",
       "saveFileTitle": "从插件保存文件",
       "saveFileMessage": "“{{plugin}}”想要下载“{{fileName}}”({{size}})。",
@@ -1191,7 +1191,7 @@
         "subtitle": "卸载插件时发生错误。请参阅下面的详细信息。"
       },
       "devRuntimeWarning": {
-        "title": "开发版本：插件 \"{{plugin}}\" 跳过了 Tabularis 版本检查"
+        "title": "开发版本：插件 \"{{plugin}}\" 跳过了 ForgeDB 版本检查"
       },
       "startError": {
         "title": "插件启动失败",
@@ -1321,24 +1321,24 @@
       "changeFolder": "更改文件夹…",
       "openFolder": "打开文件夹",
       "resetToDefault": "使用默认位置",
-      "concurrencyWarning": "Tabularis 在启动时读取此文件夹。请避免同时在同一文件夹上运行两个实例,例如在两台电脑上同步期间。",
+      "concurrencyWarning": "ForgeDB 在启动时读取此文件夹。请避免同时在同一文件夹上运行两个实例,例如在两台电脑上同步期间。",
       "newFolder": "新文件夹",
       "modeExisting": "使用此文件夹中已有的数据",
-      "modeExistingDesc": "此文件夹已包含 Tabularis 数据,例如从另一台电脑同步而来。",
+      "modeExistingDesc": "此文件夹已包含 ForgeDB 数据,例如从另一台电脑同步而来。",
       "modeCopy": "将我当前的数据复制到此文件夹",
       "modeCopyDesc": "文件夹中已有的文件会被保留。已安装的插件不会被复制。",
       "modeEmpty": "从空文件夹开始",
       "apply": "应用",
       "restartRequired": "需要重启",
-      "restartRequiredDesc": "重启后 Tabularis 将使用 {{path}}。",
+      "restartRequiredDesc": "重启后 ForgeDB 将使用 {{path}}。",
       "restartNow": "立即重启",
-      "restartServer": "重启 Tabularis 服务器以应用更改。"
+      "restartServer": "重启 ForgeDB 服务器以应用更改。"
     },
     "backup": {
       "title": "备份",
       "directory": "备份文件夹",
       "directoryDesc": "尚未选择文件夹。",
-      "serverDirectoryDesc": "服务器文件夹路径。备份会写入 Tabularis 主机；手动执行时还会在浏览器中下载一份副本。",
+      "serverDirectoryDesc": "服务器文件夹路径。备份会写入 ForgeDB 主机；手动执行时还会在浏览器中下载一份副本。",
       "chooseDirectory": "选择文件夹",
       "password": "备份密码",
       "passwordDesc": "备份始终加密。密码保存在系统钥匙串中。",
@@ -1384,8 +1384,8 @@
       "connectionProfilesSection": "连接配置备份",
       "connectionProfilesDesc": "自动备份加密的连接配置和凭据。",
       "databaseContentSection": "数据库内容定时备份",
-      "databaseContentDesc": "在 Tabularis 运行期间每天导出数据库的 SQL 转储。",
-      "dbBackupAppOpenNotice": "数据库内容定时备份仅在 Tabularis 打开时运行。（受监管的系统服务计划在下一个里程碑提供。）",
+      "databaseContentDesc": "在 ForgeDB 运行期间每天导出数据库的 SQL 转储。",
+      "dbBackupAppOpenNotice": "数据库内容定时备份仅在 ForgeDB 打开时运行。（受监管的系统服务计划在下一个里程碑提供。）",
       "dbBackupEnable": "启用每日备份",
       "dbBackupEnableDesc": "每天自动为所选连接执行一次转储。",
       "dbBackupConnection": "数据库连接",
@@ -1442,7 +1442,7 @@
     "safetyConfirmationDelay": "延迟安全确认",
     "safetyConfirmationDelayDesc": "对于破坏性查询和生产环境写入，将确认按钮禁用五秒。",
     "notifyLongQueries": "长查询完成时通知",
-    "notifyLongQueriesDesc": "当 Tabularis 处于后台时，查询完成后发送桌面通知。",
+    "notifyLongQueriesDesc": "当 ForgeDB 处于后台时，查询完成后发送桌面通知。",
     "notifyLongQueriesThreshold": "通知阈值",
     "notifyLongQueriesThresholdDesc": "仅通知运行时间不短于此值的查询。"
   },
@@ -1465,7 +1465,7 @@
       "core_other": "有 {{count}} 个核心更新可用",
       "plugins_one": "有 {{count}} 个插件更新可用",
       "plugins_other": "有 {{count}} 个插件更新可用",
-      "coreDetails": "Tabularis {{version}} 已发布。打开“关于”以查看核心更新。",
+      "coreDetails": "ForgeDB {{version}} 已发布。打开“关于”以查看核心更新。",
       "pluginDetails_one": "以下插件有更新：{{plugins}}",
       "pluginDetails_other": "以下插件有更新：{{plugins}}",
       "toastTitle": "插件更新可用",
@@ -1489,9 +1489,9 @@
     "error": "更新错误",
     "currentVersion": "当前版本",
     "managedByPackageManager": "更新由 {{source}} 管理",
-    "managedByPackageManagerDesc": "使用您的包管理器更新 Tabularis。",
+    "managedByPackageManagerDesc": "使用您的包管理器更新 ForgeDB。",
     "serverManagedTitle": "服务器管理的更新",
-    "serverManagedDesc": "浏览器无法替换 Tabularis 服务器二进制文件。请让服务器管理员按照升级指南操作。",
+    "serverManagedDesc": "浏览器无法替换 ForgeDB 服务器二进制文件。请让服务器管理员按照升级指南操作。",
     "serverVersion": "服务器版本",
     "serverBuild": "服务器构建",
     "openServerUpgradeGuide": "打开服务器升级指南"
@@ -1634,7 +1634,7 @@
     },
     "advanced": "高级",
     "pipesAsConcat": "连接时设置 PIPES_AS_CONCAT sql_mode",
-    "pipesAsConcatHint": "保持启用 — Tabularis 会在拒绝它的服务器（Vitess/PlanetScale）上自动跳过。",
+    "pipesAsConcatHint": "保持启用 — ForgeDB 会在拒绝它的服务器（Vitess/PlanetScale）上自动跳过。",
     "chooseContext": "选择上下文...",
     "chooseK8s": "选择连接...",
     "chooseNamespace": "选择命名空间...",
@@ -2552,7 +2552,7 @@
           "noOptions": "请至少添加一个选项",
           "required": "必须提供值",
           "emptyNeedsNull": "请输入值或勾选 NULL",
-          "unknownType": "此版本的 Tabularis 无法识别该类型"
+          "unknownType": "此版本的 ForgeDB 无法识别该类型"
         },
         "errors": {
           "invalid": "无法发送参数 @{{name}}：{{reason}}",
@@ -2990,8 +2990,8 @@
   },
   "community": {
     "title": "加入社区",
-    "subtitle": "帮助 Tabularis 成长",
-    "description": "Tabularis 是一个免费的开源项目。如果您觉得有用，请考虑支持该项目并与社区联系。",
+    "subtitle": "帮助 ForgeDB 成长",
+    "description": "ForgeDB 是一个免费的开源项目。如果您觉得有用，请考虑支持该项目并与社区联系。",
     "starTitle": "在 GitHub 上 Star",
     "starDesc": "一个 Star 可以帮助其他人发现这个项目",
     "discordTitle": "加入 Discord",
@@ -2999,9 +2999,9 @@
     "dismiss": "稍后再说"
   },
   "whatsNew": {
-    "supportTitle": "你好，我是 Andrea，Tabularis 的创造者",
+    "supportTitle": "你好，我是 Andrea，ForgeDB 的创造者",
     "supportStarAction": "在 GitHub 上点亮星标",
-    "supportDescription": "在 GitHub 上赞助 TabularisDB，可以为新功能的开发提供资金，帮助 Tabularis 保持开源。",
+    "supportDescription": "在 GitHub 上赞助 TabularisDB，可以为新功能的开发提供资金，帮助 ForgeDB 保持开源。",
     "supportThanks": "感谢您成为这个项目的一部分！",
     "supportNeverShow": "永不再显示",
     "supportHideError": "无法保存您的偏好设置，请重试。",
@@ -3071,7 +3071,7 @@
       "sourceTableNotFound": "未找到源表。",
       "targetTableNotFound": "目标表不存在。传输不会创建表。",
       "sourceEqualsTarget": "源和目标是同一张表。",
-      "targetIdentityUnverified": "Tabularis 无法确认源连接和目标连接指向不同的数据库，因此已阻止此传输，以免将表写入自身。",
+      "targetIdentityUnverified": "ForgeDB 无法确认源连接和目标连接指向不同的数据库，因此已阻止此传输，以免将表写入自身。",
       "unknownSourceColumn": "未知的源列",
       "unknownTargetColumn": "未知的目标列",
       "noTargetColumn": "没有匹配的目标列；请映射或明确跳过",
@@ -3140,7 +3140,7 @@
     "rows": "行数",
     "source": "导出自",
     "exported": "导出时间",
-    "tabularisVersion": "Tabularis 版本",
+    "tabularisVersion": "ForgeDB 版本",
     "structureSource": "结构来源",
     "structureSourceDriver": "驱动",
     "structureSourceGenerated": "根据列生成",
@@ -3282,7 +3282,7 @@
       "processCount_other": "{{count}} 个系统进程正在运行"
     },
     "tabularisProcess": {
-      "title": "Tabularis 进程",
+      "title": "ForgeDB 进程",
       "cpu": "CPU",
       "ram": "内存",
       "diskRead": "磁盘读取/s",
@@ -3508,12 +3508,12 @@
     "approve": "批准",
     "deny": "拒绝",
     "notificationTitle": "需要 MCP 审批",
-    "notificationBody": "请打开 Tabularis 以查看待处理的 MCP 审批。",
+    "notificationBody": "请打开 ForgeDB 以查看待处理的 MCP 审批。",
     "decisionFailed": "无法提交决定：{{error}}"
   },
   "discordCallout": {
     "title": "全新的 Discord 社区！",
-    "body": "我们为 Tabularis 用户开设了专属社区：获取帮助、分享技巧、共建路线图。",
+    "body": "我们为 ForgeDB 用户开设了专属社区：获取帮助、分享技巧、共建路线图。",
     "cta": "立即加入",
     "dismiss": "关闭"
   },
@@ -3661,7 +3661,7 @@
   },
   "deepLink": {
     "installTitle": "从注册表安装插件",
-    "installSubtitle": "Tabularium 注册表请求 Tabularis 安装一个插件。",
+    "installSubtitle": "Tabularium 注册表请求 ForgeDB 安装一个插件。",
     "plugin": "插件",
     "version": "版本",
     "registry": "注册表",
@@ -3744,7 +3744,7 @@
     },
     "keychain": {
       "summary": "系统钥匙串不可用",
-      "recovery": "Tabularis 无法访问系统凭据存储来保存密码。在 Linux 上，请确认 Secret Service 提供程序（GNOME Keyring、KWallet、KeePassXC）正在运行且已解锁，或为此连接关闭“在密钥链中保存密码”。"
+      "recovery": "ForgeDB 无法访问系统凭据存储来保存密码。在 Linux 上，请确认 Secret Service 提供程序（GNOME Keyring、KWallet、KeePassXC）正在运行且已解锁，或为此连接关闭“在密钥链中保存密码”。"
     }
   },
   "connectionTest": {
@@ -3787,7 +3787,7 @@
     "registryMismatch": "此软件包来自其他注册表。更新前，请明确更改已配置的注册表。",
     "importedTheme": "导入的主题",
     "manage": "管理主题",
-    "importJSON": "导入 Tabularis JSON",
+    "importJSON": "导入 ForgeDB JSON",
     "importVSCode": "从 VS Code 导入",
     "edit": "编辑个人主题",
     "localPackage": "本地主题包",
@@ -3843,7 +3843,7 @@
     "downloads": "下载次数：{{count}}",
     "downloadsUnavailable": "下载次数不可用",
     "installedVersion": "已安装：{{version}}",
-    "minimumVersion": "需要 Tabularis {{version}} 或更新版本",
+    "minimumVersion": "需要 ForgeDB {{version}} 或更新版本",
     "incompatible": "此版本不兼容，或未提供唯一的通用资源包。",
     "packageWarning": "此操作影响包内所有变体。已保存的选择会保留，并在再次可用时恢复。",
     "deleteWarning": "删除此个人主题？其已保存的应用选择将使用默认主题。",
@@ -3851,7 +3851,7 @@
     "exportError": "主题包导出失败；仍可导出独立 JSON。",
     "runtimeWarning": "请输入实际首次支持的版本。开发版本号不能证明旧客户端兼容性。",
     "packageName": "主题包标识（小写）",
-    "minimumRuntime": "最低 Tabularis 版本",
+    "minimumRuntime": "最低 ForgeDB 版本",
     "license": "许可证及署名文本",
     "rightsAcknowledged": "我已核实再分发权和署名。",
     "groups": {
@@ -4052,7 +4052,7 @@
   "appMenu": {
     "checkForUpdates": "检查更新…",
     "settings": "设置…",
-    "website": "Tabularis 官网",
+    "website": "ForgeDB 官网",
     "reportIssue": "报告问题…",
     "discord": "Discord 社区",
     "newConnection": "新建连接…",
@@ -4120,7 +4120,7 @@
     "terminateSession": "终止",
     "readOnlyNotice": "只读连接",
     "readOnlyBlocked": "只读连接上已禁用",
-    "currentSessionWarning": "这是 Tabularis 自身的会话。中断它可能会影响当前连接。",
+    "currentSessionWarning": "这是 ForgeDB 自身的会话。中断它可能会影响当前连接。",
     "columns": {
       "id": "ID",
       "user": "用户",

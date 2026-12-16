@@ -186,7 +186,7 @@ describe('AiTab proxy configuration', () => {
             name: 'Google Gemini',
             description: 'Native Gemini API',
             kind: 'ai-assistant',
-            author: 'Tabularis',
+            author: 'ForgeDB',
             homepage: '',
             latest_version: '1.0.1',
             installed_version: null,

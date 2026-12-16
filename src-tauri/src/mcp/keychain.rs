@@ -60,7 +60,7 @@ pub(super) fn read_stored_secret(
 pub(super) fn keychain_read_error(secret: StoredSecret, owner: &str, error: &str) -> JsonRpcError {
     let mut message = format!(
         "Could not read the {} of {} from the OS keychain: {}. The desktop app may still be able \
-to read it: whether the lookup works can depend on how the MCP client started Tabularis, and it can be intermittent.",
+to read it: whether the lookup works can depend on how the MCP client started ForgeDB, and it can be intermittent.",
         secret.label(),
         owner,
         error.trim_end_matches('.'),

@@ -39,7 +39,7 @@
     },
     "serverFilePicker": {
         "title": "瀏覽伺服器檔案",
-        "subtitle": "在 Tabularis 主機上選擇檔案或資料夾",
+        "subtitle": "在 ForgeDB 主機上選擇檔案或資料夾",
         "roots": "已設定的根目錄",
         "empty": "此資料夾為空",
         "fileName": "檔名",
@@ -82,7 +82,7 @@
             "errorTooLarge": "空間不足，無法儲存更多預設。請先刪除一些。",
             "errorNotFound": "此預設已不存在",
             "errorLoading": "已儲存的預設仍在載入中，請稍後再試。",
-            "errorLoadFailed": "無法載入已儲存的預設，因此無法變更。請重新啟動 Tabularis 後再試一次。",
+            "errorLoadFailed": "無法載入已儲存的預設，因此無法變更。請重新啟動 ForgeDB 後再試一次。",
             "errorConflict": "此預設已在其他視窗中變更，因此無法儲存。請再試一次。",
             "errorSave": "無法儲存預設：{{error}}"
         },
@@ -262,12 +262,12 @@
             "saveAs": "另存為副本…",
             "modified": {
                 "title": "檔案在磁碟上已變更",
-                "message": "自你開啟或上次儲存以來，{{name}} 已在 Tabularis 之外被修改。未寫入任何內容。你可以用自己的版本覆寫檔案、另存為副本，或重新載入磁碟版本並捨棄你的編輯。",
+                "message": "自你開啟或上次儲存以來，{{name}} 已在 ForgeDB 之外被修改。未寫入任何內容。你可以用自己的版本覆寫檔案、另存為副本，或重新載入磁碟版本並捨棄你的編輯。",
                 "overwrite": "覆寫檔案"
             },
             "missing": {
                 "title": "磁碟上找不到檔案",
-                "message": "{{name}} 已在 Tabularis 之外被刪除或移動。你的編輯仍保留在編輯器中。你可以用自己的版本重新建立檔案，或另存為副本到其他位置。",
+                "message": "{{name}} 已在 ForgeDB 之外被刪除或移動。你的編輯仍保留在編輯器中。你可以用自己的版本重新建立檔案，或另存為副本到其他位置。",
                 "overwrite": "重新建立檔案"
             }
         }
@@ -489,7 +489,7 @@
         "historyInsightsSortAvgDuration": "平均耗時",
         "historyInsightsSortCallCount": "呼叫次數",
         "historyInsightsRegressionsOnly": "僅看退化",
-        "historyInsightsClientObservedNote": "Tabularis 用戶端觀測到的查詢執行耗時（視窗內 {{executions}} 次，已保留 {{stored}}/{{maxStored}} 筆）。",
+        "historyInsightsClientObservedNote": "ForgeDB 用戶端觀測到的查詢執行耗時（視窗內 {{executions}} 次，已保留 {{stored}}/{{maxStored}} 筆）。",
         "historyInsightsMissingDurationsNote": "目前視窗內有 {{count}} 次執行缺少耗時記錄，已從平均值計算中排除。",
         "historyInsightsRetentionCapWarning": "已達歷史保留上限（{{maxStored}} 筆），上一個對比視窗可能不完整。",
         "historyInsightsEmptyWindow": "所選對比視窗內沒有記錄到查詢執行。",
@@ -564,8 +564,8 @@
     },
     "mcp": {
         "title": "MCP 伺服器整合",
-        "subtitle": "將 Tabularis 連線到 Claude Desktop、Cursor 等",
-        "description": "模型上下文協定（MCP）讓 AI 助理（例如 Claude）連線到您的本機工具。Tabularis 提供一個 MCP 伺服器，讓 AI 能安全地讀取資料庫結構描述並執行查詢。",
+        "subtitle": "將 ForgeDB 連線到 Claude Desktop、Cursor 等",
+        "description": "模型上下文協定（MCP）讓 AI 助理（例如 Claude）連線到您的本機工具。ForgeDB 提供一個 MCP 伺服器，讓 AI 能安全地讀取資料庫結構描述並執行查詢。",
         "checking": "檢查設定中...",
         "configPath": "設定檔",
         "notFound": "找不到設定檔（請手動建立）",
@@ -599,7 +599,7 @@
             "allowListDesc": "其餘連線保持唯讀。僅勾選的連線可以執行寫入。",
             "approvalTitle": "核准門",
             "approvalMode": "需要核准",
-            "approvalModeDesc": "在執行前暫停寫入(或所有查詢)並要求使用者在 Tabularis 中批准。",
+            "approvalModeDesc": "在執行前暫停寫入(或所有查詢)並要求使用者在 ForgeDB 中批准。",
             "modeOff": "關閉",
             "modeWritesOnly": "僅寫入",
             "modeAll": "所有查詢",
@@ -608,7 +608,7 @@
             "preflightExplain": "預先 EXPLAIN",
             "preflightExplainDesc": "在顯示核准模態之前執行 EXPLAIN,以便使用者檢視執行計畫。",
             "approvalAlwaysOnTop": "將核准對話方塊置於最前",
-            "approvalAlwaysOnTopDesc": "當非唯讀的 MCP 操作需要核准時，將 Tabularis 拉到前臺，並臨時保持在其他視窗之上。",
+            "approvalAlwaysOnTopDesc": "當非唯讀的 MCP 操作需要核准時，將 ForgeDB 拉到前臺，並臨時保持在其他視窗之上。",
             "approvalNotifySound": "傳送通知並播放提示音",
             "approvalNotifySoundDesc": "當新的 MCP 核准請求到達時，顯示原生系統通知並播放短促提示音。"
         }
@@ -992,7 +992,7 @@
         "safetyConfirmationDelay": "延遲安全確認",
         "safetyConfirmationDelayDesc": "對於破壞性查詢和生產環境寫入，將確認按鈕停用五秒。",
         "notifyLongQueries": "長查詢完成時通知",
-        "notifyLongQueriesDesc": "當 Tabularis 處於後臺時，查詢完成後傳送桌面通知。",
+        "notifyLongQueriesDesc": "當 ForgeDB 處於後臺時，查詢完成後傳送桌面通知。",
         "notifyLongQueriesThreshold": "通知閾值",
         "notifyLongQueriesThresholdDesc": "僅通知執行時間不短於此值的查詢。",
         "formatter_title": "SQL 格式化",
@@ -1040,14 +1040,14 @@
         "projectStatus": "專案狀態",
         "roadmapDesc": "此專案是正在進行的工作 (WIP)。核心功能已穩定，但我們有更大的計畫。",
         "support": "支援開發",
-        "supportDesc": "如果您喜歡 Tabularis 並希望看到更多功能，請考慮通過貢獻程式碼、報告錯誤或 Star 專案來支援該專案。",
+        "supportDesc": "如果您喜歡 ForgeDB 並希望看到更多功能，請考慮通過貢獻程式碼、報告錯誤或 Star 專案來支援該專案。",
         "followUs": "關注我們",
         "followUsDesc": "在您喜愛的平臺上取得最新動態並與社群交流。",
         "version": "版本",
         "starOnGithub": "在 GitHub 上 Star",
         "ai": {
             "chatgpt": {
-                "description": "連結符合資格的 ChatGPT Plus 或 Pro 帳戶，即可使用您的方案來使用 Tabularis AI 功能，不需要 API 金鑰。",
+                "description": "連結符合資格的 ChatGPT Plus 或 Pro 帳戶，即可使用您的方案來使用 ForgeDB AI 功能，不需要 API 金鑰。",
                 "account": "ChatGPT 帳戶",
                 "continue": "使用 ChatGPT 繼續",
                 "addAccount": "新增帳戶",
@@ -1065,7 +1065,7 @@
             "description": "設定 AI 提供者以啟用自然語言到 SQL 產生。金鑰安全儲存在您的系統鑰匙圈中。",
             "enable": "啟用 AI 功能",
             "enableDesc": "在編輯器中顯示 AI 輔助和解釋按鈕",
-            "providerHelp": "選擇 Tabularis 連線至 AI 的方式。",
+            "providerHelp": "選擇 ForgeDB 連線至 AI 的方式。",
             "planAccess": "ChatGPT 方案",
             "keyAccess": "API 金鑰",
             "localAccess": "本機模型",
@@ -1223,9 +1223,9 @@
         "plugins": {
             "runtimeTitle": "外掛執行時",
             "callTimeout": "呼叫超時",
-            "callTimeoutDesc": "Tabularis 等待外掛響應單個請求(包括查詢)的最長時間。設為 0 可取消限制。每個外掛都可以在自己的設定中覆蓋此值。",
+            "callTimeoutDesc": "ForgeDB 等待外掛響應單個請求(包括查詢)的最長時間。設為 0 可取消限制。每個外掛都可以在自己的設定中覆蓋此值。",
             "shutdownGrace": "關閉寬限期",
-            "shutdownGraceDesc": "Tabularis 在停止外掛前等待進行中的請求完成的時間（至少 1 秒）。每個外掛都可以在自己的設定中覆蓋此值。",
+            "shutdownGraceDesc": "ForgeDB 在停止外掛前等待進行中的請求完成的時間（至少 1 秒）。每個外掛都可以在自己的設定中覆蓋此值。",
             "title": "外掛",
             "overviewTitle": "外掛中心",
             "overviewDesc": "安裝擴充套件、管理外掛驅動程式，並控制執行時設定。",
@@ -1265,7 +1265,7 @@
             "manageThemes": "在外觀中管理",
             "searchNoResults": "沒有符合的外掛。",
             "version": "版本",
-            "requiresVersion": "需要 Tabularis ≥ {{version}}",
+            "requiresVersion": "需要 ForgeDB ≥ {{version}}",
             "installedPlugins": "已安裝外掛",
             "installedDesc": "啟用或停用資料庫驅動程式。內建驅動程式無法停用。",
             "remove": "移除",
@@ -1290,7 +1290,7 @@
                 "subtitle": "解除安裝外掛時發生錯誤。請參閱下面的詳細資訊。"
             },
             "devRuntimeWarning": {
-                "title": "開發版本：外掛 \"{{plugin}}\" 跳過了 Tabularis 版本檢查"
+                "title": "開發版本：外掛 \"{{plugin}}\" 跳過了 ForgeDB 版本檢查"
             },
             "startError": {
                 "title": "外掛啟動失敗",
@@ -1422,24 +1422,24 @@
             "changeFolder": "更改資料夾…",
             "openFolder": "開啟資料夾",
             "resetToDefault": "使用預設位置",
-            "concurrencyWarning": "Tabularis 在啟動時讀取此資料夾。請避免同時在同一資料夾上執行兩個執行個體,例如在兩臺電腦上同步期間。",
+            "concurrencyWarning": "ForgeDB 在啟動時讀取此資料夾。請避免同時在同一資料夾上執行兩個執行個體,例如在兩臺電腦上同步期間。",
             "newFolder": "新資料夾",
             "modeExisting": "使用此資料夾中已有的資料",
-            "modeExistingDesc": "此資料夾已包含 Tabularis 資料,例如從另一臺電腦同步而來。",
+            "modeExistingDesc": "此資料夾已包含 ForgeDB 資料,例如從另一臺電腦同步而來。",
             "modeCopy": "將我目前的資料複製到此資料夾",
             "modeCopyDesc": "資料夾中已有的檔案會被保留。已安裝的外掛不會被複制。",
             "modeEmpty": "從空資料夾開始",
             "apply": "應用",
             "restartRequired": "需要重新啟動",
-            "restartRequiredDesc": "重新啟動後 Tabularis 將使用 {{path}}。",
+            "restartRequiredDesc": "重新啟動後 ForgeDB 將使用 {{path}}。",
             "restartNow": "立即重新啟動",
-            "restartServer": "重新啟動 Tabularis 伺服器以應用更改。"
+            "restartServer": "重新啟動 ForgeDB 伺服器以應用更改。"
         },
         "backup": {
             "title": "備份",
             "directory": "備份資料夾",
             "directoryDesc": "尚未選擇資料夾。",
-            "serverDirectoryDesc": "伺服器資料夾路徑。備份會寫入 Tabularis 主機；手動執行時還會在瀏覽器中下載一份副本。",
+            "serverDirectoryDesc": "伺服器資料夾路徑。備份會寫入 ForgeDB 主機；手動執行時還會在瀏覽器中下載一份副本。",
             "chooseDirectory": "選擇資料夾",
             "password": "備份密碼",
             "passwordDesc": "備份始終加密。密碼儲存在系統鑰匙圈中。",
@@ -1485,8 +1485,8 @@
             "connectionProfilesSection": "連線設定備份",
             "connectionProfilesDesc": "自動備份加密的連線設定和憑證。",
             "databaseContentSection": "資料庫內容定時備份",
-            "databaseContentDesc": "在 Tabularis 執行期間每天匯出資料庫的 SQL 轉儲。",
-            "dbBackupAppOpenNotice": "資料庫內容定時備份僅在 Tabularis 開啟時執行。（受監管的系統服務計畫在下一個里程碑提供。）",
+            "databaseContentDesc": "在 ForgeDB 執行期間每天匯出資料庫的 SQL 轉儲。",
+            "dbBackupAppOpenNotice": "資料庫內容定時備份僅在 ForgeDB 開啟時執行。（受監管的系統服務計畫在下一個里程碑提供。）",
             "dbBackupEnable": "啟用每日備份",
             "dbBackupEnableDesc": "每天自動為所選連線執行一次轉儲。",
             "dbBackupConnection": "資料庫連線",
@@ -1547,7 +1547,7 @@
             "core_other": "有 {{count}} 個核心更新可用",
             "plugins_one": "有 {{count}} 個外掛更新可用",
             "plugins_other": "有 {{count}} 個外掛更新可用",
-            "coreDetails": "Tabularis {{version}} 已釋出。開啟“關於”以檢視核心更新。",
+            "coreDetails": "ForgeDB {{version}} 已釋出。開啟“關於”以檢視核心更新。",
             "pluginDetails_one": "以下外掛有更新：{{plugins}}",
             "pluginDetails_other": "以下外掛有更新：{{plugins}}",
             "toastTitle": "外掛更新可用",
@@ -1571,10 +1571,10 @@
         "error": "更新錯誤",
         "currentVersion": "目前版本",
         "managedByPackageManager": "更新由 {{source}} 管理",
-        "managedByPackageManagerDesc": "使用您的包管理器更新 Tabularis。",
+        "managedByPackageManagerDesc": "使用您的包管理器更新 ForgeDB。",
         "nightlyWarning": "Nightly 版本是不穩定的預覽版。只會安裝為 nightly 管道建置的檔案。",
         "serverManagedTitle": "伺服器管理的更新",
-        "serverManagedDesc": "瀏覽器無法取代 Tabularis 伺服器二進位制檔案。請讓伺服器管理員按照升級指南操作。",
+        "serverManagedDesc": "瀏覽器無法取代 ForgeDB 伺服器二進位制檔案。請讓伺服器管理員按照升級指南操作。",
         "serverVersion": "伺服器版本",
         "serverBuild": "伺服器建置",
         "openServerUpgradeGuide": "開啟伺服器升級指南"
@@ -1717,7 +1717,7 @@
         },
         "advanced": "進階",
         "pipesAsConcat": "連線時設定 PIPES_AS_CONCAT sql_mode",
-        "pipesAsConcatHint": "保持啟用 — Tabularis 會在拒絕它的伺服器（Vitess/PlanetScale）上自動跳過。",
+        "pipesAsConcatHint": "保持啟用 — ForgeDB 會在拒絕它的伺服器（Vitess/PlanetScale）上自動跳過。",
         "chooseContext": "選擇上下文...",
         "chooseK8s": "選擇連線...",
         "chooseNamespace": "選擇名稱空間...",
@@ -2627,7 +2627,7 @@
                     "noOptions": "請至少新增一個選項",
                     "required": "必須提供值",
                     "emptyNeedsNull": "請輸入值或勾選 NULL",
-                    "unknownType": "此版本的 Tabularis 無法辨識此類型"
+                    "unknownType": "此版本的 ForgeDB 無法辨識此類型"
                 },
                 "errors": {
                     "invalid": "無法傳送引數 @{{name}}：{{reason}}",
@@ -3123,8 +3123,8 @@
     },
     "community": {
         "title": "加入社群",
-        "subtitle": "幫助 Tabularis 成長",
-        "description": "Tabularis 是一個免費的開源專案。如果您覺得有用，請考慮支援該專案並與社群聯絡。",
+        "subtitle": "幫助 ForgeDB 成長",
+        "description": "ForgeDB 是一個免費的開源專案。如果您覺得有用，請考慮支援該專案並與社群聯絡。",
         "starTitle": "在 GitHub 上 Star",
         "starDesc": "一個 Star 可以幫助其他人發現這個專案",
         "discordTitle": "加入 Discord",
@@ -3132,9 +3132,9 @@
         "dismiss": "稍後再說"
     },
     "whatsNew": {
-        "supportTitle": "你好，我是 Andrea，Tabularis 的創造者",
+        "supportTitle": "你好，我是 Andrea，ForgeDB 的創造者",
         "supportStarAction": "在 GitHub 上點亮星標",
-        "supportDescription": "在 GitHub 上贊助 TabularisDB，可以為新功能的開發提供資金，幫助 Tabularis 持續開源。",
+        "supportDescription": "在 GitHub 上贊助 TabularisDB，可以為新功能的開發提供資金，幫助 ForgeDB 持續開源。",
         "supportThanks": "感謝您成為這個專案的一部分！",
         "supportNeverShow": "永不再顯示",
         "supportHideError": "無法儲存您的偏好設定，請重試。",
@@ -3204,7 +3204,7 @@
             "sourceTableNotFound": "找不到來源資料表。",
             "targetTableNotFound": "目標資料表不存在。傳輸不會建立資料表。",
             "sourceEqualsTarget": "來源與目標是同一張資料表。",
-            "targetIdentityUnverified": "Tabularis 無法確認來源與目標連線指向不同的資料庫，因此已封鎖此傳輸，以免將資料表寫入自身。",
+            "targetIdentityUnverified": "ForgeDB 無法確認來源與目標連線指向不同的資料庫，因此已封鎖此傳輸，以免將資料表寫入自身。",
             "unknownSourceColumn": "未知的來源欄位",
             "unknownTargetColumn": "未知的目標欄位",
             "noTargetColumn": "沒有相符的目標欄位；請對應或明確略過",
@@ -3379,7 +3379,7 @@
             "processCount_other": "{{count}} 個系統程序正在執行"
         },
         "tabularisProcess": {
-            "title": "Tabularis 程序",
+            "title": "ForgeDB 程序",
             "cpu": "CPU",
             "ram": "記憶體",
             "diskRead": "磁碟讀取/s",
@@ -3609,11 +3609,11 @@
         "approve": "批准",
         "deny": "拒絕",
         "notificationTitle": "需要 MCP 核准",
-        "notificationBody": "請開啟 Tabularis 以檢視待處理的 MCP 核准。"
+        "notificationBody": "請開啟 ForgeDB 以檢視待處理的 MCP 核准。"
     },
     "discordCallout": {
         "title": "全新的 Discord 社群！",
-        "body": "我們為 Tabularis 使用者開設了專屬社群：取得幫助、分享技巧、共建路線圖。",
+        "body": "我們為 ForgeDB 使用者開設了專屬社群：取得幫助、分享技巧、共建路線圖。",
         "cta": "立即加入",
         "dismiss": "關閉"
     },
@@ -3761,7 +3761,7 @@
     },
     "deepLink": {
         "installTitle": "從登錄庫安裝外掛",
-        "installSubtitle": "Tabularium 登錄庫請求 Tabularis 安裝一個外掛。",
+        "installSubtitle": "Tabularium 登錄庫請求 ForgeDB 安裝一個外掛。",
         "plugin": "外掛",
         "version": "版本",
         "registry": "登錄庫",
@@ -3844,7 +3844,7 @@
         },
         "keychain": {
             "summary": "無法使用系統鑰匙圈",
-            "recovery": "Tabularis 無法存取作業系統的認證儲存空間來儲存密碼。在 Linux 上，請確認 Secret Service 提供程式（GNOME Keyring、KWallet、KeePassXC）正在執行且已解鎖，或關閉此連線的「Save passwords in Keychain」選項。"
+            "recovery": "ForgeDB 無法存取作業系統的認證儲存空間來儲存密碼。在 Linux 上，請確認 Secret Service 提供程式（GNOME Keyring、KWallet、KeePassXC）正在執行且已解鎖，或關閉此連線的「Save passwords in Keychain」選項。"
         }
     },
     "connectionTest": {
@@ -3887,7 +3887,7 @@
         "registryMismatch": "此套件來自其他登錄庫。更新前，請明確更改已設定的登錄庫。",
         "importedTheme": "匯入的主題",
         "manage": "管理主題",
-        "importJSON": "匯入 Tabularis JSON",
+        "importJSON": "匯入 ForgeDB JSON",
         "importVSCode": "從 VS Code 匯入",
         "edit": "編輯個人主題",
         "localPackage": "本機主題套件",
@@ -3943,7 +3943,7 @@
         "downloads": "下載次數：{{count}}",
         "downloadsUnavailable": "下載次數不可用",
         "installedVersion": "已安裝：{{version}}",
-        "minimumVersion": "需要 Tabularis {{version}} 或更新版本",
+        "minimumVersion": "需要 ForgeDB {{version}} 或更新版本",
         "incompatible": "此版本不相容，或未提供唯一的通用資源包。",
         "packageWarning": "此操作影響包內所有變體。已儲存的選擇會保留，並在再次可用時恢復。",
         "deleteWarning": "刪除此個人主題？其已儲存的應用選擇將使用預設主題。",
@@ -3951,7 +3951,7 @@
         "exportError": "主題套件匯出失敗；仍可匯出獨立 JSON。",
         "runtimeWarning": "請輸入實際首次支援的版本。開發版本號不能證明舊用戶端相容性。",
         "packageName": "主題套件標識（小寫）",
-        "minimumRuntime": "最低 Tabularis 版本",
+        "minimumRuntime": "最低 ForgeDB 版本",
         "license": "許可證及署名文字",
         "rightsAcknowledged": "我已核實再分發權和署名。",
         "groups": {
@@ -4174,7 +4174,7 @@
     "appMenu": {
         "checkForUpdates": "檢查更新…",
         "settings": "設定…",
-        "website": "Tabularis 官方網站",
+        "website": "ForgeDB 官方網站",
         "reportIssue": "回報問題…",
         "discord": "Discord 社群",
         "newConnection": "新建連線…",
@@ -4199,7 +4199,7 @@
         "terminateSession": "終止",
         "readOnlyNotice": "唯讀連線",
         "readOnlyBlocked": "在唯讀連線上已封鎖",
-        "currentSessionWarning": "這是 Tabularis 本身的工作階段。中斷它可能會影響目前的連線。",
+        "currentSessionWarning": "這是 ForgeDB 本身的工作階段。中斷它可能會影響目前的連線。",
         "columns": {
             "id": "ID",
             "user": "使用者",

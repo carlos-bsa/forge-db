@@ -126,7 +126,7 @@ describe('theme package manifest v1', () => {
         expect(parseThemePackageManifest(JSON.stringify(value))).toEqual(value);
     });
     it('prefers id as identity and frees the display name', () => {
-        const value = {...manifest, id: 'fixture-theme', name: 'Fixture Theme for Tabularis'};
+        const value = {...manifest, id: 'fixture-theme', name: 'Fixture Theme for ForgeDB'};
         expect(parseThemePackageManifest(JSON.stringify(value))).toEqual(value);
     });
     it.each([

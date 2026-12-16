@@ -374,7 +374,7 @@ pub fn read(path: &Path) -> Result<Option<VaultFile>, String> {
     }
     if file.version > VAULT_VERSION {
         return Err(format!(
-            "The shared vault was written by a newer version of Tabularis (format {} > {VAULT_VERSION}). Update Tabularis to use it.",
+            "The shared vault was written by a newer version of ForgeDB (format {} > {VAULT_VERSION}). Update ForgeDB to use it.",
             file.version
         ));
     }

@@ -19,7 +19,7 @@ fn detects_snap_from_mount_point_variable() {
 
 #[test]
 fn detects_flatpak_from_app_id_variable() {
-    let env = env_of(&[("FLATPAK_ID", "dev.tabularis.Tabularis")]);
+    let env = env_of(&[("FLATPAK_ID", "dev.tabularis.ForgeDB")]);
     assert_eq!(detect(env), Some(Sandbox::Flatpak));
 }
 

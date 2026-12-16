@@ -2842,7 +2842,7 @@ fn profile_reimport_payload(profile_id: &str, password: &str) -> crate::models::
     }
 }
 
-/// Runs a Tabularis import of `payload` on a dedicated thread and sends the
+/// Runs a ForgeDB import of `payload` on a dedicated thread and sends the
 /// result on `done_tx`. The import blocks on the connections-file lock until
 /// the writer that started it releases it.
 fn spawn_import(

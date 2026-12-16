@@ -1,0 +1,14 @@
+ForgeDB
+Copyright 2026 Blacksmith Agency
+
+This product is a modified version of Tabularis
+(https://github.com/TabularisDB/tabularis), Copyright Andrea Debernardi and the
+Tabularis contributors, licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Blacksmith Agency's changes, starting from Tabularis 0.36.0 (commit c413e659): the
+name, icon, colours and labels (ForgeDB), the app's identifier, data folder, keychain
+service, MCP server name and link scheme, the update source and release workflow, and
+the removal of Tabularis's community, sponsorship and roadmap screens. The changes are
+in this repository's git history after that commit.
+
+"Tabularis" is the name of the original project; ForgeDB is not endorsed by it.

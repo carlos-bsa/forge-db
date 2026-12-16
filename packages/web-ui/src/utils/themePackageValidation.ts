@@ -128,8 +128,6 @@ export function assertThemeRuntimeVersion(
         !valid(hostVersion) ||
         !gte(hostVersion, manifest.min_runtime_version)
     ) {
-        throw new Error(
-            `Theme package requires Tabularis ${manifest.min_runtime_version} or newer`,
-        );
+        throw new Error(`Theme package requires ForgeDB ${manifest.min_runtime_version} or newer`);
     }
 }

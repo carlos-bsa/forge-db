@@ -1,28 +1,10 @@
-import {webPath} from '@/utils/webBasePath';
-import {useState, useSyncExternalStore} from 'react';
 import {useTranslation} from 'react-i18next';
 import {usePlatformCapabilities} from '@/hooks/usePlatformCapabilities';
-import {
-    X,
-    Sparkles,
-    Bug,
-    AlertTriangle,
-    Rocket,
-    ExternalLink,
-    Loader2,
-    Heart,
-    Star,
-} from 'lucide-react';
+import {X, Sparkles, Bug, AlertTriangle, Rocket, ExternalLink, Loader2} from 'lucide-react';
 import {Modal} from '@/components/ui/Modal';
 import {SocialLinks} from '@/components/SocialLinks';
-import {GITHUB_SPONSORS_URL, GITHUB_URL} from '@/config/links';
 import Markdown from 'react-markdown';
 import {type ChangelogEntry} from '@/utils/changelog';
-import {
-    dismissSupportPrompt,
-    isSupportPromptDismissed,
-    subscribeToSupportPrompt,
-} from '@/utils/supportPrompt';
 
 interface WhatsNewModalProps {
     isOpen: boolean;
@@ -36,11 +18,6 @@ const UTM_SUFFIX = '?utm_src=tabularis-app';
 export const WhatsNewModal = ({isOpen, onClose, entries, isLoading}: WhatsNewModalProps) => {
     const {t} = useTranslation();
     const platform = usePlatformCapabilities();
-    const supportDismissed = useSyncExternalStore(
-        subscribeToSupportPrompt,
-        isSupportPromptDismissed,
-    );
-    const [supportHideError, setSupportHideError] = useState(false);
 
     if (!isOpen) return null;
 
@@ -75,98 +52,6 @@ export const WhatsNewModal = ({isOpen, onClose, entries, isLoading}: WhatsNewMod
 
                 {/* Content */}
                 <div className="p-6 space-y-6 overflow-y-auto min-h-0">
-                    {!supportDismissed && (
-                        <section
-                            aria-labelledby="whats-new-support-title"
-                            className="rounded-xl border border-accent-secondary/20 bg-linear-to-br from-accent-secondary/10 via-accent-secondary/5 to-transparent p-4"
-                        >
-                            <div className="flex items-start gap-3">
-                                <img
-                                    src={webPath('/debba-avatar.jpg')}
-                                    alt="Andrea Debernardi (debba)"
-                                    width={56}
-                                    height={56}
-                                    className="h-14 w-14 shrink-0 rounded-lg border border-strong bg-base p-0.5 shadow-sm"
-                                />
-                                <div className="min-w-0 space-y-1.5">
-                                    <h3
-                                        id="whats-new-support-title"
-                                        className="text-sm font-semibold text-primary"
-                                    >
-                                        {t('whatsNew.supportTitle')}
-                                    </h3>
-                                    <p className="text-sm leading-relaxed text-secondary">
-                                        {t('whatsNew.supportDescription')}
-                                    </p>
-                                    <p className="text-xs text-secondary">
-                                        {t('whatsNew.supportThanks')}{' '}
-                                        <span className="inline-block font-medium italic text-primary">
-                                            — Andrea · debba
-                                        </span>
-                                    </p>
-                                </div>
-                            </div>
-                            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                                <a
-                                    href={GITHUB_SPONSORS_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={(event) => {
-                                        event.preventDefault();
-                                        void platform.openExternalUrl(GITHUB_SPONSORS_URL);
-                                    }}
-                                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-secondary px-3 py-2 text-xs font-medium text-on-accent-secondary transition-colors hover:bg-accent-secondary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"
-                                >
-                                    <Heart size={14} className="shrink-0" aria-hidden="true" />
-                                    {t('whatsNew.supportAction')}
-                                    <ExternalLink
-                                        size={14}
-                                        className="shrink-0"
-                                        aria-hidden="true"
-                                    />
-                                </a>
-                                <a
-                                    href={GITHUB_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={(event) => {
-                                        event.preventDefault();
-                                        void platform.openExternalUrl(GITHUB_URL);
-                                    }}
-                                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-strong bg-base/50 px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"
-                                >
-                                    <Star
-                                        size={14}
-                                        className="shrink-0 text-accent-warning"
-                                        aria-hidden="true"
-                                    />
-                                    {t('whatsNew.supportStarAction')}
-                                </a>
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setSupportHideError(false);
-                                        dismissSupportPrompt().catch((error: unknown) => {
-                                            console.error(
-                                                'Failed to save sponsorship prompt preference:',
-                                                error,
-                                            );
-                                            setSupportHideError(true);
-                                        });
-                                    }}
-                                    className="rounded text-xs text-secondary underline underline-offset-4 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-secondary"
-                                >
-                                    {t('whatsNew.supportNeverShow')}
-                                </button>
-                            </div>
-                            {supportHideError && (
-                                <p role="alert" className="mt-3 text-sm text-accent-error">
-                                    {t('whatsNew.supportHideError')}
-                                </p>
-                            )}
-                        </section>
-                    )}
-
                     {isLoading && (
                         <div className="text-center py-8 text-muted">
                             <Loader2 size={24} className="animate-spin mx-auto mb-2" />
