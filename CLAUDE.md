@@ -94,7 +94,8 @@ Same model as ForgeSites and ForgeGIT: one releases-only repo per app.
 - Secrets in forge-db: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`
   (the key pair was made for ForgeDB on 2026-12-16; losing it means installed copies can't
   update), `RELEASES_TOKEN` (Contents read/write on forge-db-releases), `UPDATE_TOKEN`
-  (fine-grained, Contents **read-only** on forge-db-releases only; it ships inside the app).
+  (fine-grained, Contents **read-only** on forge-db-releases only; it ships inside the app;
+  in forge-db it was saved as `UPDATES_TOKEN`, which build.yml also reads).
 - **Windows only** for now, like ForgeGIT. The Windows setup is not code-signed
   (SmartScreen warns). macOS/Linux builds can be added from Tabularis's old build.yml (git
   history) when needed.
