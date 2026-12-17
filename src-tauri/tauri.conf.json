@@ -54,7 +54,9 @@
     "targets": "all",
     "resources": {
       "../packages/web-ui/dist/": "web-ui/",
-      "bundled-plugins/": "bundled-plugins/"
+      "bundled-plugins/": "bundled-plugins/",
+      "../LICENSE": "LICENSE",
+      "../NOTICE": "NOTICE"
     },
     "icon": [
       "icons/32x32.png",

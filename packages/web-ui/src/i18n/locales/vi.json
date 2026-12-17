@@ -1159,10 +1159,6 @@
       "npm": "Hệ sinh thái npm",
       "cargo": "Hệ sinh thái Cargo"
     },
-    "releaseChannel": "Kênh phát hành",
-    "releaseChannelDesc": "Stable cung cấp các bản đã được kiểm thử. Nightly được build từ nhánh main mới nhất — mới hơn nhưng có thể không ổn định.",
-    "channelStable": "Stable",
-    "channelNightly": "Nightly",
     "autoCheckUpdates": "Kiểm tra cập nhật khi khởi động",
     "autoCheckUpdatesDesc": "Tự động kiểm tra phiên bản mới khi mở ứng dụng",
     "checkNow": "Kiểm tra cập nhật ngay",
@@ -1566,7 +1562,6 @@
     "currentVersion": "Phiên bản hiện tại",
     "managedByPackageManager": "Cập nhật được quản lý bởi {{source}}",
     "managedByPackageManagerDesc": "Hãy dùng trình quản lý gói để cập nhật ForgeDB.",
-    "nightlyWarning": "Bản Nightly là bản phát hành thử nghiệm, chưa ổn định. Chỉ cài các tệp được build cho kênh nightly.",
     "serverManagedTitle": "Cập nhật do máy chủ quản lý",
     "serverManagedDesc": "Trình duyệt không thể thay thế tệp thực thi của ForgeDB server. Hãy nhờ quản trị viên máy chủ làm theo hướng dẫn nâng cấp.",
     "serverVersion": "Phiên bản máy chủ",

@@ -93,7 +93,6 @@ export interface Settings {
     autoCheckUpdatesOnStartup?: boolean;
     /** Last plugin release shown in a startup notification, keyed by plugin id. */
     notifiedPluginVersions?: Record<string, string>;
-    releaseChannel?: 'stable' | 'nightly';
     loggingEnabled?: boolean;
     maxLogEntries?: number;
     erDiagramDefaultLayout?: ERDiagramLayout;

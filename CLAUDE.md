@@ -18,9 +18,12 @@ git client). It is a fork of [Tabularis](https://github.com/TabularisDB/tabulari
 
 - Keep `LICENSE` (Apache-2.0) and the copyright notices in the code.
 - `NOTICE` says ForgeDB is a modified Tabularis and what changed; keep it, add to it when
-  something big changes.
+  something big changes. Both ship inside the app (`tauri.conf.json` resources), which is
+  how the installed app carries the attribution (section 4d) since Carlos removed the "Built on
+  Tabularis" section from Settings → Info (2026-12-16).
 - Apache-2.0 gives no right to Tabularis's name or logo (section 6), which is why the app
-  shows ForgeDB everywhere and says "built on Tabularis" only as attribution (Settings → Info).
+  shows ForgeDB everywhere and names Tabularis only as attribution (the Info page's one-line
+  description, NOTICE).
 
 ## Rebrand: what was renamed and what wasn't
 
@@ -99,4 +102,5 @@ Same model as ForgeSites and ForgeGIT: one releases-only repo per app.
 - **Windows only** for now, like ForgeGIT. The Windows setup is not code-signed
   (SmartScreen warns). macOS/Linux builds can be added from Tabularis's old build.yml (git
   history) when needed.
-- The "nightly" release channel in Settings is Tabularis's; ForgeDB publishes no nightlies.
+- **No release channels** (Carlos, 2026-12-16): Tabularis's Stable/Nightly choice was removed from
+  Settings and the updater; every install updates from forge-db-releases' latest release.

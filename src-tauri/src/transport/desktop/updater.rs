@@ -48,8 +48,6 @@ struct GitHubRelease {
     body: String,
     html_url: String,
     published_at: String,
-    #[serde(default)]
-    prerelease: bool,
     assets: Vec<GitHubAsset>,
 }
 
@@ -167,24 +165,6 @@ async fn fetch_latest_release() -> Result<GitHubRelease, String> {
         .map_err(|e| format!("Failed to parse response: {}", e))
 }
 
-/// Newest `nightly-*` prerelease by `published_at`. The legacy rolling `nightly`
-/// tag has no dash, so `nightly-` never matches it.
-fn select_newest_nightly(releases: Vec<GitHubRelease>) -> Option<GitHubRelease> {
-    releases
-        .into_iter()
-        .filter(|r| r.prerelease && r.tag_name.starts_with("nightly-"))
-        .max_by(|a, b| a.published_at.cmp(&b.published_at))
-}
-
-/// URL of the release's `latest.json` updater manifest asset, if present.
-fn nightly_latest_json_url(release: &GitHubRelease) -> Option<String> {
-    release
-        .assets
-        .iter()
-        .find(|a| a.name == "latest.json")
-        .map(|a| a.browser_download_url.clone())
-}
-
 /// API address of the release's `latest.json`, which the updater reads with the token.
 fn latest_json_api_url(release: &GitHubRelease) -> Option<String> {
     release
@@ -192,29 +172,6 @@ fn latest_json_api_url(release: &GitHubRelease) -> Option<String> {
         .iter()
         .find(|a| a.name == "latest.json" && !a.url.is_empty())
         .map(|a| a.url.clone())
-}
-
-/// Fetch the repository releases and return the newest nightly prerelease.
-async fn newest_nightly_release() -> Result<GitHubRelease, String> {
-    let client = crate::proxy::app_http_client()?;
-    let url = format!(
-        "https://api.github.com/repos/{}/releases?per_page=30",
-        GITHUB_REPO
-    );
-    let res = with_token(client.get(&url))
-        .header("User-Agent", "ForgeDB")
-        .header("Accept", "application/vnd.github.v3+json")
-        .send()
-        .await
-        .map_err(|e| format!("Network error: {}", e))?;
-    if !res.status().is_success() {
-        return Err(github_error(res.status()));
-    }
-    let releases = res
-        .json::<Vec<GitHubRelease>>()
-        .await
-        .map_err(|e| format!("Failed to parse response: {}", e))?;
-    select_newest_nightly(releases).ok_or_else(|| "No nightly release available yet".to_string())
 }
 
 fn categorize_asset(name: &str) -> String {
@@ -227,14 +184,6 @@ fn categorize_asset(name: &str) -> String {
     } else {
         "other".to_string()
     }
-}
-
-#[cfg(feature = "desktop")]
-/// Effective update channel from config. Anything other than "nightly" ⇒ stable.
-fn release_channel<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> String {
-    crate::transport::desktop::config::load_config_internal(app)
-        .release_channel
-        .unwrap_or_else(|| "stable".to_string())
 }
 
 // Tauri commands
@@ -253,55 +202,10 @@ pub async fn check_for_updates(app: AppHandle, force: bool) -> Result<UpdateChec
         return Err("Update checks disabled".to_string());
     }
 
-    let channel = release_channel(&app);
     log::info!(
-        "Update check started (channel: {channel}, current version: {}, forced: {force})",
+        "Update check started (current version: {}, forced: {force})",
         env!("CARGO_PKG_VERSION")
     );
-
-    if channel == "nightly" {
-        let release = newest_nightly_release().await?;
-        let url = nightly_latest_json_url(&release)
-            .ok_or_else(|| "Nightly release is missing its updater manifest".to_string())?;
-
-        // Ask the updater plugin (prerelease-aware semver) whether this nightly
-        // is newer than the running build.
-        let updater = proxy::app_updater_builder(&app)?
-            .endpoints(vec![url
-                .parse()
-                .map_err(|e| format!("Bad nightly url: {e}"))?])
-            .map_err(|e| e.to_string())?
-            .build()
-            .map_err(|e| e.to_string())?;
-        let has_update = updater.check().await.map_err(|e| e.to_string())?.is_some();
-
-        log::info!(
-            "Nightly channel: newest prerelease is {} (published {}), has_update: {has_update}",
-            release.tag_name,
-            release.published_at
-        );
-
-        let current_version = env!("CARGO_PKG_VERSION");
-        let download_urls = release
-            .assets
-            .iter()
-            .map(|asset| DownloadAsset {
-                name: asset.name.clone(),
-                url: asset.browser_download_url.clone(),
-                size: asset.size,
-                platform: categorize_asset(&asset.name),
-            })
-            .collect();
-        return Ok(UpdateCheckResult {
-            has_update,
-            current_version: current_version.to_string(),
-            latest_version: release.tag_name.clone(),
-            release_notes: release.body.clone(),
-            release_url: release.html_url.clone(),
-            published_at: release.published_at.clone(),
-            download_urls,
-        });
-    }
 
     // Check cache if not forced
     if !force {
@@ -413,16 +317,6 @@ pub async fn download_and_install_update(app: AppHandle) -> Result<(), String> {
             .header("Accept", "application/octet-stream")
             .map_err(|e| e.to_string())?
             .header("User-Agent", "ForgeDB")
-            .map_err(|e| e.to_string())?;
-    }
-    if release_channel(&app) == "nightly" {
-        let release = newest_nightly_release().await?;
-        let url = nightly_latest_json_url(&release)
-            .ok_or_else(|| "Nightly release is missing its updater manifest".to_string())?;
-        builder = builder
-            .endpoints(vec![url
-                .parse()
-                .map_err(|e| format!("Bad nightly url: {e}"))?])
             .map_err(|e| e.to_string())?;
     }
     let updater = builder.build().map_err(|e| e.to_string())?;
@@ -597,7 +491,6 @@ mod tests {
             body: String::new(),
             html_url: String::new(),
             published_at: String::new(),
-            prerelease: false,
             assets: vec![
                 asset("ForgeDB_0.36.1_x64-setup.exe", "https://api.github.com/a/1"),
                 asset("latest.json", "https://api.github.com/a/2"),
@@ -625,91 +518,5 @@ mod tests {
     fn test_cache_duration() {
         assert_eq!(CACHE_DURATION_SECS, 43200); // 12 hours in seconds
         assert_eq!(CACHE_DURATION_SECS / 3600, 12); // Verify it's 12 hours
-    }
-
-    fn mk_release(
-        tag: &str,
-        prerelease: bool,
-        published_at: &str,
-        assets: &[&str],
-    ) -> GitHubRelease {
-        GitHubRelease {
-            tag_name: tag.to_string(),
-            body: String::new(),
-            html_url: format!("https://example.com/{tag}"),
-            published_at: published_at.to_string(),
-            prerelease,
-            assets: assets
-                .iter()
-                .map(|name| GitHubAsset {
-                    name: name.to_string(),
-                    browser_download_url: format!("https://dl/{tag}/{name}"),
-                    url: String::new(),
-                    size: 1,
-                })
-                .collect(),
-        }
-    }
-
-    #[test]
-    fn test_select_newest_nightly_picks_latest_prerelease() {
-        let releases = vec![
-            mk_release("v0.15.0", false, "2026-07-18T00:00:00Z", &["latest.json"]),
-            mk_release(
-                "nightly-20260716-aaaaaaa",
-                true,
-                "2026-07-16T03:00:00Z",
-                &["latest.json"],
-            ),
-            mk_release(
-                "nightly-20260718-ccccccc",
-                true,
-                "2026-07-18T03:00:00Z",
-                &["latest.json"],
-            ),
-            mk_release(
-                "nightly-20260717-bbbbbbb",
-                true,
-                "2026-07-17T03:00:00Z",
-                &["latest.json"],
-            ),
-        ];
-        let got = select_newest_nightly(releases).expect("a nightly");
-        assert_eq!(got.tag_name, "nightly-20260718-ccccccc");
-    }
-
-    #[test]
-    fn test_select_newest_nightly_ignores_stable_and_old_rolling_tag() {
-        let releases = vec![
-            mk_release("v0.15.0", false, "2026-07-18T00:00:00Z", &["latest.json"]),
-            // legacy rolling tag "nightly" (no dash) must not match
-            mk_release("nightly", true, "2026-07-18T04:00:00Z", &["latest.json"]),
-        ];
-        assert!(select_newest_nightly(releases).is_none());
-    }
-
-    #[test]
-    fn test_nightly_latest_json_url() {
-        let rel = mk_release(
-            "nightly-20260718-ccccccc",
-            true,
-            "2026-07-18T03:00:00Z",
-            &["tabularis_0.15.0_amd64.AppImage", "latest.json"],
-        );
-        assert_eq!(
-            nightly_latest_json_url(&rel).as_deref(),
-            Some("https://dl/nightly-20260718-ccccccc/latest.json")
-        );
-    }
-
-    #[test]
-    fn test_nightly_latest_json_url_missing() {
-        let rel = mk_release(
-            "nightly-20260718-ccccccc",
-            true,
-            "2026-07-18T03:00:00Z",
-            &["only.deb"],
-        );
-        assert!(nightly_latest_json_url(&rel).is_none());
     }
 }

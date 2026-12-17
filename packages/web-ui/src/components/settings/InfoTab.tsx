@@ -5,7 +5,6 @@ import {usePlatformCapabilities} from '@/hooks/usePlatformCapabilities';
 import {
     Github,
     CheckCircle2,
-    Heart,
     Code2,
     Library,
     AlertTriangle,
@@ -25,8 +24,7 @@ import {useSecondaryWindows} from '@/hooks/useSecondaryWindows';
 import {APP_VERSION} from '@/version';
 import {GITHUB_URL} from '@/config/links';
 
-const TABULARIS_URL = 'https://github.com/TabularisDB/tabularis';
-import {SettingButtonGroup, SettingRow, SettingSection, SettingToggle} from './SettingControls';
+import {SettingRow, SettingSection, SettingToggle} from './SettingControls';
 import {WhatsNewModal} from '@/components/modals/WhatsNewModal';
 import {OpenSourceLibrariesModal} from '@/components/modals/OpenSourceLibrariesModal';
 import {TONE_SOFT_BG_CLASS, TONE_TEXT_CLASS, type Tone} from '@/utils/tones';
@@ -103,7 +101,7 @@ export function InfoTab() {
                         <span className="text-xs font-bold uppercase tracking-wider">
                             {t('settings.version')}
                         </span>
-                        <span className="font-mono font-bold">{APP_VERSION} (Beta)</span>
+                        <span className="font-mono font-bold">{APP_VERSION}</span>
                     </div>
                     <button
                         onClick={() => setIsWhatsNewOpen(true)}
@@ -287,26 +285,6 @@ export function InfoTab() {
                     ) : (
                         <>
                             <SettingRow
-                                label={t('settings.releaseChannel')}
-                                description={t('settings.releaseChannelDesc')}
-                            >
-                                <SettingButtonGroup
-                                    value={settings.releaseChannel ?? 'stable'}
-                                    onChange={(v) => updateSetting('releaseChannel', v)}
-                                    options={[
-                                        {value: 'stable', label: t('settings.channelStable')},
-                                        {value: 'nightly', label: t('settings.channelNightly')},
-                                    ]}
-                                />
-                            </SettingRow>
-
-                            {settings.releaseChannel === 'nightly' && (
-                                <div className="bg-accent-warning/10 border border-accent-warning/30 text-accent-warning px-4 py-3 rounded-lg text-xs">
-                                    {t('update.nightlyWarning')}
-                                </div>
-                            )}
-
-                            <SettingRow
                                 label={t('settings.autoCheckUpdates')}
                                 description={t('settings.autoCheckUpdatesDesc')}
                             >
@@ -336,22 +314,6 @@ export function InfoTab() {
                 }
             >
                 <div />
-            </SettingSection>
-
-            {/* Tabularis: the project ForgeDB is built on (Apache License 2.0). */}
-            <SettingSection
-                title={t('settings.basedOnTabularis')}
-                icon={<Heart size={14} className="text-muted" />}
-                description={t('settings.basedOnTabularisDesc')}
-            >
-                <div className="pt-3 flex flex-col items-center text-center">
-                    <button
-                        onClick={() => void platform.openExternalUrl(TABULARIS_URL)}
-                        className="text-accent hover:text-accent/90 font-medium text-sm hover:underline"
-                    >
-                        github.com/TabularisDB/tabularis
-                    </button>
-                </div>
             </SettingSection>
 
             <WhatsNewModal

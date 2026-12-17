@@ -1149,10 +1149,6 @@
       "npm": "ecossistema npm",
       "cargo": "ecossistema Cargo"
     },
-    "releaseChannel": "Canal de lançamento",
-    "releaseChannelDesc": "O canal Estável entrega versões testadas. As versões Nightly são compiladas a partir da branch main mais recente — mais novas, porém podem ser instáveis.",
-    "channelStable": "Estável",
-    "channelNightly": "Nightly",
     "autoCheckUpdates": "Verificar atualizações ao iniciar",
     "autoCheckUpdatesDesc": "Verifica automaticamente novas versões quando o aplicativo é iniciado",
     "checkNow": "Verificar Atualizações Agora",
@@ -1564,7 +1560,6 @@
     "currentVersion": "Versão atual",
     "managedByPackageManager": "Atualizações gerenciadas por {{source}}",
     "managedByPackageManagerDesc": "Use seu gerenciador de pacotes para atualizar o ForgeDB.",
-    "nightlyWarning": "As versões Nightly são pré-lançamentos instáveis. Apenas os artefatos compilados para o canal nightly são instalados.",
     "serverManagedTitle": "Atualizações gerenciadas pelo servidor",
     "serverManagedDesc": "Um navegador não pode substituir o binário do servidor ForgeDB. Peça ao administrador para seguir o guia de atualização.",
     "serverVersion": "Versão do servidor",
