@@ -1,3 +1,9 @@
+# [0.36.3](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.3) (2026-12-17)
+
+### Features
+
+* **connections:** `forgedb://open?...` links open a database on this computer: ForgeSites' ForgeDB button opens a site's database, reusing a saved connection to it or saving a new one
+
 # [0.36.2](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.2) (2026-12-16)
 
 ### Changes

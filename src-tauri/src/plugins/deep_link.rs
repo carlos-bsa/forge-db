@@ -139,6 +139,94 @@ fn is_valid_slug(s: &str) -> bool {
             .is_some_and(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
 }
 
+/// Event the frontend opens a database by (ForgeSites' "Open in ForgeDB").
+pub const OPEN_CONNECTION_EVENT: &str = "forgedb://open-connection";
+
+/// A database to open, from `forgedb://open?...`: ForgeSites' button for a
+/// site's database. ForgeDB reuses a saved connection with the same driver,
+/// host, port, user and database, or saves one named `name`, then connects.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct OpenConnectionRequest {
+    pub name: String,
+    pub driver: String,
+    pub host: String,
+    pub port: u16,
+    pub username: String,
+    pub password: String,
+    pub database: String,
+}
+
+/// The last open request the window hasn't taken yet (a cold start's URL
+/// arrives before the window listens).
+pub static PENDING_OPEN: Mutex<Option<OpenConnectionRequest>> = Mutex::new(None);
+
+/// Parses `forgedb://open?name=&driver=mysql&host=&port=&user=&password=&database=`.
+///
+/// Only a database on this computer is accepted (127.0.0.1, localhost, ::1):
+/// any web page can hand ForgeDB a `forgedb://` link, and connecting to a
+/// server it names would hand that server a MySQL client to play with.
+/// Only the `mysql` driver (MySQL/MariaDB) is accepted, which is what
+/// ForgeSites runs.
+pub fn parse_open_url(raw: &str) -> Option<OpenConnectionRequest> {
+    let url = Url::parse(raw).ok()?;
+    if url.scheme() != "forgedb" {
+        return None;
+    }
+    let action = url
+        .host_str()
+        .map(str::to_string)
+        .unwrap_or_else(|| url.path().trim_start_matches('/').to_string());
+    if action != "open" {
+        return None;
+    }
+    let mut req = OpenConnectionRequest {
+        name: String::new(),
+        driver: "mysql".into(),
+        host: String::new(),
+        port: 3306,
+        username: String::new(),
+        password: String::new(),
+        database: String::new(),
+    };
+    for (k, v) in url.query_pairs() {
+        let v = v.into_owned();
+        match k.as_ref() {
+            "name" => req.name = v,
+            "driver" => req.driver = v,
+            "host" => req.host = v,
+            "port" => req.port = v.parse().ok()?,
+            "user" => req.username = v,
+            "password" => req.password = v,
+            "database" => req.database = v,
+            _ => {}
+        }
+    }
+    let local = matches!(
+        req.host.as_str(),
+        "127.0.0.1" | "localhost" | "::1" | "[::1]"
+    );
+    let plain = |s: &str, max: usize| {
+        !s.is_empty()
+            && s.len() <= max
+            && s.chars()
+                .all(|c| c.is_ascii_alphanumeric() || "_-.$".contains(c))
+    };
+    if req.driver != "mysql" || !local || req.port == 0 {
+        log::warn!("Rejected forgedb://open URL: only a local MySQL/MariaDB database opens");
+        return None;
+    }
+    if !plain(&req.database, 64) || !plain(&req.username, 80) || req.password.len() > 256 {
+        log::warn!("Rejected forgedb://open URL: bad database or user");
+        return None;
+    }
+    req.name = req.name.trim().chars().take(100).collect();
+    if req.name.is_empty() {
+        req.name = req.database.clone();
+    }
+    Some(req)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -209,5 +297,38 @@ mod tests {
     #[test]
     fn rejects_bad_slug_in_no_double_slash_form() {
         assert!(parse_install_url("forgedb:install/../etc").is_none());
+    }
+
+    #[test]
+    fn parses_an_open_url() {
+        let req = parse_open_url(
+            "forgedb://open?name=acme%20(ForgeSites)&driver=mysql&host=127.0.0.1&port=3306&user=forgesites&password=p%40ss&database=acme_shop",
+        )
+        .expect("valid URL");
+        assert_eq!(req.name, "acme (ForgeSites)");
+        assert_eq!(req.host, "127.0.0.1");
+        assert_eq!(req.port, 3306);
+        assert_eq!(req.username, "forgesites");
+        assert_eq!(req.password, "p@ss");
+        assert_eq!(req.database, "acme_shop");
+    }
+
+    #[test]
+    fn open_urls_reach_only_this_computer() {
+        assert!(parse_open_url("forgedb://open?host=db.example.com&user=u&database=d").is_none());
+        assert!(parse_open_url("forgedb://open?host=10.0.0.5&user=u&database=d").is_none());
+        assert!(parse_open_url("forgedb://open?host=localhost&user=u&database=d").is_some());
+    }
+
+    #[test]
+    fn open_urls_are_checked() {
+        let ok = "forgedb://open?host=127.0.0.1&user=u&database=d";
+        assert!(parse_open_url(ok).is_some());
+        assert!(parse_open_url(&format!("{ok}&driver=postgres")).is_none());
+        assert!(parse_open_url(&format!("{ok}&port=99999")).is_none());
+        assert!(parse_open_url("forgedb://open?host=127.0.0.1&user=u&database=d%3Bdrop").is_none());
+        assert!(parse_open_url("forgedb://open?host=127.0.0.1&database=d").is_none());
+        assert!(parse_open_url("forgedb://install/csv").is_none());
+        assert!(parse_install_url(ok).is_none());
     }
 }

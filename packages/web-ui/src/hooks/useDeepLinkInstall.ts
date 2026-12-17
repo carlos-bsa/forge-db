@@ -4,6 +4,7 @@ import {invoke} from '@tauri-apps/api/core';
 import {useTabularisClient} from './useTabularisClient';
 import {usePlatformCapabilities} from './usePlatformCapabilities';
 import {PLUGIN_INSTALL_DEADLINE_MS, type PluginInstallRequest} from '@/api/pluginLifecycle';
+import type {OpenConnectionRequest} from '@/utils/openConnectionLink';
 
 /**
  * Payload emitted by the Rust backend when the OS hands us a
@@ -11,6 +12,14 @@ import {PLUGIN_INSTALL_DEADLINE_MS, type PluginInstallRequest} from '@/api/plugi
  * the camelCased Serde rename of `plugins::deep_link::PluginInstallRequest`.
  */
 export type DeepLinkInstallRequest = PluginInstallRequest;
+
+/**
+ * Takes the `forgedb://open?...` request the backend kept from a cold start
+ * (null when there is none). See `components/OpenConnectionLink.tsx`.
+ */
+export function consumePendingOpenConnection(): Promise<OpenConnectionRequest | null> {
+    return invoke<OpenConnectionRequest | null>('consume_pending_open_connection');
+}
 
 const EVENT_NAME = 'tabularis://plugin-install';
 

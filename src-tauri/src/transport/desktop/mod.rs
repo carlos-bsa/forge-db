@@ -100,7 +100,7 @@ pub fn run(args: crate::cli::Args, log_buffer: crate::logger::SharedLogBuffer) {
         // intercept duplicate launches before any heavy initialisation.
         .plugin(tauri_plugin_single_instance::init(|app, argv, cwd| {
             log::info!("Duplicate launch detected — forwarded to existing instance");
-            if let Some(url) = argv.iter().find(|a| a.starts_with("tabularis:")) {
+            if let Some(url) = argv.iter().find(|a| a.starts_with("forgedb:")) {
                 crate::transport::desktop::plugins::deep_link::handle_url(app, url);
             }
             // "Open with" while the app is running: the files arrive as argv.
@@ -744,6 +744,7 @@ pub fn run(args: crate::cli::Args, log_buffer: crate::logger::SharedLogBuffer) {
             plugins::commands::fetch_tabularium_plugin_preview,
             plugins::commands::fetch_plugin_readme,
             plugins::deep_link::consume_pending_deep_link_install,
+            plugins::deep_link::consume_pending_open_connection,
             plugins::manager::get_plugin_startup_errors,
             plugins::runtime_version::get_plugin_runtime_warnings,
             // JSON Viewer

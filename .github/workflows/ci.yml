@@ -4,41 +4,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Run by hand only (Actions > Run workflow) since 2026-12-17: GitHub-hosted minutes for
+# private repositories cost money (Carlos has no budget for them). Run the same checks
+# locally before pushing: pnpm typecheck, pnpm lint, pnpm test, and cargo test in src-tauri.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'packages/web-ui/**'
-      - 'src-tauri/**'
-      - 'tests/**'
-      - 'packages/explain/**' # imported from source by the host
-      - 'packages/plugin-guest/**' # bundled into the Rust-embedded guest runtime
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'eslint.config.js'
-      - 'docs/web/**'
-      - 'docs/architecture/decisions/**'
-      - 'e2e/web/**'
-      - 'scripts/web/**'
-      - 'tests/web/**'
-      - '.github/workflows/**'
-  pull_request:
-    branches: [main]
-    paths:
-      - 'packages/web-ui/**'
-      - 'src-tauri/**'
-      - 'tests/**'
-      - 'packages/explain/**' # imported from source by the host
-      - 'packages/plugin-guest/**' # bundled into the Rust-embedded guest runtime
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - 'eslint.config.js'
-      - 'docs/web/**'
-      - 'docs/architecture/decisions/**'
-      - 'e2e/web/**'
-      - 'scripts/web/**'
-      - 'tests/web/**'
-      - '.github/workflows/**'
+  workflow_dispatch:
 
 # GitHub's standard runners for private repositories have 7 GB of memory, which gives Node a
 # heap too small for the Vite build (it aborted with exit code 134). Tabularis ran CI on
