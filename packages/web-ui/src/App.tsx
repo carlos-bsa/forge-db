@@ -12,6 +12,7 @@ import {Connections} from './pages/Connections';
 import {LoadingState} from './components/ui/LoadingState';
 import {LazyConnectionEditorRoute} from './components/ui/LazyConnectionEditorRoute';
 import {ConnectionHealthMonitor} from './components/ConnectionHealthMonitor';
+import {OpenConnectionLink} from './components/OpenConnectionLink';
 import {UpdateNotificationModal} from './components/modals/UpdateNotificationModal';
 import {WhatsNewModal} from './components/modals/WhatsNewModal';
 import {AiApprovalGate} from './components/modals/AiApprovalGate';
@@ -147,6 +148,7 @@ export function App() {
                 <BrowserPlatformDialogs />
                 <BrowserRouter basename={WEB_UI_BASE_PATH}>
                     <ConnectionHealthMonitor />
+                    <OpenConnectionLink />
                     <PluginRuntimeWarningToasts />
                     <KeybindingsProvider>
                         <PluginSlotProvider>

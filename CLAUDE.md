@@ -57,6 +57,19 @@ Kept on purpose (renaming would break compatibility or is invisible):
   packages declare `min_tabularis_version` and are checked against the app version, so a
   ForgeDB 0.1.0 would refuse them.
 
+## Opening a database from ForgeSites (2026-12-17)
+
+Carlos asked for a button on each ForgeSites site that opens its database in ForgeDB.
+ForgeSites opens `forgedb://open?name=&driver=mysql&host=&port=&user=&password=&database=`.
+`plugins/deep_link.rs` (`parse_open_url`) accepts it **only for MySQL on this computer**
+(127.0.0.1, localhost, ::1) with plain database and user names, so a link on a web page can't
+point ForgeDB at another server. The request is emitted as `forgedb://open-connection` and kept
+for a cold start (`consume_pending_open_connection`). `components/OpenConnectionLink.tsx` (main
+window only) reuses a saved connection with the same driver, host, port, user and database
+(refreshing its password if connecting fails), or saves a new one named after the site, then
+connects and shows it. The single-instance handler looks for `forgedb:` arguments (it still
+said `tabularis:` after the rebrand).
+
 ## AI clients and built-in plugins (2026-12-16)
 
 - The MCP page offers only **Claude Desktop and Claude Code** (Carlos); Codex, Cursor,

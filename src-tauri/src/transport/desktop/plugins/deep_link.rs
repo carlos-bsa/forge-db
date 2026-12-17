@@ -12,6 +12,19 @@ use tauri::{AppHandle, Emitter, Manager};
 /// URL is delivered before the webview's event listener exists and silently
 /// dropped.
 pub fn handle_url(app: &AppHandle, raw: &str) {
+    if let Some(open) = parse_open_url(raw) {
+        if let Ok(mut slot) = PENDING_OPEN.lock() {
+            *slot = Some(open.clone());
+        }
+        if let Err(err) = app.emit(OPEN_CONNECTION_EVENT, &open) {
+            log::error!("Failed to emit {}: {}", OPEN_CONNECTION_EVENT, err);
+        }
+        if let Some(win) = app.get_webview_window("main") {
+            let _ = win.unminimize();
+            let _ = win.set_focus();
+        }
+        return;
+    }
     let Some(req) = parse_install_url(raw) else {
         log::info!("Ignoring tabularis:// URL: {}", raw);
         return;
@@ -52,4 +65,10 @@ pub fn consume_pending_deep_link_install(
     state: tauri::State<'_, std::sync::Arc<PendingInstall>>,
 ) -> Option<PluginInstallRequest> {
     state.0.lock().ok().and_then(|mut slot| slot.take())
+}
+
+/// Takes the open request a cold start received before the window listened.
+#[tauri::command]
+pub fn consume_pending_open_connection() -> Option<OpenConnectionRequest> {
+    PENDING_OPEN.lock().ok().and_then(|mut slot| slot.take())
 }
