@@ -4,13 +4,13 @@ concurrency:
   group: format-${{ github.ref }}
   cancel-in-progress: true
 
-# No path filter: `prettier --check .` covers files outside the paths ci.yml checks
-# (e2e/, scripts/, plugins/, packages/*, root configs).
-# Run by hand only (Actions > Run workflow) since 2026-12-17: GitHub-hosted minutes for
-# private repositories cost money (Carlos has no budget for them). Run the same checks
-# locally before pushing: pnpm typecheck, pnpm lint, pnpm test, and cargo test in src-tauri.
+# No path filter: `prettier --check .` covers files outside the paths that
+# trigger ci.yml (e2e/, scripts/, plugins/, packages/*, root configs).
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
