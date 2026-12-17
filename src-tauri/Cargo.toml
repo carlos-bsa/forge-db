@@ -1,6 +1,6 @@
 [package]
 name = "tabularis"
-version = "0.36.0"
+version = "0.36.1"
 description = "ForgeDB - Blacksmith Agency's database client, built on Tabularis"
 authors = ["Debba", "Blacksmith Agency"]
 edition = "2021"

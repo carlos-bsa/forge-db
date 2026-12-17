@@ -75,17 +75,26 @@ Same model as ForgeSites and ForgeGIT: one releases-only repo per app.
 - `.github/workflows/build.yml`: a push to `main` whose `package.json` version has no
   release builds the Windows NSIS setup (`ForgeDB_<v>_x64-setup.exe`, plus a zip because
   Carlos can't download bare .exe files), releases it here (private) and publishes it to
-  **`carlos-bsa/forge-db-releases`** (public) with `latest.json`, and copies `CHANGELOG.md`
-  there for What's New. Release notes are the version's section of `CHANGELOG.md`.
+  **`carlos-bsa/forge-db-releases`** with `latest.json`. Release notes are the version's
+  section of `CHANGELOG.md`, which must come first in the file.
 - To release: bump `version` in `package.json`, run `node scripts/sync-version.js` (updates
   tauri.conf.json, Cargo.toml, web-ui), add the CHANGELOG section, push to main.
-- The app's updater (Tauri) reads
-  `https://github.com/carlos-bsa/forge-db-releases/releases/latest/download/latest.json`
-  (public: no token in the app) and checks the signature against `plugins.updater.pubkey`.
-  `updater.rs` `GITHUB_REPO` (the "what's new / download" check) points there too.
+- **The releases repository is private, like ForgeSites'** (Carlos, 2026-12-16; it was
+  public for 0.36.0). The app reads it with a read-only token built in at compile time
+  (`FORGEDB_UPDATE_TOKEN` from the `UPDATE_TOKEN` secret, `option_env!` in
+  `transport/desktop/updater.rs`): the update check calls the GitHub API with it, and the
+  Tauri updater reads the latest release's `latest.json` through its API asset address with
+  `Authorization` and `Accept: application/octet-stream`; `latest.json`'s `url` is the
+  setup's API asset address too. The signature is still checked against
+  `plugins.updater.pubkey`. The build fails without `UPDATE_TOKEN`. A refused (expired)
+  token makes the check say so; the next version is then installed by hand once. 0.36.0
+  was built without a token, so it can't see 0.36.1.
+- What's New is built into the app (`useChangelog` imports `CHANGELOG.md`), so nothing reads
+  the releases repository for it.
 - Secrets in forge-db: `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`
   (the key pair was made for ForgeDB on 2026-12-16; losing it means installed copies can't
-  update), `RELEASES_TOKEN` (Contents read/write on forge-db-releases).
+  update), `RELEASES_TOKEN` (Contents read/write on forge-db-releases), `UPDATE_TOKEN`
+  (fine-grained, Contents **read-only** on forge-db-releases only; it ships inside the app).
 - **Windows only** for now, like ForgeGIT. The Windows setup is not code-signed
   (SmartScreen warns). macOS/Linux builds can be added from Tabularis's old build.yml (git
   history) when needed.

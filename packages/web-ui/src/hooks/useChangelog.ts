@@ -1,11 +1,10 @@
-import {useEffect, useState} from 'react';
+import {useMemo} from 'react';
 import {type ChangelogEntry, parseChangelog} from '@/utils/changelog';
 import {versionLinks} from '@/data/changelog';
-import {RELEASES_URL} from '@/config/links';
-
-// ForgeDB's source repository is private: the Build workflow copies CHANGELOG.md to the
-// public releases repository, where the app reads it.
-const CHANGELOG_RAW_URL = `${RELEASES_URL.replace('github.com', 'raw.githubusercontent.com')}/main/CHANGELOG.md`;
+// The app's own CHANGELOG, built in: ForgeDB's releases repository is private, so the app
+// can't read it from GitHub, and What's New is about the version that is running anyway.
+// eslint-disable-next-line no-restricted-imports -- CHANGELOG.md is at the repo root, outside '@/'
+import changelogMarkdown from '../../../../CHANGELOG.md?raw';
 
 interface UseChangelogResult {
     entries: ChangelogEntry[];
@@ -14,38 +13,9 @@ interface UseChangelogResult {
 }
 
 export function useChangelog(enabled = true): UseChangelogResult {
-    const [entries, setEntries] = useState<ChangelogEntry[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    useEffect(() => {
-        if (!enabled) return;
-        let cancelled = false;
-        const controller = new AbortController();
-
-        fetch(CHANGELOG_RAW_URL, {signal: controller.signal})
-            .then((res) => {
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return res.text();
-            })
-            .then((md) => {
-                if (!cancelled) {
-                    setEntries(parseChangelog(md, versionLinks));
-                    setIsLoading(false);
-                }
-            })
-            .catch((err) => {
-                if (!cancelled) {
-                    setError(err.message);
-                    setIsLoading(false);
-                }
-            });
-
-        return () => {
-            cancelled = true;
-            controller.abort();
-        };
-    }, [enabled]);
-
-    return {entries, isLoading: enabled && isLoading, error};
+    const entries = useMemo(
+        () => (enabled ? parseChangelog(changelogMarkdown, versionLinks) : []),
+        [enabled],
+    );
+    return {entries, isLoading: false, error: null};
 }

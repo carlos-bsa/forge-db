@@ -1,7 +1,7 @@
 {
   "name": "forgedb",
   "private": true,
-  "version": "0.36.0",
+  "version": "0.36.1",
   "type": "module",
   "links": {
     "website": "https://github.com/carlos-bsa/forge-db-releases",

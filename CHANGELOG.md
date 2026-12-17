@@ -1,3 +1,17 @@
+# [0.36.1](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.1) (2026-12-16)
+
+ForgeDB's own changes; the Tabularis code is still 0.36.0.
+
+### Features
+
+* **plugins:** PostgreSQL, SQL Server, Elasticsearch, Google Sheets and CSV Folder come built in and are turned on at first start (CSV Folder needs Python)
+* **mcp:** the MCP page offers Claude Desktop and Claude Code only
+
+### Bug Fixes
+
+* **updates:** read updates from the private releases repository with a built-in read-only token; What's New is built into the app. 0.36.0 can't see this update: install 0.36.1 by hand once
+
+
 # [0.36.0](https://github.com/TabularisDB/tabularis/compare/v0.35.0...v0.36.0) (2026-12-11)
 
 ForgeDB's first release: Tabularis 0.36.0 as Blacksmith Agency's ForgeDB, with its own name, icon, colours, data folder and update source (see NOTICE). Tabularis's notes for 0.36.0 follow.

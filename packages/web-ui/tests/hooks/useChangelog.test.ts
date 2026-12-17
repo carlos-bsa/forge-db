@@ -1,23 +1,21 @@
-import {renderHook, waitFor} from '@testing-library/react';
+import {renderHook} from '@testing-library/react';
 import {afterEach, expect, it, vi} from 'vitest';
 import {useChangelog} from '@/hooks/useChangelog';
+import {APP_VERSION} from '@/version';
 
 afterEach(() => vi.unstubAllGlobals());
 
-it('fetches only when requested and aborts an outstanding request on close', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-        ok: true,
-        text: async () => '# Changelog\n\n## [1.0.0]\n\n- First release\n',
-    });
+it('reads the built-in changelog only when requested, without the network', () => {
+    const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    const {result, rerender, unmount} = renderHook(({enabled}) => useChangelog(enabled), {
+    const {result, rerender} = renderHook(({enabled}) => useChangelog(enabled), {
         initialProps: {enabled: false},
     });
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(result.current.entries).toEqual([]);
     rerender({enabled: true});
-    await waitFor(() => expect(result.current.isLoading).toBe(false));
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const signal = fetchMock.mock.calls[0][1].signal as AbortSignal;
-    unmount();
-    expect(signal.aborted).toBe(true);
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.error).toBeNull();
+    // The release workflow takes its notes from the version's section, so it must lead.
+    expect(result.current.entries[0]?.version).toBe(APP_VERSION);
+    expect(fetchMock).not.toHaveBeenCalled();
 });
