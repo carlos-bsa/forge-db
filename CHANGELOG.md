@@ -1,3 +1,10 @@
+# [0.36.2](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.2) (2026-12-16)
+
+### Changes
+
+* **updates:** no release channel to pick: every install updates from ForgeDB's releases
+* **settings:** the Info page no longer shows "(Beta)" or the Built on Tabularis section; the licence and NOTICE ship with the app
+
 # [0.36.1](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.1) (2026-12-16)
 
 ForgeDB's own changes; the Tabularis code is still 0.36.0.
