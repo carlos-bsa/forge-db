@@ -91,11 +91,11 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           # Built into the app (updater.rs) to read the private releases repository.
-          FORGEDB_UPDATE_TOKEN: ${{ secrets.UPDATE_TOKEN }}
+          FORGEDB_UPDATE_TOKEN: ${{ secrets.UPDATE_TOKEN || secrets.UPDATES_TOKEN }}
         run: |
           # Like ForgeSites: a build without the token can never see an update, so don't make one.
           if (-not $env:FORGEDB_UPDATE_TOKEN) {
-            Write-Output "::error::No UPDATE_TOKEN secret: the app could not read updates from $env:UPDATE_REPO."
+            Write-Output "::error::No UPDATE_TOKEN (or UPDATES_TOKEN) secret: the app could not read updates from $env:UPDATE_REPO."
             exit 1
           }
           $extra = @()
