@@ -6,13 +6,6 @@ name: Build
 # from (carlos-bsa/forge-db-releases), which the app reads with a read-only token built in.
 # Run by hand (Actions > Build > Run workflow) it builds the same files, released or not.
 #
-# Runs on Carlos's own Windows computer, a self-hosted runner (labels self-hosted, Windows),
-# since 2026-12-17: GitHub-hosted minutes for private repos cost money and self-hosted ones
-# don't. One job, so nothing goes through artifact storage either. The runner needs, installed
-# once: Visual Studio Build Tools (C++), rustup, Git for Windows (bash), Strawberry Perl
-# (C:\Strawberry, for the vendored OpenSSL), the GitHub CLI and PowerShell. Node and pnpm come
-# from the actions. A push to main waits until the runner is online.
-#
 # Secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD (sign updates;
 # their public key is plugins.updater.pubkey in src-tauri/tauri.conf.json), RELEASES_TOKEN
 # (fine-grained, Contents read/write on the releases repo), UPDATE_TOKEN (fine-grained,
@@ -26,7 +19,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 # One run at a time: a second push waits instead of racing to release the same version.
 concurrency:
@@ -37,23 +30,15 @@ env:
   UPDATE_REPO: ${{ vars.UPDATE_REPO || 'carlos-bsa/forge-db-releases' }}
 
 jobs:
-  build:
-    name: Build and release
-    runs-on: [self-hosted, Windows]
-    timeout-minutes: 120
-    defaults:
-      run:
-        shell: bash
+  version:
+    name: Version
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      released: ${{ steps.v.outputs.released }}
     steps:
       - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-
-      - name: Version
-        id: v
+      - id: v
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -70,25 +55,36 @@ jobs:
             echo "v$v is released already: nothing to release (raise the version to release one)."
           fi
 
-      # On a push, only when there's a version to release; by hand, always.
-      - name: Rust
-        if: steps.v.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
-        run: rustup toolchain install stable --profile minimal && rustup default stable
+  windows:
+    name: Windows
+    needs: version
+    # On a push, only when there's a version to release; by hand, always.
+    if: needs.version.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
 
       - name: Install dependencies
-        if: steps.v.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
         run: pnpm install --frozen-lockfile
 
       # Driver plugins that ship inside the setup (src-tauri/src/plugins/bundled.rs).
       - name: Fetch the bundled plugins
-        if: steps.v.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
         run: node scripts/fetch-bundled-plugins.mjs win-x64
 
       # PowerShell, not bash: the vendored OpenSSL is configured with perl, and Git Bash's
       # perl lacks modules OpenSSL needs (Locale::Maketext::Simple). Strawberry Perl has them.
       - name: Build the setup
-        if: steps.v.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
-        shell: powershell
+        shell: pwsh
         env:
           NODE_OPTIONS: --max-old-space-size=4096
           OPENSSL_SRC_PERL: C:\Strawberry\perl\bin\perl.exe
@@ -102,10 +98,6 @@ jobs:
             Write-Output "::error::No UPDATE_TOKEN (or UPDATES_TOKEN) secret: the app could not read updates from $env:UPDATE_REPO."
             exit 1
           }
-          if (-not (Test-Path $env:OPENSSL_SRC_PERL)) {
-            Write-Output "::error::Strawberry Perl isn't installed on the runner (winget install StrawberryPerl.StrawberryPerl)."
-            exit 1
-          }
           $extra = @()
           if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {
             Write-Output "::warning::No TAURI_SIGNING_PRIVATE_KEY secret: the setup isn't signed for automatic updates."
@@ -117,19 +109,44 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Collect
-        if: steps.v.outputs.released != 'true' || github.event_name == 'workflow_dispatch'
+        shell: bash
         env:
-          V: ${{ steps.v.outputs.version }}
+          V: ${{ needs.version.outputs.version }}
         run: |
-          rm -rf installers && mkdir -p installers
+          mkdir -p out
           bundle=src-tauri/target/release/bundle/nsis
           ls -la "$bundle"
-          cp "$bundle/ForgeDB_${V}_x64-setup.exe" installers/
+          cp "$bundle/ForgeDB_${V}_x64-setup.exe" out/
           if [ -f "$bundle/ForgeDB_${V}_x64-setup.exe.sig" ]; then
-            cp "$bundle/ForgeDB_${V}_x64-setup.exe.sig" installers/
+            cp "$bundle/ForgeDB_${V}_x64-setup.exe.sig" out/
           fi
-          # Carlos can't download bare .exe files: the setup also comes in a zip.
-          powershell -NoProfile -Command "Compress-Archive -Force -Path installers/ForgeDB_${V}_x64-setup.exe -DestinationPath installers/ForgeDB_${V}_x64-setup.zip"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: forgedb-windows
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    name: Release
+    needs: [version, windows]
+    if: needs.version.outputs.released != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: forgedb-windows
+          path: installers
+
+      - name: Release notes
+        env:
+          V: ${{ needs.version.outputs.version }}
+        run: |
           # The version's section of CHANGELOG.md, if it has one.
           awk -v v="$V" '
             /^##? \[?[0-9]+\.[0-9]+\.[0-9]+/ { if (found) exit; if (index($0, v)) { found = 1; next } }
@@ -139,11 +156,12 @@ jobs:
           cat notes.md
 
       - name: Release here
-        if: steps.v.outputs.released != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          V: ${{ steps.v.outputs.version }}
+          V: ${{ needs.version.outputs.version }}
         run: |
+          # Carlos can't download bare .exe files: the setup also comes in a zip.
+          (cd installers && zip -q "ForgeDB_${V}_x64-setup.zip" "ForgeDB_${V}_x64-setup.exe")
           if gh release view "v$V" >/dev/null 2>&1; then
             echo "v$V was released meanwhile: nothing to do."
             exit 0
@@ -153,10 +171,9 @@ jobs:
       # The copy the app updates from. The repository is private: the app reads it through the
       # GitHub API with its built-in token, so latest.json points at the setup's API address.
       - name: Publish to the releases repository
-        if: steps.v.outputs.released != 'true'
         env:
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
-          V: ${{ steps.v.outputs.version }}
+          V: ${{ needs.version.outputs.version }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::warning::No RELEASES_TOKEN secret: not published to $UPDATE_REPO, so installed copies won't see it."
