@@ -1170,10 +1170,6 @@
       "npm": "Ekosistem npm",
       "cargo": "Ekosistem Cargo"
     },
-    "releaseChannel": "Kanal rilis",
-    "releaseChannelDesc": "Stable berisi rilis yang sudah diuji. Nightly dibangun dari cabang main terbaru — lebih baru, tetapi mungkin tidak stabil.",
-    "channelStable": "Stable",
-    "channelNightly": "Nightly",
     "autoCheckUpdates": "Periksa pembaruan saat memulai",
     "autoCheckUpdatesDesc": "Periksa versi baru secara otomatis saat aplikasi dibuka",
     "checkNow": "Periksa Pembaruan Sekarang",
@@ -1582,7 +1578,6 @@
     "currentVersion": "Versi saat ini",
     "managedByPackageManager": "Pembaruan dikelola oleh {{source}}",
     "managedByPackageManagerDesc": "Gunakan package manager Anda untuk memperbarui ForgeDB.",
-    "nightlyWarning": "Build nightly adalah pra-rilis yang tidak stabil. Hanya aset yang dibangun untuk kanal nightly yang dipasang.",
     "serverManagedTitle": "Pembaruan dikelola server",
     "serverManagedDesc": "Browser tidak dapat mengganti binary server ForgeDB. Minta administrator server untuk mengikuti panduan upgrade.",
     "serverVersion": "Versi server",

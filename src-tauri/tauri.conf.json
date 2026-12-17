@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "ForgeDB",
   "mainBinaryName": "forgedb",
-  "version": "0.36.1",
+  "version": "0.36.2",
   "identifier": "com.blacksmithagency.forgedb",
   "build": {
     "frontendDist": "../packages/web-ui/dist",
@@ -54,7 +54,9 @@
     "targets": "all",
     "resources": {
       "../packages/web-ui/dist/": "web-ui/",
-      "bundled-plugins/": "bundled-plugins/"
+      "bundled-plugins/": "bundled-plugins/",
+      "../LICENSE": "LICENSE",
+      "../NOTICE": "NOTICE"
     },
     "icon": [
       "icons/32x32.png",

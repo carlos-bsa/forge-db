@@ -1187,10 +1187,6 @@
       "npm": "منظومة npm",
       "cargo": "منظومة Cargo"
     },
-    "releaseChannel": "قناة الإصدار",
-    "releaseChannelDesc": "تقدّم القناة المستقرة إصدارات مختبَرة. أما الإصدارات الليلية فتُبنى من أحدث فرع main — وهي أحدث، لكنها قد تكون غير مستقرة.",
-    "channelStable": "مستقر",
-    "channelNightly": "ليلي",
     "autoCheckUpdates": "التحقق من التحديثات عند بدء التشغيل",
     "autoCheckUpdatesDesc": "التحقق تلقائيًا من وجود إصدارات جديدة عند تشغيل التطبيق",
     "checkNow": "التحقق من التحديثات الآن",
@@ -1617,7 +1613,6 @@
     "currentVersion": "الإصدار الحالي",
     "managedByPackageManager": "التحديثات تُدار بواسطة {{source}}",
     "managedByPackageManagerDesc": "استخدم مدير الحزم لتحديث ForgeDB.",
-    "nightlyWarning": "الإصدارات الليلية إصدارات أولية غير مستقرة. لا يتم تثبيت إلا الملفات المبنية للقناة الليلية.",
     "serverManagedTitle": "تحديثات يديرها الخادم",
     "serverManagedDesc": "لا يمكن للمتصفح استبدال الملف التنفيذي لخادم ForgeDB. اطلب من مسؤول الخادم اتباع دليل الترقية.",
     "serverVersion": "إصدار الخادم",

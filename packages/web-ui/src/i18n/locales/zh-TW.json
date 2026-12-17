@@ -1165,10 +1165,6 @@
             "npm": "npm 生態",
             "cargo": "Cargo 生態"
         },
-        "releaseChannel": "發行管道",
-        "releaseChannelDesc": "Stable 提供經過測試的版本。Nightly 由最新的 main 分支建置，較新但可能不穩定。",
-        "channelStable": "Stable",
-        "channelNightly": "Nightly",
         "autoCheckUpdates": "啟動時檢查更新",
         "autoCheckUpdatesDesc": "應用啟動時自動檢查新版本",
         "checkNow": "立即檢查更新",
@@ -1572,7 +1568,6 @@
         "currentVersion": "目前版本",
         "managedByPackageManager": "更新由 {{source}} 管理",
         "managedByPackageManagerDesc": "使用您的包管理器更新 ForgeDB。",
-        "nightlyWarning": "Nightly 版本是不穩定的預覽版。只會安裝為 nightly 管道建置的檔案。",
         "serverManagedTitle": "伺服器管理的更新",
         "serverManagedDesc": "瀏覽器無法取代 ForgeDB 伺服器二進位制檔案。請讓伺服器管理員按照升級指南操作。",
         "serverVersion": "伺服器版本",

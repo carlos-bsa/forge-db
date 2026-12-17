@@ -1052,8 +1052,6 @@
     "version": "Version",
     "aboutForgeDb": "Blacksmith Agency's database client for MySQL/MariaDB, PostgreSQL and SQLite, built on Tabularis.",
     "sourceOnGithub": "Source on GitHub",
-    "basedOnTabularis": "Built on Tabularis",
-    "basedOnTabularisDesc": "ForgeDB is a fork of Tabularis by Andrea Debernardi and its contributors, under the Apache License 2.0.",
     "starOnGithub": "Star on GitHub",
     "ai": {
       "chatgpt": {
@@ -1175,10 +1173,6 @@
       "npm": "npm ecosystem",
       "cargo": "Cargo ecosystem"
     },
-    "releaseChannel": "Release channel",
-    "releaseChannelDesc": "Stable ships tested releases. Nightly builds from the latest main branch — newer, but may be unstable.",
-    "channelStable": "Stable",
-    "channelNightly": "Nightly",
     "autoCheckUpdates": "Check for updates on startup",
     "autoCheckUpdatesDesc": "Automatically check for new versions when the app launches",
     "checkNow": "Check for Updates Now",
@@ -1587,7 +1581,6 @@
     "currentVersion": "Current version",
     "managedByPackageManager": "Updates managed by {{source}}",
     "managedByPackageManagerDesc": "Use your package manager to update ForgeDB.",
-    "nightlyWarning": "Nightly builds are unstable pre-releases. Only assets built for the nightly channel are installed.",
     "serverManagedTitle": "Server-managed updates",
     "serverManagedDesc": "A browser cannot replace the ForgeDB server binary. Ask the server administrator to follow the upgrade guide.",
     "serverVersion": "Server version",

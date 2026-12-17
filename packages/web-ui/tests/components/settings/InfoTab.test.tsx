@@ -4,13 +4,7 @@ import {InfoTab} from '@/components/settings/InfoTab';
 import type {Settings} from '@/contexts/SettingsContext';
 
 const translations: Record<string, string> = {
-    'settings.releaseChannel': 'Release channel',
-    'settings.releaseChannelDesc':
-        'Stable ships tested releases. Nightly builds from the latest main branch — newer, but may be unstable.',
-    'settings.channelStable': 'Stable',
-    'settings.channelNightly': 'Nightly',
-    'update.nightlyWarning':
-        'Nightly builds are unstable pre-releases. Only assets built for the nightly channel are installed.',
+    'settings.autoCheckUpdates': 'Check for updates automatically',
     'update.managedByPackageManager': 'Updates managed by {{source}}',
     'update.managedByPackageManagerDesc': 'Use your package manager to update ForgeDB.',
     'update.serverManagedTitle': 'Server-managed updates',
@@ -90,19 +84,17 @@ vi.mock('@/hooks/useUpdate', () => ({
 
 interface RenderInfoTabOptions {
     installationSource?: string | null;
-    releaseChannel?: Settings['releaseChannel'];
     updateSetting?: (...args: unknown[]) => void;
     updaterMode?: 'native' | 'server-managed';
 }
 
 function renderInfoTab({
     installationSource = null,
-    releaseChannel,
     updateSetting = vi.fn(),
     updaterMode = 'native',
 }: RenderInfoTabOptions) {
     mockUseSettings.mockReturnValue({
-        settings: {releaseChannel} as Settings,
+        settings: {} as Settings,
         updateSetting,
     });
     mockUseUpdate.mockReturnValue({
@@ -133,36 +125,21 @@ describe('InfoTab', () => {
         vi.clearAllMocks();
     });
 
-    it('shows the release channel selector on a direct install', () => {
+    it('offers no release channel: every install updates from the releases', () => {
         renderInfoTab({installationSource: null});
-        expect(screen.getByText('Release channel')).toBeInTheDocument();
+        expect(screen.getByText('Check for updates automatically')).toBeInTheDocument();
+        expect(screen.queryByRole('button', {name: 'Nightly'})).not.toBeInTheDocument();
+        expect(screen.queryByText('settings.releaseChannel')).not.toBeInTheDocument();
     });
 
-    it('persists a channel change', () => {
-        const updateSetting = vi.fn();
-        renderInfoTab({installationSource: null, updateSetting});
-        fireEvent.click(screen.getByRole('button', {name: 'Nightly'}));
-        expect(updateSetting).toHaveBeenCalledWith('releaseChannel', 'nightly');
-    });
-
-    it('hides the selector for managed installs', () => {
+    it('hides the update settings for managed installs', () => {
         renderInfoTab({installationSource: 'aur'});
-        expect(screen.queryByText('Release channel')).not.toBeInTheDocument();
+        expect(screen.queryByText('Check for updates automatically')).not.toBeInTheDocument();
     });
 
     it('shows the custom package manager name', () => {
         renderInfoTab({installationSource: 'Solus'});
         expect(screen.getByText('Updates managed by Solus')).toBeInTheDocument();
-        expect(screen.queryByText('Release channel')).not.toBeInTheDocument();
-    });
-
-    it('shows the nightly warning when the nightly channel is selected', () => {
-        renderInfoTab({installationSource: null, releaseChannel: 'nightly'});
-        expect(
-            screen.getByText(
-                'Nightly builds are unstable pre-releases. Only assets built for the nightly channel are installed.',
-            ),
-        ).toBeInTheDocument();
     });
 
     it('shows server build details and upgrade guidance in web mode', () => {
