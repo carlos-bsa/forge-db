@@ -50,3 +50,29 @@ fn claude_desktop_config_is_directly_under_the_os_claude_directory() {
         )
     );
 }
+
+#[test]
+fn maps_a_windows_program_into_wsl() {
+    assert_eq!(
+        wsl_mount_path(r"C:\Users\Blacksmith\AppData\Local\ForgeDB\forgedb.exe"),
+        "/mnt/c/Users/Blacksmith/AppData/Local/ForgeDB/forgedb.exe"
+    );
+    assert_eq!(wsl_mount_path("/usr/bin/forgedb"), "/usr/bin/forgedb");
+}
+
+#[test]
+fn quotes_only_what_needs_it() {
+    assert_eq!(
+        shell_quote("/mnt/c/ForgeDB/forgedb.exe"),
+        "/mnt/c/ForgeDB/forgedb.exe"
+    );
+    assert_eq!(
+        shell_quote("/mnt/c/Program Files/x.exe"),
+        "'/mnt/c/Program Files/x.exe'"
+    );
+    assert_eq!(
+        shell_quote(r"C:\ForgeDB\forgedb.exe"),
+        r"'C:\ForgeDB\forgedb.exe'"
+    );
+    assert_eq!(shell_quote("it's"), r"'it'\''s'");
+}

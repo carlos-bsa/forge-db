@@ -74,6 +74,10 @@ said `tabularis:` after the rebrand).
 
 - The MCP page offers only **Claude Desktop and Claude Code** (Carlos); Codex, Cursor,
   Windsurf and Antigravity were removed (`application/mcp_host.rs`).
+- **Claude Code means Claude Code in WSL on Windows** (Carlos, 2026-12-17): Install runs
+  `wsl.exe -e bash -lic 'claude mcp add --scope user forgedb "$(wslpath -u <forgedb.exe>)" -- --mcp'`
+  (login + interactive so nvm's or ~/.local/bin's `claude` is found; WSL runs the Windows
+  program over stdio), and "installed" means WSL's `~/.claude.json` names `forgedb`.
 - **Built-in driver plugins** (Carlos): PostgreSQL, SQL Server, Elasticsearch, Google Sheets
   and CSV Folder ship inside the Windows setup. They are the Tabularis plugins, unchanged,
   pinned with their SHA-256 in `src-tauri/bundled-plugins/plugins.json`; the release build
