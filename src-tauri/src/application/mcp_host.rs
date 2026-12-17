@@ -66,6 +66,7 @@ fn get_status_blocking() -> Result<Vec<McpClientStatus>, String> {
         .into_iter()
         .map(|client| {
             let installed = match client.client_type {
+                "command" if cfg!(windows) => is_installed_in_wsl(),
                 "command" => client
                     .config_path
                     .as_ref()
@@ -79,9 +80,13 @@ fn get_status_blocking() -> Result<Vec<McpClientStatus>, String> {
                 client_id: client.id.to_string(),
                 client_name: client.name.to_string(),
                 installed,
-                config_path: client
-                    .config_path
-                    .map(|path| path.to_string_lossy().to_string()),
+                config_path: if client.client_type == "command" && cfg!(windows) {
+                    Some("~/.claude.json (WSL)".to_string())
+                } else {
+                    client
+                        .config_path
+                        .map(|path| path.to_string_lossy().to_string())
+                },
                 executable_path: executable_path.clone(),
                 client_type: client.client_type.to_string(),
                 manual_command: build_manual_command(client.id, &executable_path),
@@ -105,19 +110,30 @@ fn install_config_blocking(client_id: &str) -> Result<String, String> {
             .ok_or_else(|| format!("Unsupported command client: {}", client.id))?;
         let manual_command = build_manual_command(client.id, &executable)
             .unwrap_or_else(|| format!("{} {}", program, args.join(" ")));
-        let output = std::process::Command::new(&program)
-            .args(&args)
-            .output()
-            .map_err(|error| {
+        let output = hidden_command(&program).args(&args).output().map_err(|error| {
+            if cfg!(windows) {
                 format!(
-                    "{} CLI not found. Run manually:\n{}\n(Error: {})",
-                    client.name, manual_command, error
+                    "WSL isn't available, and Claude Code runs there. Install WSL, then Claude Code in it, then run this in WSL:\n{manual_command}\n(Error: {error})"
                 )
-            })?;
+            } else {
+                format!(
+                    "{} isn't installed. Install it, or run this in a terminal:\n{manual_command}\n(Error: {error})",
+                    client.name
+                )
+            }
+        })?;
 
         if !output.status.success() {
+            // 127: the shell didn't find `claude`.
+            if output.status.code() == Some(127) {
+                return Err(format!(
+                    "{} isn't installed{}. Install it, then try again or run:\n{manual_command}",
+                    client.name,
+                    if cfg!(windows) { " in WSL" } else { "" }
+                ));
+            }
             let stderr = String::from_utf8_lossy(&output.stderr);
-            return Err(format!("{program} mcp add failed: {stderr}"));
+            return Err(format!("claude mcp add failed: {}", stderr.trim()));
         }
 
         return Ok(client.name.to_string());
@@ -196,25 +212,101 @@ fn is_command_client_installed(path: &PathBuf) -> bool {
         .unwrap_or(false)
 }
 
+/// Claude Code is added with its own CLI. On Windows that's the one in WSL
+/// (BSA works in WSL, like ForgeSites): `wsl.exe` runs it in a login,
+/// interactive bash so nvm's or ~/.local/bin's `claude` is found, and the
+/// server is this program through its /mnt path (WSL runs Windows programs).
 fn build_command_client_invocation(
     client_id: &str,
     executable: &str,
 ) -> Option<(String, Vec<String>)> {
-    match client_id {
-        "claude_code" => Some((
-            "claude".to_string(),
-            vec![
-                "mcp", "add", "--scope", "user", "forgedb", executable, "--", "--mcp",
-            ]
-            .into_iter()
-            .map(str::to_string)
-            .collect(),
-        )),
-        _ => None,
+    if client_id != "claude_code" {
+        return None;
+    }
+    if cfg!(windows) {
+        let script = format!(
+            "claude mcp add --scope user forgedb \"$(wslpath -u {})\" -- --mcp",
+            shell_quote(executable)
+        );
+        return Some((
+            "wsl.exe".to_string(),
+            vec!["-e".into(), "bash".into(), "-lic".into(), script],
+        ));
+    }
+    Some((
+        "claude".to_string(),
+        [
+            "mcp", "add", "--scope", "user", "forgedb", executable, "--", "--mcp",
+        ]
+        .into_iter()
+        .map(str::to_string)
+        .collect(),
+    ))
+}
+
+/// What to run by hand: in WSL on Windows, in a terminal elsewhere.
+fn build_manual_command(client_id: &str, executable: &str) -> Option<String> {
+    if client_id != "claude_code" {
+        return None;
+    }
+    let exe = if cfg!(windows) {
+        wsl_mount_path(executable)
+    } else {
+        executable.to_string()
+    };
+    Some(format!(
+        "claude mcp add --scope user forgedb {} -- --mcp",
+        shell_quote(&exe)
+    ))
+}
+
+/// `C:\Users\me\forgedb.exe` as WSL sees it: `/mnt/c/Users/me/forgedb.exe`.
+fn wsl_mount_path(path: &str) -> String {
+    let mut chars = path.chars();
+    match (chars.next(), chars.next()) {
+        (Some(drive), Some(':')) if drive.is_ascii_alphabetic() => format!(
+            "/mnt/{}{}",
+            drive.to_ascii_lowercase(),
+            chars.as_str().replace('\\', "/")
+        ),
+        _ => path.replace('\\', "/"),
     }
 }
 
-fn build_manual_command(client_id: &str, executable: &str) -> Option<String> {
-    let (program, args) = build_command_client_invocation(client_id, executable)?;
-    Some(format!("{} {}", program, args.join(" ")))
+/// Quotes a word for sh only when it needs it.
+fn shell_quote(word: &str) -> String {
+    if !word.is_empty()
+        && word
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || "/._-:".contains(c))
+    {
+        return word.to_string();
+    }
+    format!("'{}'", word.replace('\'', "'\\''"))
+}
+
+/// Whether Claude Code in WSL lists ForgeDB (its ~/.claude.json names it).
+fn is_installed_in_wsl() -> bool {
+    hidden_command("wsl.exe")
+        .args([
+            "-e",
+            "sh",
+            "-c",
+            "grep -qs '\"forgedb\"' \"$HOME/.claude.json\"",
+        ])
+        .output()
+        .is_ok_and(|output| output.status.success())
+}
+
+/// A command that opens no console window on Windows.
+fn hidden_command(program: &str) -> std::process::Command {
+    #[allow(unused_mut)]
+    let mut command = std::process::Command::new(program);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+    command
 }

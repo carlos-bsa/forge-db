@@ -1,3 +1,10 @@
+# [0.36.4](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.4) (2026-12-17)
+
+### Fixes
+
+* **mcp:** on Windows, Install for Claude Code adds ForgeDB to Claude Code in WSL (where BSA runs it), and says so when WSL or Claude Code is missing
+* **errors:** error messages no longer start with "TabularisClientError:"
+
 # [0.36.3](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.3) (2026-12-17)
 
 ### Features

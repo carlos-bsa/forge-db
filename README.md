@@ -18,8 +18,8 @@ Debernardi and its contributors, under the Apache License 2.0 (see [LICENSE](LIC
 
 ## Download
 
-- **Windows:** [ForgeDB_0.36.3_x64-setup.exe](https://github.com/carlos-bsa/forge-db-releases/releases/download/v0.36.3/ForgeDB_0.36.3_x64-setup.exe)
-  (also as a [zip](https://github.com/carlos-bsa/forge-db-releases/releases/download/v0.36.3/ForgeDB_0.36.3_x64-setup.zip))
+- **Windows:** [ForgeDB_0.36.4_x64-setup.exe](https://github.com/carlos-bsa/forge-db-releases/releases/download/v0.36.4/ForgeDB_0.36.4_x64-setup.exe)
+  (also as a [zip](https://github.com/carlos-bsa/forge-db-releases/releases/download/v0.36.4/ForgeDB_0.36.4_x64-setup.zip))
 
 Every release is on [forge-db-releases](https://github.com/carlos-bsa/forge-db-releases/releases).
 Installed copies update themselves from there (Settings → Info → Check for Updates).

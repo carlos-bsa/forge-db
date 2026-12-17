@@ -19,6 +19,12 @@ export class TabularisClientError extends Error implements TabularisError {
         this.details = error.details;
         this.requestId = error.requestId;
     }
+
+    // Shown as the message alone: String(error) in an alert would otherwise
+    // read "TabularisClientError: ..." (the class keeps Tabularis's name).
+    override toString(): string {
+        return this.message;
+    }
 }
 
 export function createRequestId(): RequestId {
