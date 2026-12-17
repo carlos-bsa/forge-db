@@ -88,6 +88,11 @@ said `tabularis:` after the rebrand).
 ## Releases and updates
 
 Same model as ForgeSites and ForgeGIT: one releases-only repo per app.
+- **Builds run on Carlos's own PC** (2026-12-17): GitHub-hosted minutes for private repos cost
+  money and Carlos has no budget for them, so `build.yml` runs on a self-hosted Windows runner
+  (labels `self-hosted, Windows`; setup in its header) and waits until that runner is online.
+  `ci.yml` and `format.yml` run only by hand: run their checks locally before pushing
+  (`pnpm typecheck`, `pnpm lint`, `pnpm test`, `cargo test` in `src-tauri`).
 - `.github/workflows/build.yml`: a push to `main` whose `package.json` version has no
   release builds the Windows NSIS setup (`ForgeDB_<v>_x64-setup.exe`, plus a zip because
   Carlos can't download bare .exe files), releases it here (private) and publishes it to
