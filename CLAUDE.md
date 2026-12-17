@@ -88,9 +88,12 @@ said `tabularis:` after the rebrand).
 ## Releases and updates
 
 Same model as ForgeSites and ForgeGIT: one releases-only repo per app.
+- **The source repository is public** (Carlos, 2026-12-17) so GitHub Actions' standard runners
+  are free (private repos' minutes cost money); the releases repository stays private. Never
+  commit a secret: tokens and the signing key live only in Actions secrets.
 - `.github/workflows/build.yml`: a push to `main` whose `package.json` version has no
   release builds the Windows NSIS setup (`ForgeDB_<v>_x64-setup.exe`, plus a zip because
-  Carlos can't download bare .exe files), releases it here (private) and publishes it to
+  Carlos can't download bare .exe files), releases it here and publishes it to
   **`carlos-bsa/forge-db-releases`** with `latest.json`. Release notes are the version's
   section of `CHANGELOG.md`, which must come first in the file.
 - To release: bump `version` in `package.json`, run `node scripts/sync-version.js` (updates
