@@ -48,7 +48,7 @@ fn a_launch_with_only_data_files_opens_them() {
 #[test]
 fn data_files_do_not_change_how_other_arguments_parse() {
     assert!(try_parse_from(["tabularis"]).unwrap().files.is_empty());
-    assert!(try_parse_from(["tabularis", "tabularis://install/duckdb"])
+    assert!(try_parse_from(["tabularis", "forgedb://install/duckdb"])
         .unwrap()
         .files
         .is_empty());
@@ -219,7 +219,11 @@ fn help_lists_web_subcommand_and_options() {
 
 #[test]
 fn platform_launch_arguments_fall_back_to_desktop_defaults() {
-    for platform_argument in ["-psn_0_12345", "tabularis://plugins/example"] {
+    for platform_argument in [
+        "-psn_0_12345",
+        "forgedb://plugins/example",
+        "forgedb://open?name=kem-flow&driver=mysql&host=127.0.0.1&port=3306&user=forgesites&password=p%21&database=kem_flow",
+    ] {
         let args = try_parse_from(["tabularis", platform_argument])
             .expect("platform launch metadata should use desktop defaults");
 
