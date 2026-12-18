@@ -68,7 +68,9 @@ for a cold start (`consume_pending_open_connection`). `components/OpenConnection
 window only) reuses a saved connection with the same driver, host, port, user and database
 (refreshing its password if connecting fails), or saves a new one named after the site, then
 connects and shows it. The single-instance handler looks for `forgedb:` arguments (it still
-said `tabularis:` after the rebrand).
+said `tabularis:` after the rebrand), and so does `cli.rs` (`is_platform_launch_argument`):
+until 0.36.5 it allowed only `tabularis:`, so clap refused a `forgedb://` launch and ForgeDB
+quit before opening a window.
 
 ## AI clients and built-in plugins (2026-12-16)
 

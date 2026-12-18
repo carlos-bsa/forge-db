@@ -1,3 +1,9 @@
+# [0.36.5](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.5) (2026-12-17)
+
+### Fixes
+
+* **connections:** ForgeSites' ForgeDB button opens ForgeDB: a `forgedb://` link on the command line made ForgeDB quit before opening (it only allowed `tabularis:` ones)
+
 # [0.36.4](https://github.com/carlos-bsa/forge-db-releases/releases/tag/v0.36.4) (2026-12-17)
 
 ### Fixes

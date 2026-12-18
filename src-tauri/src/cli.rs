@@ -212,7 +212,7 @@ where
 fn is_platform_launch_argument(argument: &std::ffi::OsStr) -> bool {
     argument
         .to_str()
-        .is_some_and(|value| value.starts_with("-psn_") || value.starts_with("tabularis:"))
+        .is_some_and(|value| value.starts_with("-psn_") || value.starts_with("forgedb:"))
 }
 
 /// The data files of an "Open with" launch: every argument is a data file
